@@ -1,4 +1,5 @@
-import React, { lazy, useEffect } from "react";
+import type React from "react";
+import { lazy, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./contexts/themeContext";
 import { featuredStack, photoLarge, photos, PHOTOS_PER_PAGE, photoThumb } from "./data/photos";

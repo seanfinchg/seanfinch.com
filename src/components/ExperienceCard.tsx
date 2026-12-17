@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { useTheme } from "../contexts/themeContext";
 import type { ExperienceProps } from "../data/experiences";
 import { getCardClasses, getFeaturedCardClasses } from "../utils/themeUtils";
