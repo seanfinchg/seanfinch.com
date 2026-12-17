@@ -1,4 +1,5 @@
-import React, { Suspense, useEffect, useRef } from "react";
+import type React from "react";
+import { Suspense, useEffect, useRef } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useTheme } from "../contexts/themeContext";

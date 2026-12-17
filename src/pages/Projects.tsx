@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";

@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import type React from "react";
+import { useRef, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { photos, PHOTOS_PER_PAGE, photoThumb } from "../data/photos";
 import { canPrefetch } from "../utils/idle";
