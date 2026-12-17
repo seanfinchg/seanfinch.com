@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useTheme } from "../contexts/themeContext";
 import { FaLinkedin, FaEnvelope } from "react-icons/fa";

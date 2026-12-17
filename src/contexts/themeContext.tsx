@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- a context module
    intentionally exports the provider component plus its context + hook. */
-import React, { createContext, useContext, useEffect, useState } from "react";
+import type React from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
