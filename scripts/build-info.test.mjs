@@ -39,6 +39,11 @@ test("resolveVersion prefers the exact tag, predicts on production, else null", 
   assert.equal(resolveVersion({ sha: SHA, production: false, tags: untagged, now: NOW }), null);
 });
 
+test("getBuildInfo doesn't guess a production version without tags", () => {
+  const info = getBuildInfo({ env: { CONTEXT: "production" }, git: () => null, now: NOW });
+  assert.equal(info.version, null);
+});
+
 test("getBuildInfo survives git being unavailable", () => {
   const info = getBuildInfo({ env: {}, git: () => null, now: NOW });
   assert.deepEqual(info, {

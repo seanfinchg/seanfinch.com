@@ -88,7 +88,9 @@ export const getBuildInfo = ({ env = process.env, git = runGit, now = new Date()
         .filter((name) => RELEASE_TAG.test(name))
         .map((name) => ({ name, sha: here.has(name) && commit ? commit : "" }));
     }
-    version = resolveVersion({ sha: commit, production: context === "production", tags, now });
+    // No tags at all means git failed: don't guess a number.
+    const production = context === "production" && tags.length > 0;
+    version = resolveVersion({ sha: commit, production, tags, now });
   }
   return { version, commit, context, branch, builtAt: now.toISOString() };
 };
