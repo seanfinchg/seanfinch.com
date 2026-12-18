@@ -29,6 +29,19 @@ export const projects: ProjectProps[] = [
     dateRange: "September 2026 – Present",
   },
   {
+    title: "Electa",
+    description: [
+      "One place for US politics: how and where to vote, polls, electoral maps, races, results and history, pulled from public sources and credited to them",
+      "Election-night dashboard with chamber balance bars, a live calls feed, closest races and results depth (counted, remaining, lead size, shifts from past elections)",
+      "Typed source adapters validate every feed with Zod; accessible SVG maps of states and all 435 House districts built with d3-geo",
+      "Strict neutrality rules in code: no party favored in ordering, color or wording, enforced by tests and review checks",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "MUI", "Tailwind CSS", "D3", "Zod"],
+    githubLink: "https://github.com/seanfinchg/electa",
+    demoLink: "https://electa.seanfinch.com/",
+    dateRange: "November 2026 – Present",
+  },
+  {
     title: "Cipher Tools",
     description: [
       "Interactive web-based cryptography tools for encoding, decoding, and analyzing classical ciphers",
