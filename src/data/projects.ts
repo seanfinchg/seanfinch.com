@@ -25,6 +25,7 @@ export const projects: ProjectProps[] = [
       "Adding a job board is one adapter file; tests enforce that the engine never hardcodes a platform or seniority level",
     ],
     technologies: ["Python", "SQLite", "React", "TypeScript", "Vite", "Netlify"],
+    githubLink: "https://github.com/seanfinchg/jobs.seanfinch.com",
     demoLink: "https://jobs.seanfinch.com/",
     dateRange: "September 2026 – Present",
   },
@@ -70,6 +71,15 @@ export const projects: ProjectProps[] = [
     ],
     technologies: ["Go", "Concurrency", "TLS", "JSON"],
     dateRange: "2026",
+  },
+  {
+    title: "Whenabouts",
+    description:
+      "A web app that takes the itinerary for a business trip across time zones and shows the local time in each zone at every leg, so meetings and flights line up. Work in progress.",
+    technologies: ["React.js", "JavaScript", "Tailwind CSS"],
+    githubLink: "https://github.com/seanfinchg/whenabouts.seanfinch.com",
+    demoLink: "https://whenabouts.seanfinch.com/",
+    dateRange: "March 2024 – Present",
   },
   {
     title: "Storefront Website",
