@@ -289,8 +289,8 @@ const Photography: React.FC = () => {
   const currentFile = currentStack
     ? (currentStack.files[versionIdx] ?? coverFile(currentStack))
     : null;
-  const compare = currentStack !== null && compareFor === currentStack.id;
-  const fullQuality = currentStack !== null && fullQualityFor === currentStack.id;
+  const compare = compareFor === currentStack?.id;
+  const fullQuality = fullQualityFor === currentStack?.id;
 
   // A stack with exactly one original + one edited version supports before/after.
   const editFiles =
