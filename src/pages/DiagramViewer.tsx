@@ -101,7 +101,7 @@ const DiagramViewer: React.FC = () => {
                     onClick={() => {
                       void navigate(`/projects/homelab/${d.name}`);
                     }}
-                    className="bg-sky-500 hover:bg-sky-400 text-white px-4 py-2 rounded-lg font-monospace transition-colors"
+                    className="bg-sky-700 hover:bg-sky-800 text-white px-4 py-2 rounded-lg font-monospace transition-colors"
                   >
                     {d.label}
                   </button>

@@ -25,7 +25,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
           <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
         ) : (
           <span
-            className={`text-xs font-bold ${exp.featured ? "text-white bg-sky-500 w-full h-full flex items-center justify-center" : "text-muted-foreground"}`}
+            className={`text-xs font-bold ${exp.featured ? "text-white bg-sky-700 w-full h-full flex items-center justify-center" : "text-muted-foreground"}`}
           >
             {exp.company[0]}
           </span>

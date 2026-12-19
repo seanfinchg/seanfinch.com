@@ -151,6 +151,7 @@ export default function CaesarCipher(): JSX.Element {
                 />
                 <Input
                   type="number"
+                  aria-label="Shift amount"
                   min={1}
                   max={25}
                   value={shift}
