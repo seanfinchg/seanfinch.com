@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import { getThemeClasses } from "../utils/themeUtils";
 import { projects } from "../data/projects";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const DiagramViewer: React.FC = () => {
   const { diagramName } = useParams<{
@@ -17,6 +18,8 @@ const DiagramViewer: React.FC = () => {
   const project = projects.find((p) => p.title.toLowerCase().includes("homelab"));
 
   const diagram = project?.diagrams?.find((d) => d.name === diagramName);
+
+  usePageMeta(diagram ? `${diagram.label} · ${project?.title ?? "Homelab"}` : "Homelab");
 
   useEffect(() => {
     if (!project || !diagram) {

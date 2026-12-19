@@ -82,7 +82,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   return (
     <div className={wrapperClasses}>
       {featured && (
-        <div className="absolute -top-4 left-4 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-bold font-monospace">
+        <div className="absolute -top-4 left-4 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold font-monospace">
           ⭐ {badgeLabel ?? title}
         </div>
       )}

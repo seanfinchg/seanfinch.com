@@ -13,9 +13,11 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import ToolsWrapper from "@/components/wrappers/ToolsWrapper";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function CaesarCipher(): JSX.Element {
+  usePageMeta("Caesar Cipher", "Encode and decode text with the Caesar shift cipher.");
   const [inputText, setInputText] = useState("");
   const [shift, setShift] = useState(3);
   const [copiedEncoded, setCopiedEncoded] = useState(false);

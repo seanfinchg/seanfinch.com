@@ -83,12 +83,15 @@ const Navbar: React.FC = () => {
     >
       <div className="flex items-center w-full">
         <button
+          type="button"
           className="text-5xl md:invisible opacity-60 hover:opacity-90 transition-opacity"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
           onClick={() => {
             setIsOpen(!isOpen);
           }}
         >
-          ☰
+          <span aria-hidden="true">☰</span>
         </button>
         <div className={getStyleForMobileNavbar()}>
           {(isOpen || !isMobile) && (
