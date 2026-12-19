@@ -3,10 +3,14 @@ name: Label PR
 # Gives every PR one type label (feat, fix, docs, chore, dependencies, release) and adds
 # `security` when it touches security. A type label set by hand is never replaced.
 # Release notes are grouped by these labels (.github/release.yml).
-# pull_request_target so Dependabot PRs get a token that can label; it never checks out or
-# runs code from the PR.
+#
+# Plain pull_request, not pull_request_target: GitHub now blocks pull_request_target on public
+# repos by default, and the job never needs PR code anyway. It reads the PR's title, author and
+# file names through the API and passes them in as environment variables, never interpolated
+# into the script. Dependabot PRs get the write token from the permissions below; fork PRs only
+# ever get a read-only token, so the job skips them (label those by hand).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, edited, synchronize]
     branches: [dev, stage, prod]
 
@@ -19,6 +23,7 @@ concurrency:
 jobs:
   label:
     name: label PR by type
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
