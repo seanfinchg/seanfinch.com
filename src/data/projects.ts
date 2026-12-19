@@ -25,8 +25,22 @@ export const projects: ProjectProps[] = [
       "Adding a job board is one adapter file; tests enforce that the engine never hardcodes a platform or seniority level",
     ],
     technologies: ["Python", "SQLite", "React", "TypeScript", "Vite", "Netlify"],
+    githubLink: "https://github.com/seanfinchg/jobs.seanfinch.com",
     demoLink: "https://jobs.seanfinch.com/",
     dateRange: "September 2026 – Present",
+  },
+  {
+    title: "Electa",
+    description: [
+      "One place for US politics: how and where to vote, polls, electoral maps, races, results and history, pulled from public sources and credited to them",
+      "Election-night dashboard with chamber balance bars, a live calls feed, closest races and results depth (counted, remaining, lead size, shifts from past elections)",
+      "Typed source adapters validate every feed with Zod; accessible SVG maps of states and all 435 House districts built with d3-geo",
+      "Strict neutrality rules in code: no party favored in ordering, color or wording, enforced by tests and review checks",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "MUI", "Tailwind CSS", "D3", "Zod"],
+    githubLink: "https://github.com/seanfinchg/electa",
+    demoLink: "https://electa.seanfinch.com/",
+    dateRange: "November 2026 – Present",
   },
   {
     title: "Cipher Tools",
@@ -57,6 +71,15 @@ export const projects: ProjectProps[] = [
     ],
     technologies: ["Go", "Concurrency", "TLS", "JSON"],
     dateRange: "2026",
+  },
+  {
+    title: "Whenabouts",
+    description:
+      "A web app that takes the itinerary for a business trip across time zones and shows the local time in each zone at every leg, so meetings and flights line up. Work in progress.",
+    technologies: ["React.js", "JavaScript", "Tailwind CSS"],
+    githubLink: "https://github.com/seanfinchg/whenabouts.seanfinch.com",
+    demoLink: "https://whenabouts.seanfinch.com/",
+    dateRange: "March 2024 – Present",
   },
   {
     title: "Storefront Website",
