@@ -1,5 +1,34 @@
 import type React from "react";
 
+const REPO = "https://github.com/seanfinchg/seanfinch.com";
+const build = __BUILD_INFO__;
+const shortSha = build.commit?.slice(0, 7);
+
+// "v2026.12.3 · a1b2c3d" (plus "· dev" off production), so it's clear what's deployed.
+const BuildStamp: React.FC = () => (
+  <p
+    className="font-monospace text-[10px] text-muted-foreground opacity-50"
+    title={`Built ${build.builtAt}`}
+  >
+    {build.version && <span>v{build.version} · </span>}
+    {shortSha && (
+      <>
+        <a
+          className="hover:text-sky-500 dark:hover:text-sky-400"
+          href={`${REPO}/commit/${build.commit}`}
+        >
+          {shortSha}
+        </a>
+        {" · "}
+      </>
+    )}
+    {build.context !== "production" && <span>{build.context} · </span>}
+    <a className="hover:text-sky-500 dark:hover:text-sky-400" href={REPO}>
+      Source
+    </a>
+  </p>
+);
+
 const Footer: React.FC = () => (
   <footer
     className="w-full border-t border-slate-200/60 dark:border-white/[0.07]
@@ -16,9 +45,12 @@ const Footer: React.FC = () => (
       <p className="font-monospace text-xs text-muted-foreground">
         © {new Date().getFullYear()} Sean Finch · Orange County, CA
       </p>
-      <p className="font-monospace text-[10px] text-muted-foreground opacity-50">
-        React · TypeScript · Tailwind CSS
-      </p>
+      <div className="flex flex-col items-center md:items-end gap-0.5">
+        <p className="font-monospace text-[10px] text-muted-foreground opacity-50">
+          React · TypeScript · Tailwind CSS
+        </p>
+        <BuildStamp />
+      </div>
     </div>
   </footer>
 );

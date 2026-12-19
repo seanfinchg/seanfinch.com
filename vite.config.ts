@@ -15,6 +15,7 @@ import {
 import sharp from "sharp";
 import { z } from "zod";
 import { photoExifSchema, photoHiddenSchema, photoMetaDbSchema } from "./src/data/schemas";
+import { getBuildInfo } from "./scripts/build-info.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -252,8 +253,26 @@ export const photos = photoStacks.map(s => s.files[s.cover]);
   };
 }
 
+// Version, commit and context for the footer, also served at /version.json.
+const buildInfo = getBuildInfo();
+
+function versionJsonPlugin(): Plugin {
+  return {
+    name: "version-json",
+    apply: "build",
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "version.json",
+        source: `${JSON.stringify(buildInfo, null, 2)}\n`,
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [photoManifestPlugin(), react(), tailwindcss()],
+  define: { __BUILD_INFO__: JSON.stringify(buildInfo) },
+  plugins: [photoManifestPlugin(), versionJsonPlugin(), react(), tailwindcss()],
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
