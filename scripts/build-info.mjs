@@ -5,6 +5,8 @@
 //            starts); otherwise null.
 //   commit   BUILD_COMMIT (Docker build arg), COMMIT_REF (Netlify) or git rev-parse HEAD.
 //   context  BUILD_CONTEXT or Netlify's CONTEXT, mapped to production | preview | <branch> | local.
+//   branch   BUILD_BRANCH (Docker build arg), BRANCH (Netlify) or the checked-out branch.
+//   label    what the footer shows beside the commit: the branch on production (prod), else context.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { nextVersion } from "./release-version.mjs";
@@ -12,7 +14,7 @@ import { nextVersion } from "./release-version.mjs";
 const RELEASE_TAG = /^[0-9]{4}\.[0-9]{2}\.[1-9][0-9]*$/;
 
 /**
- * @typedef {{ version: string | null, commit: string | null, context: string, branch: string | null, builtAt: string }} BuildInfo
+ * @typedef {{ version: string | null, commit: string | null, context: string, branch: string | null, label: string, builtAt: string }} BuildInfo
  * @typedef {(args: string[]) => string | null} Git
  */
 
@@ -37,6 +39,15 @@ export const contextLabel = (context, branch) => {
   if (context === "branch-deploy") return branch ?? "branch";
   return context || "local";
 };
+
+// The footer label: production names the branch it was built from, so a prod merge commit
+// (titled "Merge pull request #N from .../stage" on GitHub) still reads as prod.
+/**
+ * @param {string} context
+ * @param {string | null} branch
+ */
+export const stampLabel = (context, branch) =>
+  context === "production" ? branch || "production" : context;
 
 // Release tags pointing at `sha`, from `git ls-remote --tags` output ("<sha>\trefs/tags/<name>[^{}]").
 /**
@@ -72,7 +83,8 @@ export const resolveVersion = ({ sha, production, tags, now }) => {
  */
 export const getBuildInfo = ({ env = process.env, git = runGit, now = new Date() } = {}) => {
   const commit = env["BUILD_COMMIT"] || env["COMMIT_REF"] || git(["rev-parse", "HEAD"]) || null;
-  const branch = env["BRANCH"] || git(["rev-parse", "--abbrev-ref", "HEAD"]) || null;
+  const branch =
+    env["BUILD_BRANCH"] || env["BRANCH"] || git(["rev-parse", "--abbrev-ref", "HEAD"]) || null;
   const context = contextLabel(env["BUILD_CONTEXT"] || env["CONTEXT"], branch);
   const pinned = env["BUILD_VERSION"];
   let version = pinned && RELEASE_TAG.test(pinned) ? pinned : null;
@@ -92,7 +104,8 @@ export const getBuildInfo = ({ env = process.env, git = runGit, now = new Date()
     const production = context === "production" && tags.length > 0;
     version = resolveVersion({ sha: commit, production, tags, now });
   }
-  return { version, commit, context, branch, builtAt: now.toISOString() };
+  const label = stampLabel(context, branch);
+  return { version, commit, context, branch, label, builtAt: now.toISOString() };
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contextLabel, getBuildInfo, parseRemoteTags, resolveVersion } from "./build-info.mjs";
+import {
+  contextLabel,
+  getBuildInfo,
+  parseRemoteTags,
+  resolveVersion,
+  stampLabel,
+} from "./build-info.mjs";
 
 const NOW = new Date("2026-12-17T18:00:00Z");
 const SHA = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
@@ -10,6 +16,13 @@ test("contextLabel maps Netlify contexts", () => {
   assert.equal(contextLabel("deploy-preview", "feat/x"), "preview");
   assert.equal(contextLabel("branch-deploy", "dev"), "dev");
   assert.equal(contextLabel(undefined, null), "local");
+});
+
+test("stampLabel names the branch on production, else the context", () => {
+  assert.equal(stampLabel("production", "prod"), "prod");
+  assert.equal(stampLabel("production", null), "production");
+  assert.equal(stampLabel("preview", "feat/x"), "preview");
+  assert.equal(stampLabel("dev", "dev"), "dev");
 });
 
 test("parseRemoteTags keeps release tags and peels annotated ones", () => {
@@ -51,6 +64,7 @@ test("getBuildInfo survives git being unavailable", () => {
     commit: null,
     context: "local",
     branch: null,
+    label: "local",
     builtAt: NOW.toISOString(),
   });
 });
@@ -64,4 +78,16 @@ test("getBuildInfo uses Netlify and Docker env values", () => {
   assert.equal(info.version, "2026.12.4");
   assert.equal(info.commit, SHA);
   assert.equal(info.context, "production");
+  assert.equal(info.branch, "prod");
+  assert.equal(info.label, "prod");
+});
+
+test("getBuildInfo prefers BUILD_BRANCH from a Docker build", () => {
+  const info = getBuildInfo({
+    env: { BUILD_COMMIT: SHA, BUILD_CONTEXT: "production", BUILD_BRANCH: "prod" },
+    git: () => "master",
+    now: NOW,
+  });
+  assert.equal(info.branch, "prod");
+  assert.equal(info.label, "prod");
 });

@@ -4,7 +4,7 @@ const REPO = "https://github.com/seanfinchg/seanfinch.com";
 const build = __BUILD_INFO__;
 const shortSha = build.commit?.slice(0, 7);
 
-// "v2026.12.3 · a1b2c3d" (plus "· dev" off production), so it's clear what's deployed.
+// "v2026.12.3 · a1b2c3d · prod", so it's clear which commit and branch are deployed.
 const BuildStamp: React.FC = () => (
   <p
     className="font-monospace text-[10px] text-muted-foreground opacity-50"
@@ -16,13 +16,14 @@ const BuildStamp: React.FC = () => (
         <a
           className="hover:text-sky-500 dark:hover:text-sky-400"
           href={`${REPO}/commit/${build.commit}`}
+          title={`Built from ${build.label} at ${build.commit}`}
         >
           {shortSha}
         </a>
         {" · "}
       </>
     )}
-    {build.context !== "production" && <span>{build.context} · </span>}
+    <span>{build.label} · </span>
     <a className="hover:text-sky-500 dark:hover:text-sky-400" href={REPO}>
       Source
     </a>
