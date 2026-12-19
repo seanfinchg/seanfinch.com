@@ -6,6 +6,8 @@ declare const __BUILD_INFO__: {
   commit: string | null;
   context: string;
   branch: string | null;
+  /** Branch on production (prod), else the context: preview, dev, local. */
+  label: string;
   builtAt: string;
 };
 
