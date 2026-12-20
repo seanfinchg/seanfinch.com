@@ -163,7 +163,7 @@ export default function Rot13Cipher(): JSX.Element {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <h4 className="mb-2 font-semibold">How It Works</h4>
+              <h3 className="mb-2 font-semibold">How It Works</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Shifts every letter by exactly 13 places</li>
                 <li>• A = N, B = O, C = P, ... (wraps around at Z)</li>
@@ -172,7 +172,7 @@ export default function Rot13Cipher(): JSX.Element {
               </ul>
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">Use Cases</h4>
+              <h3 className="mb-2 font-semibold">Use Cases</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Hiding spoilers, punchlines, and puzzle answers</li>
                 <li>• Simple text obfuscation, not encryption</li>
@@ -184,7 +184,7 @@ export default function Rot13Cipher(): JSX.Element {
           <div className="mt-6 border-t pt-4">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <h4 className="mb-2 font-semibold">Security Best Practices</h4>
+                <h3 className="mb-2 font-semibold">Security Best Practices</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>
                     ⚠️ <strong>Provides zero real security</strong> - the shift is fixed and
@@ -196,7 +196,7 @@ export default function Rot13Cipher(): JSX.Element {
                 </div>
               </div>
               <div>
-                <h4 className="mb-2 font-semibold">Historical Context</h4>
+                <h3 className="mb-2 font-semibold">Historical Context</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>• A special case of the Caesar cipher (shift 13)</div>
                   <div>• Popularized on Usenet in the 1980s</div>

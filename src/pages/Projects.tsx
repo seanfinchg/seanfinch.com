@@ -52,7 +52,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
         }`}
       >
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="text-lg font-bold font-jost leading-tight">{proj.title}</h3>
+          <h2 className="text-lg font-bold font-jost leading-tight">{proj.title}</h2>
           {proj.featured && (
             <span className="text-[10px] font-monospace px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 shrink-0">
               FEATURED

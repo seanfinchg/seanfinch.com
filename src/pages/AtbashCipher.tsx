@@ -163,7 +163,7 @@ export default function AtbashCipher(): JSX.Element {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <h4 className="mb-2 font-semibold">How It Works</h4>
+              <h3 className="mb-2 font-semibold">How It Works</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Reverses the alphabet: A ↔ Z, B ↔ Y, C ↔ X, ...</li>
                 <li>• A fixed, keyless monoalphabetic substitution</li>
@@ -172,7 +172,7 @@ export default function AtbashCipher(): JSX.Element {
               </ul>
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">Use Cases</h4>
+              <h3 className="mb-2 font-semibold">Use Cases</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Educational cryptography learning</li>
                 <li>• Historical and biblical text puzzles</li>
@@ -184,7 +184,7 @@ export default function AtbashCipher(): JSX.Element {
           <div className="mt-6 border-t pt-4">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <h4 className="mb-2 font-semibold">Security Best Practices</h4>
+                <h3 className="mb-2 font-semibold">Security Best Practices</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>
                     ⚠️ <strong>Not secure for real-world encryption</strong> - there is no key, so
@@ -196,7 +196,7 @@ export default function AtbashCipher(): JSX.Element {
                 </div>
               </div>
               <div>
-                <h4 className="mb-2 font-semibold">Historical Context</h4>
+                <h3 className="mb-2 font-semibold">Historical Context</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>• One of the oldest known substitution ciphers</div>
                   <div>• Originally applied to the Hebrew alphabet</div>
