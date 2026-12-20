@@ -81,7 +81,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
           {proj.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2 py-0.5 text-[11px] font-monospace rounded bg-sky-600/80 dark:bg-sky-700/70 text-white"
+              className="px-2 py-0.5 text-[11px] font-monospace rounded bg-sky-700 text-white"
             >
               {tech}
             </span>

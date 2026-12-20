@@ -59,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {technologies.map((tech) => (
               <span
                 key={tech}
-                className="inline-block bg-sky-600 dark:bg-sky-700 text-white rounded px-2 py-0.5 text-xs font-bold font-monospace transition-colors duration-150 hover:bg-sky-500 dark:hover:bg-sky-600 cursor-default"
+                className="inline-block bg-sky-700 text-white rounded px-2 py-0.5 text-xs font-bold font-monospace transition-colors duration-150 hover:bg-sky-800 cursor-default"
               >
                 {tech}
               </span>
