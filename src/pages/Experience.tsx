@@ -25,7 +25,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
           <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
         ) : (
           <span
-            className={`text-xs font-bold ${exp.featured ? "text-white bg-sky-500 w-full h-full flex items-center justify-center" : "text-muted-foreground"}`}
+            className={`text-xs font-bold ${exp.featured ? "text-white bg-sky-700 w-full h-full flex items-center justify-center" : "text-muted-foreground"}`}
           >
             {exp.company[0]}
           </span>
@@ -60,7 +60,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
           )}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
-              <h3 className="text-lg font-bold font-jost leading-tight">{exp.company}</h3>
+              <h2 className="text-lg font-bold font-jost leading-tight">{exp.company}</h2>
               {exp.featured && (
                 <span className="text-[10px] font-monospace px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25">
                   FEATURED

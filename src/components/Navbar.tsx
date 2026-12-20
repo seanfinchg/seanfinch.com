@@ -76,21 +76,24 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <div
+    <header
       className="w-full text-center flex justify-between px-4 h-20 md:h-12 items-center sticky top-0 z-50
       bg-white/70 dark:bg-neutral-900/80 backdrop-blur-md
       border-b border-slate-200/70 dark:border-white/[0.07]"
     >
       <div className="flex items-center w-full">
         <button
+          type="button"
           className="text-5xl md:invisible opacity-60 hover:opacity-90 transition-opacity"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
           onClick={() => {
             setIsOpen(!isOpen);
           }}
         >
-          ☰
+          <span aria-hidden="true">☰</span>
         </button>
-        <div className={getStyleForMobileNavbar()}>
+        <nav aria-label="Main" className={getStyleForMobileNavbar()}>
           {(isOpen || !isMobile) && (
             <Links
               onClick={() => {
@@ -98,9 +101,9 @@ const Navbar: React.FC = () => {
               }}
             />
           )}
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 };
 

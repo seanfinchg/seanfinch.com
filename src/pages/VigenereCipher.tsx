@@ -10,9 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import ToolsWrapper from "@/components/wrappers/ToolsWrapper";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function VigenereCipher(): JSX.Element {
+  usePageMeta("Vigenère Cipher", "Encode and decode text with the Vigenère keyword cipher.");
   const [inputText, setInputText] = useState("");
   const [keyword, setKeyword] = useState("KEY");
   const [copiedEncoded, setCopiedEncoded] = useState(false);
@@ -251,7 +253,7 @@ export default function VigenereCipher(): JSX.Element {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <h4 className="mb-2 font-semibold">How It Works</h4>
+              <h3 className="mb-2 font-semibold">How It Works</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Each letter is shifted by a keyword letter&apos;s position</li>
                 <li>• A = 0, B = 1, ... Z = 25 for the keyword shift</li>
@@ -261,7 +263,7 @@ export default function VigenereCipher(): JSX.Element {
               </ul>
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">Use Cases</h4>
+              <h3 className="mb-2 font-semibold">Use Cases</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 <li>• Educational cryptography learning</li>
                 <li>• Historical cipher demonstrations</li>
@@ -273,7 +275,7 @@ export default function VigenereCipher(): JSX.Element {
           <div className="mt-6 border-t pt-4">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <h4 className="mb-2 font-semibold">Security Best Practices</h4>
+                <h3 className="mb-2 font-semibold">Security Best Practices</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>
                     ⚠️ <strong>Not secure for real-world encryption</strong> - breakable via Kasiski
@@ -285,7 +287,7 @@ export default function VigenereCipher(): JSX.Element {
                 </div>
               </div>
               <div>
-                <h4 className="mb-2 font-semibold">Historical Context</h4>
+                <h3 className="mb-2 font-semibold">Historical Context</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div>• Described by Giovan Battista Bellaso (1553)</div>
                   <div>• Later misattributed to Blaise de Vigenère</div>
