@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import { getThemeClasses } from "../utils/themeUtils";
 import { projects } from "../data/projects";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const HomelabDiagrams: React.FC = () => {
   const { theme } = useTheme();
@@ -14,6 +15,11 @@ const HomelabDiagrams: React.FC = () => {
   // Find the Homelab project
   const homelabProject = projects.find((p) => p.title.toLowerCase().includes("homelab"));
   const currentDiagram = homelabProject?.diagrams?.find((d) => d.name === selectedDiagram);
+
+  usePageMeta(
+    homelabProject?.title ?? "Homelab",
+    "Interactive diagrams of Sean Finch's homelab: storage and networking.",
+  );
 
   // Redirect out if the project/diagrams are missing (side effect, not render).
   useEffect(() => {

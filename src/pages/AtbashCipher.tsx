@@ -8,9 +8,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 import ToolsWrapper from "@/components/wrappers/ToolsWrapper";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function AtbashCipher(): JSX.Element {
+  usePageMeta("Atbash Cipher", "Encode and decode text with the Atbash cipher.");
   const [inputText, setInputText] = useState("");
   const [copied, setCopied] = useState(false);
   const [keepCapitalization, setKeepCapitalization] = useState(true);

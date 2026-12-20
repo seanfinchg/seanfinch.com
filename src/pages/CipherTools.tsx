@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import { getThemeClasses } from "../utils/themeUtils";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 interface CipherTool {
   name: string;
@@ -44,9 +44,10 @@ const CipherTools: React.FC = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    document.title = "Cipher Tools - Sean Finch • SoCal";
-  }, []);
+  usePageMeta(
+    "Cipher Tools",
+    "Interactive classical cipher tools: Caesar, Vigenère, Atbash and ROT13, all in your browser.",
+  );
 
   return (
     <div className={`flex justify-center min-h-screen ${getThemeClasses(theme)}`}>

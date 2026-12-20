@@ -582,7 +582,7 @@ const Photography: React.FC = () => {
               }}
               className={chipClass(!activeTag)}
             >
-              All <span className="opacity-60">{photoStacks.length}</span>
+              All <span className="opacity-75">{photoStacks.length}</span>
             </button>
             {tagCounts.map((t) => (
               <button
@@ -594,7 +594,7 @@ const Photography: React.FC = () => {
                 }}
                 className={chipClass(activeTag === t.id)}
               >
-                {t.label} <span className="opacity-60">{t.count}</span>
+                {t.label} <span className="opacity-75">{t.count}</span>
               </button>
             ))}
           </div>

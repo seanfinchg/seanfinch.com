@@ -10,9 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import ToolsWrapper from "@/components/wrappers/ToolsWrapper";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function VigenereCipher(): JSX.Element {
+  usePageMeta("Vigenère Cipher", "Encode and decode text with the Vigenère keyword cipher.");
   const [inputText, setInputText] = useState("");
   const [keyword, setKeyword] = useState("KEY");
   const [copiedEncoded, setCopiedEncoded] = useState(false);
