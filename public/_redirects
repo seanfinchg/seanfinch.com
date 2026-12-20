@@ -4,5 +4,23 @@
 /music  /index.html  404
 /music/  /index.html  404
 
-/*    /index.html   200
-/resume /resume.pdf 200
+/resume  /resume.pdf  200
+
+# Client routes from src/App.tsx get the SPA shell with 200. Static files
+# (assets, photos, favicon.ico, robots.txt) are served before these rules.
+# scripts/spa-routes.test.mjs fails if a route in App.tsx is missing here.
+/projects  /index.html  200
+/projects/homelab  /index.html  200
+/projects/homelab/:diagram  /index.html  200
+/projects/cipher-tools  /index.html  200
+/projects/cipher-tools/caesar  /index.html  200
+/projects/cipher-tools/vigenere  /index.html  200
+/projects/cipher-tools/atbash  /index.html  200
+/projects/cipher-tools/rot13  /index.html  200
+/experience  /index.html  200
+/photography  /index.html  200
+/contact  /index.html  200
+/about  /index.html  200
+
+# Anything else is unknown: the shell renders NotFound, with a real 404 status.
+/*  /index.html  404

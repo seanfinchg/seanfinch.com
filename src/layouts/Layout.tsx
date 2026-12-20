@@ -88,26 +88,30 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Lazy pages suspend here, outside the keyed wrapper, so a page mounts
           with its content and the page-in animation plays on the real page.
           The empty fallback holds the footer down without a spinner flash. */}
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <div key={location.pathname} className="animate-page-in relative z-10">
-          {children}
-        </div>
-      </Suspense>
+      <main>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <div key={location.pathname} className="animate-page-in relative z-10">
+            {children}
+          </div>
+        </Suspense>
+      </main>
       {!hideFooter && <Footer />}
 
-      {/* Floating theme toggle */}
-      <button
-        onClick={toggleTheme}
-        aria-label="Toggle theme"
-        className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center
-          bg-white/80 dark:bg-neutral-800/80 backdrop-blur-md
-          border border-slate-300/70 dark:border-white/15
-          shadow-lg shadow-black/10 dark:shadow-black/40
-          hover:scale-110 transition-all duration-200
-          text-neutral-700 dark:text-neutral-200"
-      >
-        {theme === "light" ? <FaMoon size={15} /> : <FaSun size={15} />}
-      </button>
+      {/* Floating theme toggle, in its own landmark so axe's region rule passes */}
+      <aside aria-label="Theme">
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+          className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center
+            bg-white/80 dark:bg-neutral-800/80 backdrop-blur-md
+            border border-slate-300/70 dark:border-white/15
+            shadow-lg shadow-black/10 dark:shadow-black/40
+            hover:scale-110 transition-all duration-200
+            text-neutral-700 dark:text-neutral-200"
+        >
+          {theme === "light" ? <FaMoon size={15} /> : <FaSun size={15} />}
+        </button>
+      </aside>
     </div>
   );
 };

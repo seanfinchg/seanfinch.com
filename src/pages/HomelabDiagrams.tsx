@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import { getThemeClasses } from "../utils/themeUtils";
 import { projects } from "../data/projects";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const HomelabDiagrams: React.FC = () => {
   const { theme } = useTheme();
@@ -14,6 +15,11 @@ const HomelabDiagrams: React.FC = () => {
   // Find the Homelab project
   const homelabProject = projects.find((p) => p.title.toLowerCase().includes("homelab"));
   const currentDiagram = homelabProject?.diagrams?.find((d) => d.name === selectedDiagram);
+
+  usePageMeta(
+    homelabProject?.title ?? "Homelab",
+    "Interactive diagrams of Sean Finch's homelab: storage and networking.",
+  );
 
   // Redirect out if the project/diagrams are missing (side effect, not render).
   useEffect(() => {
@@ -69,11 +75,12 @@ const HomelabDiagrams: React.FC = () => {
               {/* Diagram Selector - Dropdown on Mobile, Buttons on Desktop */}
               <div className="md:hidden">
                 <select
+                  aria-label="Diagram"
                   value={selectedDiagram}
                   onChange={(e) => {
                     if (e.target.value !== "networking") setSelectedDiagram(e.target.value);
                   }}
-                  className="w-full px-4 py-2.5 rounded-lg font-monospace text-base font-semibold border-2 transition-all shadow-sm bg-sky-500 border-sky-500 text-white hover:bg-sky-600 appearance-none select-chevron pr-10"
+                  className="w-full px-4 py-2.5 rounded-lg font-monospace text-base font-semibold border-2 transition-all shadow-sm bg-sky-700 border-sky-700 text-white hover:bg-sky-800 appearance-none select-chevron pr-10"
                 >
                   {homelabProject.diagrams.map((diagram) => (
                     <option
@@ -100,7 +107,7 @@ const HomelabDiagrams: React.FC = () => {
                       diagram.name === "networking"
                         ? "opacity-40 cursor-not-allowed border border-current"
                         : selectedDiagram === diagram.name
-                          ? "bg-sky-500 text-white shadow-lg font-bold"
+                          ? "bg-sky-700 text-white shadow-lg font-bold"
                           : theme === "light"
                             ? "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 font-medium"
                             : "bg-white/8 text-slate-300 hover:bg-white/12 border border-white/10 font-medium"

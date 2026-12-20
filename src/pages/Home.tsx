@@ -20,14 +20,20 @@ import { getThemeClasses } from "../utils/themeUtils";
 
 interface SocialMediaLink {
   url: string;
+  label: string;
   icon: ReactNode;
 }
 
 const socialMediaLinks: SocialMediaLink[] = [
-  { url: "https://github.com/seanfinchg", icon: <FaGithub size={30} /> },
+  {
+    url: "https://github.com/seanfinchg",
+    label: "GitHub",
+    icon: <FaGithub size={30} aria-hidden="true" />,
+  },
   {
     url: "https://www.linkedin.com/in/sean-finch-g",
-    icon: <FaLinkedin size={30} />,
+    label: "LinkedIn",
+    icon: <FaLinkedin size={30} aria-hidden="true" />,
   },
 ];
 
@@ -51,9 +57,9 @@ const Home: React.FC = () => {
             className="absolute inset-0 dot-grid-bg text-gray-200 dark:text-gray-700 opacity-50 pointer-events-none"
             aria-hidden="true"
           />
-          <p className="relative mb-4 text-6xl md:text-7xl font-jost font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient">
+          <h1 className="relative mb-4 text-6xl md:text-7xl font-jost font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient">
             Sean Finch
-          </p>
+          </h1>
           {currentRole && (
             <div
               className={`relative animate-fade-up mb-5 flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm font-monospace ${
@@ -85,7 +91,7 @@ const Home: React.FC = () => {
         <div>
           <div className="flex justify-center flex-wrap">
             {socialMediaLinks.map((link, index) => (
-              <SocialMediaButton key={index} url={link.url}>
+              <SocialMediaButton key={index} url={link.url} label={link.label}>
                 {link.icon}
               </SocialMediaButton>
             ))}
