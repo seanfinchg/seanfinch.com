@@ -60,7 +60,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
           )}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
-              <h3 className="text-lg font-bold font-jost leading-tight">{exp.company}</h3>
+              <h2 className="text-lg font-bold font-jost leading-tight">{exp.company}</h2>
               {exp.featured && (
                 <span className="text-[10px] font-monospace px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25">
                   FEATURED

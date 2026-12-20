@@ -76,7 +76,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <div
+    <header
       className="w-full text-center flex justify-between px-4 h-20 md:h-12 items-center sticky top-0 z-50
       bg-white/70 dark:bg-neutral-900/80 backdrop-blur-md
       border-b border-slate-200/70 dark:border-white/[0.07]"
@@ -93,7 +93,7 @@ const Navbar: React.FC = () => {
         >
           <span aria-hidden="true">☰</span>
         </button>
-        <div className={getStyleForMobileNavbar()}>
+        <nav aria-label="Main" className={getStyleForMobileNavbar()}>
           {(isOpen || !isMobile) && (
             <Links
               onClick={() => {
@@ -101,9 +101,9 @@ const Navbar: React.FC = () => {
               }}
             />
           )}
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 };
 
