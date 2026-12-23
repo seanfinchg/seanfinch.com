@@ -10,13 +10,14 @@
     "preview": "vite preview",
     "photos:sanitize": "node scripts/strip-exif.mjs",
     "handoff": "node scripts/handoff.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm test",
+    "check": "pnpm run format:check && pnpm run check:versions && pnpm run lint && pnpm run typecheck && pnpm run build && pnpm test",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc -p tsconfig.scripts.json",
     "test": "node --test \"scripts/**/*.test.mjs\"",
     "security:headers": "node scripts/check-headers.mjs",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "check:versions": "node scripts/check-versions.mjs"
   },
   "dependencies": {
     "@fontsource/jost": "5.3.1",
@@ -52,10 +53,8 @@
     "vite": "8.4.3",
     "zod": "4.6.7"
   },
-  "overrides": {
-    "minimatch": "11.0.13"
-  },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "packageManager": "pnpm@10.34.10"
 }

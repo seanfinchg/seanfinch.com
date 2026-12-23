@@ -15,13 +15,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Don't install git hooks during `npm ci` (the `prepare` script runs lefthook).
+  # Don't install git hooks during `pnpm install` (the `prepare` script runs lefthook).
   LEFTHOOK: "0"
   # Security scans (Semgrep, OSV-Scanner) only warn on dev, so findings don't block
   # day-to-day work. Anything headed for stage or prod must pass them.
   SECURITY_WARN_ONLY: ${{ github.base_ref == 'dev' || github.ref == 'refs/heads/dev' }}
 
-# Every step runs a command you can run locally, so `npm run check` passing on your
+# Every step runs a command you can run locally, so `pnpm run check` passing on your
 # machine means the check job passes too. Actions are pinned to full commit SHAs.
 # The ruleset requires the job names `check` and `secrets (gitleaks)`; keep them exact.
 jobs:
@@ -34,13 +34,19 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Node and pnpm at the versions pinned in mise.toml.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Reuse downloaded packages between runs. A new lockfile starts a new cache.
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run check
-      - run: npm run security:headers
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run security:headers
       - name: Whitespace errors in this PR
         if: github.event_name == 'pull_request'
         env:
@@ -95,12 +101,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Node and pnpm at the versions pinned in mise.toml.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Reuse downloaded packages between runs. A new lockfile starts a new cache.
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-${{ runner.os }}-
       # exifr (a devDependency) reads image GPS.
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - name: Check new commits
         env:
           EVENT: ${{ github.event_name }}

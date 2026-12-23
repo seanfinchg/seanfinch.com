@@ -51,7 +51,7 @@ console.log(`\nDone: ${converted} converted, ${skipped} skipped, ${failed} faile
 // block (RawFileName, document UUIDs, editing OS). Sanitize before committing.
 if (converted > 0) {
   console.log("");
-  console.log("NEXT: run `npm run photos:sanitize` before committing.");
+  console.log("NEXT: run `pnpm run photos:sanitize` before committing.");
   console.log("      Strips identifying metadata; keeps camera/lens/exposure.");
 }
 

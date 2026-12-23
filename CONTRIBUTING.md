@@ -38,7 +38,7 @@ deploys at dev.seanfinch.com and stage.seanfinch.com, served with `noindex`. The
 1. `git switch dev && git pull`
 2. `git switch -c <type>/<short-slug>`, where `<type>` is `feat`, `fix`, `docs`, `chore`
    or `refactor` (for example `feat/photography-redesign`).
-3. Make the change. Run `npm run check` before pushing (the pre-push hook runs it too).
+3. Make the change. Run `pnpm run check` before pushing (the pre-push hook runs it too).
 4. `git push -u origin HEAD`, open a PR into `dev` and fill in the template.
 5. Check the Deploy Preview at phone width.
 6. `gh pr merge <number> --auto --merge` so it merges itself once CI is green. Promotions
@@ -50,9 +50,10 @@ status checks are the gate.
 ## Commands
 
 ```bash
-npm run check             # lint + build (tsc + vite) + tests; what CI and pre-push run
-npm test                  # node:test unit tests in scripts/
-npm run security:headers  # fails if netlify.toml loses a security header on /*
+mise install && pnpm install  # first time: Node and pnpm from mise.toml, deps, git hooks
+pnpm run check            # lint + build (tsc + vite) + tests; what CI and pre-push run
+pnpm test                 # node:test unit tests in scripts/
+pnpm run security:headers # fails if netlify.toml loses a security header on /*
 ```
 
 ## Commit messages and PR descriptions: short and bulleted
@@ -97,14 +98,14 @@ Fixes #12
 
 CI (`.github/workflows/ci.yml`) runs on every PR and on pushes to `dev`, `stage` and `prod`:
 
-| Job             | What it does                                                              | Blocks?                   |
-| --------------- | ------------------------------------------------------------------------- | ------------------------- |
-| `check`         | `npm ci`, `npm run check`, `npm run security:headers`, `git diff --check` | Always                    |
-| `branch-flow`   | Only `dev` → `stage` and `stage` → `prod`                                 | Always                    |
-| `secrets`       | gitleaks over the full history                                            | Always                    |
-| `security-code` | Semgrep over `src`, `scripts`, `vite.config.ts`                           | `stage`/`prod`, not `dev` |
-| `security-deps` | OSV-Scanner over `package-lock.json`                                      | `stage`/`prod`, not `dev` |
-| `description`   | PR body is short and bulleted (separate workflow)                         | Always                    |
+| Job             | What it does                                                                      | Blocks?                   |
+| --------------- | --------------------------------------------------------------------------------- | ------------------------- |
+| `check`         | `pnpm install`, `pnpm run check`, `pnpm run security:headers`, `git diff --check` | Always                    |
+| `branch-flow`   | Only `dev` → `stage` and `stage` → `prod`                                         | Always                    |
+| `secrets`       | gitleaks over the full history                                                    | Always                    |
+| `security-code` | Semgrep over `src`, `scripts`, `vite.config.ts`                                   | `stage`/`prod`, not `dev` |
+| `security-deps` | OSV-Scanner over `pnpm-lock.yaml`                                                 | `stage`/`prod`, not `dev` |
+| `description`   | PR body is short and bulleted (separate workflow)                                 | Always                    |
 
 On `dev` the two security scans only warn, so findings don't block day-to-day work. They
 must pass before a promotion to `stage` or `prod`. Accepted, unreachable vulnerabilities
@@ -142,11 +143,11 @@ hand: `public/resume.pdf`, and photos that could identify a home or a stranger.
 
 ## Git hooks
 
-`npm install` installs lefthook hooks (the `prepare` script):
+`pnpm install` installs lefthook hooks (the `prepare` script):
 
 - **pre-commit:** eslint on staged files, and gitleaks on staged changes if it is installed.
 - **commit-msg:** the format rules above.
-- **pre-push:** `npm run check`.
+- **pre-push:** `pnpm run check`.
 
 CI runs the same checks, so `--no-verify` only delays the failure.
 
