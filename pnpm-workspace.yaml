@@ -1,0 +1,11 @@
+# Single package; this file only holds pnpm settings.
+# Exact versions on add (no ^), and nothing published in the last 3 days (supply-chain cooldown,
+# matches Dependabot's cooldown).
+savePrefix: ""
+minimumReleaseAge: 4320
+strictDepBuilds: true
+onlyBuiltDependencies:
+  - lefthook
+# Security floor carried over from npm's "overrides".
+overrides:
+  minimatch: 11.0.13

@@ -1,4 +1,4 @@
-# Git hooks, installed automatically by `npm install` (the `prepare` script).
+# Git hooks, installed automatically by `pnpm install` (the `prepare` script).
 # CI runs the same checks, so --no-verify only skips them locally.
 
 pre-commit:
@@ -6,7 +6,7 @@ pre-commit:
   jobs:
     - name: lint
       glob: "*.{ts,tsx,js,mjs}"
-      run: npx eslint --max-warnings 0 {staged_files}
+      run: pnpm exec eslint --max-warnings 0 {staged_files}
 
     # Optional: needs gitleaks on PATH (https://github.com/gitleaks/gitleaks).
     # CI always scans the full history, so skipping here is safe.
@@ -33,4 +33,4 @@ pre-push:
       use_stdin: true
 
     - name: check
-      run: npm run check
+      run: pnpm run check

@@ -1,0 +1,67 @@
+# Tool versions. `mise install` gets them; `mise tasks` lists the tasks.
+# Node must match NODE_VERSION in netlify.toml; pnpm must match "packageManager" in
+# package.json. `pnpm run check:versions` (part of `check`) fails if they drift.
+[tools]
+node = "24.24.0"
+pnpm = "10.34.10"
+
+[env]
+FORCE_COLOR = "1"
+
+# Apart from setup, each task runs the package.json script of the same name, so mise and pnpm
+# stay in step.
+[tasks.setup]
+description = "First-time setup: dependencies and git hooks (prepare runs lefthook install)"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Vite dev server with hot reload"
+run = "pnpm run dev"
+
+[tasks.build]
+description = "Type check and production build into dist/"
+run = "pnpm run build"
+
+[tasks.preview]
+description = "Serve the production build"
+run = "pnpm run preview"
+
+[tasks.check]
+description = "Everything CI and pre-push run: format, versions, lint, types, build, tests"
+run = "pnpm run check"
+
+[tasks.lint]
+description = "ESLint, no warnings allowed"
+run = "pnpm run lint"
+
+[tasks.typecheck]
+description = "TypeScript type check (app, node config and scripts)"
+run = "pnpm run typecheck"
+
+[tasks.test]
+description = "Unit tests (node --test)"
+run = "pnpm run test"
+
+[tasks.format]
+description = "Format everything"
+run = "pnpm run format"
+
+[tasks."format:check"]
+description = "Check formatting"
+run = "pnpm run format:check"
+
+[tasks."check:versions"]
+description = "Fail if the Node or pnpm pins drift between mise.toml, netlify.toml and package.json"
+run = "pnpm run check:versions"
+
+[tasks."security:headers"]
+description = "Fail if netlify.toml loses a security header on /*"
+run = "pnpm run security:headers"
+
+[tasks."photos:sanitize"]
+description = "Strip EXIF from photos"
+run = "pnpm run photos:sanitize"
+
+[tasks.handoff]
+description = "Run the handoff script"
+run = "pnpm run handoff"
