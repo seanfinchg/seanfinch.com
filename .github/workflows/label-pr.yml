@@ -62,7 +62,7 @@ jobs:
                 fix|fixes|fixed|correct|repair|resolve) type=fix ;;
                 add|build|show|create|implement|support|allow|enable|let|make|display|introduce) type=feat ;;
                 *)
-                  if only '^(package\.json|package-lock\.json)$'; then type=dependencies
+                  if only '^(package\.json|package-lock\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml)$'; then type=dependencies
                   elif printf '%s\n' "$files" | grep -qE '^src/'; then type=feat
                   else type=chore
                   fi ;;
