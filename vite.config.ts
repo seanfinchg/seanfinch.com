@@ -16,6 +16,7 @@ import sharp from "sharp";
 import { z } from "zod";
 import { photoExifSchema, photoHiddenSchema, photoMetaDbSchema } from "./src/data/schemas";
 import { getBuildInfo } from "./scripts/build-info.mjs";
+import { photoDims } from "./scripts/photo-dims.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -130,6 +131,8 @@ interface Stack {
   /** Pixel dimensions of the cover file, so the grid can lay out before load. */
   w: number;
   h: number;
+  /** `[width, height]` of every file, in `files` order, so the lightbox can size any of them. */
+  dims: [number, number][];
 }
 
 async function buildManifest(): Promise<Stack[]> {
@@ -179,11 +182,11 @@ async function buildManifest(): Promise<Stack[]> {
       // Default the tile/lightbox to the edited version when one exists.
       const editedIdx = sortedFiles.findIndex(isEdited);
       const cover = editedIdx >= 0 ? editedIdx : 0;
-      // Header-only read; originals are already orientation-corrected by copy-exif.
-      const coverFile = sortedFiles[cover];
-      if (coverFile === undefined) throw new Error(`Photo stack ${id} has no files`);
-      const meta = await sharp(resolve(photoDir, coverFile)).metadata();
-      return { id, files: sortedFiles, cover, w: meta.width, h: meta.height };
+      // Header-only reads; originals are already orientation-corrected by copy-exif.
+      const dims = await photoDims(photoDir, sortedFiles);
+      const coverDims = dims[cover];
+      if (coverDims === undefined) throw new Error(`Photo stack ${id} has no files`);
+      return { id, files: sortedFiles, cover, w: coverDims[0], h: coverDims[1], dims };
     }),
   );
 
