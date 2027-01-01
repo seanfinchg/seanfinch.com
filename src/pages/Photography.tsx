@@ -29,6 +29,7 @@ import {
 import exifDb from "../data/photo-exif.json";
 import type { ExifEntry } from "../data/schemas";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
+import { photoBox } from "../lib/photo-box";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const isEditedFile = (f: string): boolean => /[_-]edit(ed)?$/i.test(f.replace(/\.webp$/i, ""));
@@ -150,7 +151,7 @@ const PhotoTile: React.FC<{ stack: PhotoStack; onOpen: () => void }> = ({ stack,
         onLoad={() => {
           setLoaded(true);
         }}
-        className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500
+        className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-150
           ease-out group-hover:scale-[1.04] ${loaded ? "opacity-100" : "opacity-0"}`}
       />
 
@@ -289,6 +290,10 @@ const Photography: React.FC = () => {
   const currentFile = currentStack
     ? (currentStack.files[versionIdx] ?? coverFile(currentStack))
     : null;
+  const currentDims =
+    currentStack && currentFile
+      ? currentStack.dims[currentStack.files.indexOf(currentFile)]
+      : undefined;
   const compare = compareFor === currentStack?.id;
   const fullQuality = fullQualityFor === currentStack?.id;
 
@@ -838,12 +843,13 @@ const Photography: React.FC = () => {
                           ? {}
                           : { srcSet: lightboxSrcSet(currentFile), sizes: LIGHTBOX_SIZES })}
                         alt={photoAlt(currentStack.id)}
-                        // Cover dimensions reserve the box so the blurred thumb
-                        // placeholder shows while the large image streams in.
-                        {...(currentFile === coverFile(currentStack)
-                          ? { width: currentStack.w, height: currentStack.h }
-                          : {})}
-                        style={{ backgroundImage: `url("${photoThumb(currentFile)}")` }}
+                        // Known dimensions size the box up front, so the thumb
+                        // placeholder shows at once while the large image streams in.
+                        {...(currentDims ? { width: currentDims[0], height: currentDims[1] } : {})}
+                        style={{
+                          ...photoBox(currentDims),
+                          backgroundImage: `url("${photoThumb(currentFile)}")`,
+                        }}
                         className="max-h-[calc(100dvh-9rem)] h-auto min-w-0 w-auto max-w-full object-contain rounded
                         shadow-2xl select-none cursor-zoom-in bg-cover bg-center"
                       />
