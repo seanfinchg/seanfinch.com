@@ -1,7 +1,46 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
+import type { IconType } from "react-icons";
+import {
+  LuClock,
+  LuExternalLink,
+  LuGamepad2,
+  LuHandshake,
+  LuHardDrive,
+  LuLayoutTemplate,
+  LuNetwork,
+  LuPlay,
+  LuPlug,
+  LuRadar,
+  LuServer,
+  LuTerminal,
+  LuFolderUp,
+} from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectProps, ProjectStatus, Shelf } from "../data/projects";
+import { SHELF_ICONS } from "../lib/shelf-icons";
+import { StackChips, StackStrip } from "./Stack";
+
+// A glyph for units that have no public site to screenshot.
+const UNIT_ICONS: Record<string, IconType> = {
+  homelab: LuServer,
+  "port-scanner": LuRadar,
+  "attack-surface-mapper": LuNetwork,
+  whenabouts: LuClock,
+  "personal-website": LuLayoutTemplate,
+  nufs: LuHardDrive,
+  threetrios: LuGamepad2,
+  "mini-shell": LuTerminal,
+  "ftp-client": LuFolderUp,
+  "tcp-client": LuPlug,
+};
+
+/** The demo a unit's Live button opens, if it has a real one (not this site, not a placeholder). */
+const liveDemo = (project: ProjectProps): string | undefined =>
+  project.demoLink && !project.placeholderDemo && project.demoLink !== "https://seanfinch.com/"
+    ? project.demoLink
+    : undefined;
 
 const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
   <span className="led" data-status={status}>
@@ -10,18 +49,69 @@ const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
   </span>
 );
 
+// A link that stays in the app for "/..." paths and leaves it otherwise.
+const AnyLink: React.FC<{
+  to: string;
+  className?: string;
+  children: React.ReactNode;
+  "aria-label"?: string;
+}> = ({ to, children, ...rest }) =>
+  to.startsWith("/") ? (
+    <Link to={to} {...rest}>
+      {children}
+    </Link>
+  ) : (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  );
+
 // "open", "diagrams" and "code", each with the project name for screen readers.
 const ProjectLinks: React.FC<{ project: ProjectProps }> = ({ project }) => {
   const name = <span className="sr-only"> {project.title}</span>;
   return (
     <>
-      {project.demoLink?.startsWith("/") && <Link to={project.demoLink}>open{name}</Link>}
-      {project.demoLink && !project.demoLink.startsWith("/") && (
-        <a href={project.demoLink}>open{name}</a>
+      {project.demoLink && (
+        <AnyLink to={project.demoLink}>
+          <LuExternalLink aria-hidden="true" focusable="false" />
+          open{name}
+        </AnyLink>
       )}
-      {project.diagrams && <Link to="/projects/homelab">diagrams{name}</Link>}
-      {project.githubLink && <a href={project.githubLink}>code{name}</a>}
+      {project.diagrams && (
+        <Link to="/projects/homelab">
+          <LuNetwork aria-hidden="true" focusable="false" />
+          diagrams{name}
+        </Link>
+      )}
+      {project.githubLink && (
+        <a href={project.githubLink}>
+          <SiGithub aria-hidden="true" focusable="false" />
+          code{name}
+        </a>
+      )}
     </>
+  );
+};
+
+/** The faceplate on the left of a unit: a screenshot of the live site, or a glyph. */
+const UnitTile: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => {
+  const Icon = UNIT_ICONS[project.slug] ?? SHELF_ICONS[project.shelf];
+  return (
+    <span className="unit-tile" aria-hidden="true">
+      {project.preview ? (
+        <img
+          src={`/thumbs/${project.slug}.webp`}
+          alt=""
+          width={96}
+          height={60}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <Icon focusable="false" />
+      )}
+      <span className="unit-u">U{u}</span>
+    </span>
   );
 };
 
@@ -52,60 +142,91 @@ const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }
     ref.current.scrollIntoView({ block: "center" });
   }, [hash, project.slug]);
 
+  const demo = liveDemo(project);
+
   return (
     <li
       className="unit"
       id={project.slug}
       data-accent={project.shelf}
       data-kind={project.kind}
+      data-live={demo ? "" : undefined}
       style={{ "--i": u - 1 } as React.CSSProperties}
     >
       <details ref={ref}>
         <summary className="unit-face" onKeyDown={moveBetweenUnits}>
-          <span className="unit-u" aria-hidden="true">
-            U{u}
-          </span>
-          <span>
+          <UnitTile project={project} u={u} />
+          <span className="unit-id">
             <h3 className="unit-name">
               {project.title}
               {project.kind === "client" && (
-                <span className="unit-tag">{project.clientTag ?? "for a client"}</span>
+                <span className="unit-tag">
+                  <LuHandshake aria-hidden="true" focusable="false" />
+                  {project.clientTag ?? "for a client"}
+                </span>
               )}
             </h3>
-            <span className="unit-stack">{project.technologies.slice(0, 3).join(" · ")}</span>
+            <StackStrip items={project.technologies.slice(0, 4)} />
           </span>
           <span className="unit-summary">{project.summary}</span>
-          <Led status={project.status} />
+          {/* With a demo, the Live button (outside the summary) sits in this slot. */}
+          {demo ? (
+            <span className="unit-slot">
+              <span className="sr-only">Status: {project.status}</span>
+            </span>
+          ) : (
+            <Led status={project.status} />
+          )}
           <span className="unit-handle" aria-hidden="true">
             +
           </span>
         </summary>
         <div className="unit-detail">
-          {project.note && <p className="unit-note">{project.note}</p>}
-          {Array.isArray(project.description) ? (
-            <ul>
-              {project.description.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          ) : (
-            <p>{project.description}</p>
-          )}
+          <div className="unit-sheet">
+            <div>
+              {project.note && <p className="unit-note">{project.note}</p>}
+              {Array.isArray(project.description) ? (
+                <ul>
+                  {project.description.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{project.description}</p>
+              )}
+            </div>
+            {project.preview && demo && (
+              <AnyLink to={demo} className="unit-shot">
+                <img
+                  src={`/thumbs/${project.slug}.webp`}
+                  alt={`${project.title}, home page`}
+                  width={400}
+                  height={250}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </AnyLink>
+            )}
+          </div>
           <dl>
             <div>
               <dt>when</dt>
               <dd>{project.dateRange}</dd>
             </div>
-            <div>
-              <dt>stack</dt>
-              <dd>{project.technologies.join(" · ")}</dd>
-            </div>
           </dl>
+          <StackChips items={project.technologies} label={`${project.title} stack`} />
           <p className="unit-links">
             <ProjectLinks project={project} />
           </p>
         </div>
       </details>
+      {demo && (
+        <AnyLink to={demo} className="unit-live" aria-label={`Live demo: ${project.title}`}>
+          <span className="led" data-status={project.status} aria-hidden="true" />
+          <LuPlay aria-hidden="true" focusable="false" />
+          Live
+        </AnyLink>
+      )}
     </li>
   );
 };

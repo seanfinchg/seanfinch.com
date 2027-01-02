@@ -47,6 +47,13 @@ export interface ProjectProps {
   clientTag?: string;
   /** Said on the spec sheet, e.g. who the client was and what the team was. */
   note?: string;
+  /**
+   * A screenshot of the public site, in public/thumbs/<slug>.webp (400x250). Only for
+   * public sites; never the homelab or anything private.
+   */
+  preview?: boolean;
+  /** Set when the demo link is only a placeholder page, so the unit gets no Live button. */
+  placeholderDemo?: boolean;
 }
 
 export const projects: ProjectProps[] = [
@@ -68,6 +75,7 @@ export const projects: ProjectProps[] = [
     ],
     technologies: ["Next.js", "Payload CMS", "TypeScript", "Postgres", "Docker"],
     demoLink: "https://kashmir.seanfinch.com/",
+    preview: true,
     dateRange: "Fall 2026",
     featured: true,
   },
@@ -112,11 +120,10 @@ export const projects: ProjectProps[] = [
     slug: "job-search",
     shelf: "web",
     kind: "personal",
-    summary:
-      "Polls 8 applicant-tracking platforms and tracks 10,000+ open postings from about 1,000 companies.",
+    summary: "Tracks 10,000+ open postings from about 1,000 companies.",
     status: "live",
     description: [
-      "Sources include Greenhouse, Lever, Ashby and Workday",
+      "Polls 8 applicant-tracking platforms, including Greenhouse, Lever, Ashby and Workday",
       "Normalizes and de-duplicates postings across sources by content hash, filters them against YAML role profiles, and tags each by level and discipline",
       "Deterministic and free to run: no LLM or paid APIs in the pipeline; results persist in SQLite and refresh daily to a React dashboard",
       "Adding a job board is one adapter file; tests enforce that the engine never hardcodes a platform or seniority level",
@@ -124,6 +131,7 @@ export const projects: ProjectProps[] = [
     technologies: ["Python", "SQLite", "React", "TypeScript", "Vite", "Netlify"],
     githubLink: "https://github.com/seanfinchg/jobs.seanfinch.com",
     demoLink: "https://jobs.seanfinch.com/",
+    preview: true,
     dateRange: "September 2026 – Present",
     featured: true,
   },
@@ -132,11 +140,10 @@ export const projects: ProjectProps[] = [
     slug: "electa",
     shelf: "web",
     kind: "personal",
-    summary:
-      "US politics in one place: how to vote, polls, maps, races and results, with an election-night dashboard.",
+    summary: "US politics in one place, with an election-night dashboard.",
     status: "live",
     description: [
-      "Everything comes from public sources and is credited to them, with past elections alongside the current one",
+      "How to vote, polls, maps, races and results, all from public sources and credited to them, with past elections alongside the current one",
       "Election-night dashboard with chamber balance bars, a live calls feed, closest races and results depth (counted, remaining, lead size, shifts from past elections)",
       "Typed source adapters validate every feed with Zod; accessible SVG maps of states and all 435 House districts built with d3-geo",
       "Strict neutrality rules in code: no party favored in ordering, color or wording, enforced by tests and review checks",
@@ -144,6 +151,7 @@ export const projects: ProjectProps[] = [
     technologies: ["Next.js", "React", "TypeScript", "MUI", "Tailwind CSS", "D3", "Zod"],
     githubLink: "https://github.com/seanfinchg/electa",
     demoLink: "https://electa.seanfinch.com/",
+    preview: true,
     dateRange: "November 2026 – Present",
     featured: true,
   },
@@ -152,14 +160,16 @@ export const projects: ProjectProps[] = [
     slug: "cipher-tools",
     shelf: "security",
     kind: "personal",
-    summary: "Caesar, Vigenère, Atbash and ROT13 in the browser. No text is sent anywhere.",
+    summary: "Caesar, Vigenère, Atbash and ROT13, right in the browser.",
     status: "live",
     description: [
+      "Runs entirely in the page: no text is sent anywhere",
       "Caesar has an adjustable shift, updates as you type, and can brute-force all 25 shifts",
       "Options to keep or drop capitalization and punctuation",
     ],
     technologies: ["React.js", "TypeScript", "Tailwind CSS"],
     demoLink: "/projects/cipher-tools",
+    preview: true,
     dateRange: "March 2026 – Present",
     featured: true,
   },
@@ -204,6 +214,7 @@ export const projects: ProjectProps[] = [
     technologies: ["React.js", "JavaScript", "Tailwind CSS"],
     githubLink: "https://github.com/seanfinchg/whenabouts.seanfinch.com",
     demoLink: "https://whenabouts.seanfinch.com/",
+    placeholderDemo: true,
     dateRange: "March 2024 – Present",
   },
   {
@@ -211,13 +222,13 @@ export const projects: ProjectProps[] = [
     slug: "storefront",
     shelf: "web",
     kind: "personal",
-    summary:
-      "A storefront for baked goods, with a checkout that handles order tracking and delivery.",
+    summary: "A baked-goods storefront with checkout, order tracking and delivery.",
     status: "live",
     description: "Built to work as well on a phone as on a desktop.",
     technologies: ["React.js", "Tailwind", "TypeScript"],
     githubLink: "https://github.com/seanfinchg/finchfamilyfudge.com",
     demoLink: "https://finchfamilyfudge.com/",
+    preview: true,
     dateRange: "November 2024 – Present",
   },
   {
@@ -262,10 +273,10 @@ export const projects: ProjectProps[] = [
     slug: "mini-shell",
     shelf: "coursework",
     kind: "personal",
-    summary: "A Linux shell in C with built-ins, pipes and a tokenizer for quoted strings.",
+    summary: "A Linux shell in C with built-ins and pipes.",
     status: "done",
     description:
-      "The tokenizer also handles special characters, and programs run and connect through POSIX system calls.",
+      "A tokenizer handles quoted strings and special characters, and programs run and connect through POSIX system calls.",
     technologies: ["C", "Python", "POSIX"],
     dateRange: "October 2024",
   },
@@ -289,6 +300,7 @@ export const projects: ProjectProps[] = [
     ],
     githubLink: "https://github.com/Biblio-Connect/BiblioConnect",
     demoLink: "https://biblioconnect.seanfinch.com/",
+    preview: true,
     dateRange: "March 2024",
   },
   {
@@ -296,7 +308,7 @@ export const projects: ProjectProps[] = [
     slug: "ftp-client",
     shelf: "coursework",
     kind: "personal",
-    summary: "A basic FTP client that sends files to and fetches files from a server.",
+    summary: "An FTP client that sends and fetches files.",
     status: "done",
     description: "Written in Python for coursework.",
     technologies: ["Python"],
@@ -307,7 +319,7 @@ export const projects: ProjectProps[] = [
     slug: "tcp-client",
     shelf: "coursework",
     kind: "personal",
-    summary: "A basic TCP client that talks to a server to solve a Worldle-like word game.",
+    summary: "A TCP client that works with a server to solve a Worldle-like word game.",
     status: "done",
     description: "Written in Python for coursework.",
     technologies: ["Python"],
