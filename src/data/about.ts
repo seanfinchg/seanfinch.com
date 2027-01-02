@@ -3,7 +3,7 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface LeadershipRole {
+interface LeadershipRole {
   role: string;
   period: string;
   active?: boolean;

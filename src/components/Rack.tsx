@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectProps, ProjectStatus } from "../data/projects";
 
-export const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
+const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
   <span className="led" data-status={status}>
     <span className="sr-only">Status: </span>
     {status}
@@ -41,7 +41,7 @@ const moveBetweenUnits = (e: React.KeyboardEvent<HTMLElement>): void => {
  * LED; opening it slides out the spec sheet with the full write-up and links.
  * It's a plain <details>, so it opens without JavaScript too.
  */
-export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => {
+const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => {
   const ref = useRef<HTMLDetailsElement>(null);
   const { hash } = useLocation();
 
