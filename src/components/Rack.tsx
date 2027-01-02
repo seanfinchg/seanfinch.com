@@ -2,7 +2,7 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import type { ProjectProps, ProjectStatus } from "../data/projects";
 
-export const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
+const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
   <span className="led" data-status={status}>
     <span className="sr-only">Status: </span>
     {status}
@@ -51,7 +51,7 @@ interface RackUnitProps {
 }
 
 /** One project as a 1U unit: label, one line, status LED and links. */
-export const RackUnit: React.FC<RackUnitProps> = ({ project, u, detail = false }) => (
+const RackUnit: React.FC<RackUnitProps> = ({ project, u, detail = false }) => (
   <li className="unit" id={detail ? project.slug : undefined}>
     <span className="unit-u" aria-hidden="true">
       U{u}

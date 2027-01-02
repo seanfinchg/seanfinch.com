@@ -9,6 +9,10 @@ pre-commit:
       glob: "*.{ts,tsx,js,mjs}"
       run: sh scripts/tool.sh pnpm exec eslint --max-warnings 0 {staged_files}
 
+    - name: a11y
+      glob: "*.{tsx,jsx}"
+      run: sh scripts/tool.sh pnpm exec oxlint --deny-warnings {staged_files}
+
     # Optional: needs gitleaks on PATH (https://github.com/gitleaks/gitleaks).
     # CI always scans the full history, so skipping here is safe.
     - name: secrets
