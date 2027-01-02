@@ -54,7 +54,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       )}
       {!hideContent && (
         <>
-          <h3 className="font-bold mb-1.5 font-monospace text-sm">Technologies employed:</h3>
+          <h3 className="font-bold mb-1.5 font-monospace text-sm">Built with</h3>
           <div className="mb-3 flex flex-wrap gap-2">
             {technologies.map((tech) => (
               <span
@@ -108,7 +108,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     <div className={wrapperClasses}>
       {featured && (
         <div className="absolute -top-4 left-4 bg-green-700 text-white px-4 py-1 rounded-full text-sm font-bold font-monospace">
-          ⭐ {badgeLabel ?? title}
+          {badgeLabel ?? title}
         </div>
       )}
       <div className={featured ? "pt-4" : ""}>{cardContent}</div>

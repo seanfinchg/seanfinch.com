@@ -46,7 +46,7 @@ const Home: React.FC = () => {
 
   usePageMeta(
     "Home",
-    "Incoming Security Engineer at Palo Alto Networks, previously Neuralink. B.S. Computer Science at Northeastern University (Class of 2027) — security engineering, homelab, music, and photography.",
+    "Incoming Security Engineer at Palo Alto Networks, previously at Neuralink. Computer Science at Northeastern University, class of 2027. Security engineering, homelab, music and photography.",
   );
 
   return (
@@ -79,10 +79,10 @@ const Home: React.FC = () => {
             Incoming Security Engineer at Palo Alto Networks · July 2027
           </p>
           <p className="relative mb-1 mx-4 font-raleway font-bold text-muted-foreground">
-            B.S. Computer Science | Music Minor
+            B.S. Computer Science, Music minor
           </p>
           <p className="relative mb-1 mx-4 font-raleway font-bold text-muted-foreground">
-            Northeastern University | Class of 2027
+            Northeastern University, class of 2027
           </p>
           <p className="relative mb-6 mx-4 font-raleway font-bold text-muted-foreground">
             Student · Homelabber · Musician · Photographer
@@ -142,7 +142,7 @@ const Home: React.FC = () => {
                 />
                 <div className="flex-1 min-w-0 text-left">
                   <p className="font-monospace text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
-                    About Me
+                    About
                   </p>
                   <p className="font-jost font-extrabold text-lg leading-tight mb-2">Sean Finch</p>
                   <div className="flex flex-wrap gap-1.5 mb-2.5">
@@ -170,7 +170,7 @@ const Home: React.FC = () => {
 
           <div className="w-full flex flex-col items-center px-4">
             <div className="relative mb-6">
-              <h2 className="text-3xl font-bold font-jost">Featured Experiences</h2>
+              <h2 className="text-3xl font-bold font-jost">Featured experience</h2>
               <div className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-sky-400 to-transparent" />
             </div>
             {experiences
@@ -188,7 +188,7 @@ const Home: React.FC = () => {
                 </div>
               ))}
             <div className="relative mb-6 mt-4">
-              <h2 className="text-3xl font-bold font-jost">Featured Projects</h2>
+              <h2 className="text-3xl font-bold font-jost">Featured projects</h2>
               <div className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-green-500 to-transparent" />
             </div>
             {projects

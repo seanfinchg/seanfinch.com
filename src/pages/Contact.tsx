@@ -9,7 +9,7 @@ const Contact: React.FC = () => {
 
   usePageMeta("Contact", "Get in touch with Sean Finch.");
 
-  // Assembled at click time — never a plain harvestable string in the DOM
+  // Built at click time so the address never sits in the DOM for scrapers.
   const openEmail = (): void => {
     const addr = ["contact", "seanfinch", "com"].join("@").replace("@seanfinch@", "@seanfinch.");
     window.location.href = "mailto:" + addr;
@@ -34,7 +34,7 @@ const Contact: React.FC = () => {
           </p>
           <h1 className="text-5xl font-extrabold mb-4 font-jost">Contact</h1>
           <p className="mb-12 text-muted-foreground font-raleway max-w-xs">
-            Reach me directly — I check both regularly.
+            Email or LinkedIn, I check both.
           </p>
 
           <div className="w-full flex flex-col sm:flex-row gap-4">

@@ -45,10 +45,10 @@ export const projects: ProjectProps[] = [
   {
     title: "Cipher Tools",
     description: [
-      "Interactive web-based cryptography tools for encoding, decoding, and analyzing classical ciphers",
-      "Features Caesar cipher with customizable shift values, brute-force decryption, and real-time encoding/decoding",
-      "Includes options to preserve capitalization and punctuation for flexible text transformation",
-      "All encryption happens locally in the browser, ensuring complete privacy with no external data transmission",
+      "Browser tools for four classical ciphers: Caesar, Vigenère, Atbash and ROT13",
+      "Caesar has an adjustable shift, updates as you type, and can brute-force all 25 shifts",
+      "Options to keep or drop capitalization and punctuation",
+      "Everything runs in the browser; no text is sent anywhere",
     ],
     technologies: ["React.js", "TypeScript", "Tailwind CSS"],
     demoLink: "/projects/cipher-tools",
@@ -84,16 +84,16 @@ export const projects: ProjectProps[] = [
   {
     title: "Storefront Website",
     description:
-      "This responsive website was designed and developed to showcase baked goods and ensure accessibility across devices. Dynamic features were implemented to enhance user engagement and provide seamless navigation, creating a user-friendly shopping experience. Additionally, a robust checkout system was integrated to streamline order tracking and facilitate efficient product delivery, ensuring a smooth and satisfying experience for customers.",
+      "A storefront for baked goods that works on phones and desktops, with a checkout that handles order tracking and delivery.",
     technologies: ["React.js", "Tailwind", "TypeScript"],
     githubLink: "https://github.com/seanfinchg/finchfamilyfudge.com",
     demoLink: "https://finchfamilyfudge.com/",
-    dateRange: "Nov 2024 – Present",
+    dateRange: "November 2024 – Present",
   },
   {
     title: "Personal Website",
     description:
-      "This website, built using React, Tailwind CSS, and TypeScript, serves as a professional portfolio to highlight my projects and technical expertise. It features a responsive design to enhance accessibility and personal branding, integrates light and dark mode with device theme detection and a manual toggle for user personalization, and leverages modern web technologies to optimize performance, reducing load times and improving the overall user experience.",
+      "This site. Built with React, TypeScript and Tailwind CSS, with light and dark themes that follow your device or a manual toggle. Photos are served as resized WebP copies and heavier pages load on demand, to keep load times down.",
     technologies: ["React.js", "Tailwind", "TypeScript"],
     githubLink: "https://github.com/seanfinchg/seanfinch.com",
     demoLink: "https://seanfinch.com/",
@@ -102,9 +102,9 @@ export const projects: ProjectProps[] = [
   {
     title: "Homelab Infrastructure",
     description: [
-      "Built and maintain a production-grade home server on TrueNAS and Kubernetes, self-hosting 15+ services for 10+ users",
-      "Deployed Wazuh agents for security logging and alerting on suspicious activity across the lab",
-      "Continuously scan 15+ services and 15+ endpoints for exposure with OpenVAS, securing access via Tailscale and Nginx",
+      "Built and maintain a home server on TrueNAS and Kubernetes that hosts 15+ services for 10+ users",
+      "Wazuh agents log security events and alert on suspicious activity across the lab",
+      "OpenVAS scans 15+ services and 15+ endpoints for exposure; remote access goes through Tailscale and Nginx",
     ],
     technologies: [
       "TrueNAS SCALE",
@@ -133,28 +133,28 @@ export const projects: ProjectProps[] = [
   {
     title: "NUFS File System",
     description:
-      "Engineered an in-memory filesystem using the FUSE API, supporting over 20 file operations. Designed modular components for efficient bitmap, block, and storage management, facilitating streamlined file allocation and system performance.",
+      "An in-memory filesystem on the FUSE API that supports 20+ file operations, with separate modules for the bitmap, block allocation and storage.",
     technologies: ["C", "FUSE"],
-    dateRange: "December 2024 – December 2024",
+    dateRange: "December 2024",
   },
   {
     title: "ThreeTrios",
     description:
-      "ThreeTrios is a strategic card game developed with a focus on Object-Oriented Design principles, leveraging abstraction and polymorphism to enhance code reusability and user engagement. The project features a modular MVC architecture built with encapsulation, ensuring scalability and simplifying the integration of new features. Comprehensive unit and integration tests were implemented to validate game logic, delivering a robust and error-free gameplay experience while maintaining high development standards.",
+      "A strategy card game in Java, built as an exercise in object-oriented design: an MVC structure with a Swing view, where abstraction and polymorphism keep new features from touching the core game logic. JUnit unit and integration tests cover the rules.",
     technologies: ["Java", "JUnit", "Swing"],
-    dateRange: "December 2024 – December 2024",
+    dateRange: "December 2024",
   },
   {
     title: "Mini-Shell",
     description:
-      "Developed a custom Linux shell in C, supporting built-in commands, piping, and input tokenization with advanced features like quoted strings and special characters. Integrated POSIX system calls for process execution and inter-process communication, ensuring robust functionality.",
+      "A Linux shell in C with built-in commands, pipes, and a tokenizer that handles quoted strings and special characters. It runs programs and connects them with POSIX system calls.",
     technologies: ["C", "Python", "POSIX"],
-    dateRange: "October 2024 – October 2024",
+    dateRange: "October 2024",
   },
   {
     title: "BiblioConnect",
     description:
-      "A book recommendation application that allows users to discover new books based on their preferences. The application was developed using React.js, Express.js, and SQLite. Developed for PawHacks 2024 alongside Jonathan Ding, Eric Huang, and Shishir Pokhrel. Currently a work in progress.",
+      "A book recommendation app that suggests books based on what you like. Built with React, Express and SQLite at PawHacks 2024 with Jonathan Ding, Eric Huang and Shishir Pokhrel. Work in progress.",
     technologies: [
       "TypeScript",
       "JavaScript",
@@ -166,20 +166,18 @@ export const projects: ProjectProps[] = [
     ],
     githubLink: "https://github.com/Biblio-Connect/BiblioConnect",
     demoLink: "https://biblioconnect.seanfinch.com/",
-    dateRange: "March 2024 – March 2024",
+    dateRange: "March 2024",
   },
   {
     title: "FTP Client",
-    description:
-      "Developed a basic FTP Client to interface with a server to send, receive, and transfer files between the server and the client.",
+    description: "A basic FTP client that sends files to and fetches files from a server.",
     technologies: ["Python"],
-    dateRange: "January 2024 – January 2024",
+    dateRange: "January 2024",
   },
   {
     title: "TCP Client",
-    description:
-      "Developed a basic TCP Client to interface with a server to solve a Worldle-like word game.",
+    description: "A basic TCP client that talks to a server to solve a Worldle-like word game.",
     technologies: ["Python"],
-    dateRange: "January 2024 – January 2024",
+    dateRange: "January 2024",
   },
 ];
