@@ -29,6 +29,7 @@ import {
 import exifDb from "../data/photo-exif.json";
 import type { ExifEntry } from "../data/schemas";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
+import { photoBox } from "../lib/photo-box";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const isEditedFile = (f: string): boolean => /[_-]edit(ed)?$/i.test(f.replace(/\.webp$/i, ""));
@@ -150,7 +151,7 @@ const PhotoTile: React.FC<{ stack: PhotoStack; onOpen: () => void }> = ({ stack,
         onLoad={() => {
           setLoaded(true);
         }}
-        className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500
+        className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-150
           ease-out group-hover:scale-[1.04] ${loaded ? "opacity-100" : "opacity-0"}`}
       />
 
@@ -162,7 +163,7 @@ const PhotoTile: React.FC<{ stack: PhotoStack; onOpen: () => void }> = ({ stack,
           group-focus-visible:translate-y-0 transition-all duration-200"
         aria-hidden="true"
       >
-        <span className="font-jost font-semibold text-white text-sm leading-tight">
+        <span className="font-semibold text-white text-sm leading-tight">
           {photoTitle(stack.id)}
         </span>
         {tags.length > 0 && (
@@ -289,6 +290,10 @@ const Photography: React.FC = () => {
   const currentFile = currentStack
     ? (currentStack.files[versionIdx] ?? coverFile(currentStack))
     : null;
+  const currentDims =
+    currentStack && currentFile
+      ? currentStack.dims[currentStack.files.indexOf(currentFile)]
+      : undefined;
   const compare = compareFor === currentStack?.id;
   const fullQuality = fullQualityFor === currentStack?.id;
 
@@ -354,6 +359,13 @@ const Photography: React.FC = () => {
     updateParams((p) => {
       p.set("photo", target.id);
     }, true);
+  };
+
+  // Clicking the dark backdrop closes the viewer; clicks inside the photo, the version
+  // filmstrip and the mobile bar (marked data-lightbox-content) don't.
+  const onBackdropClick = (e: React.MouseEvent): void => {
+    if (e.target instanceof Element && e.target.closest("[data-lightbox-content]")) return;
+    close();
   };
 
   const close = (): void => {
@@ -518,10 +530,10 @@ const Photography: React.FC = () => {
             <p className="font-monospace text-amber-400/90 text-xs tracking-[0.4em] uppercase mb-4">
               Portfolio
             </p>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-jost font-extrabold text-white mb-4 tracking-tight">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight">
               Photography
             </h1>
-            <p className="font-raleway text-neutral-200 text-base sm:text-lg leading-relaxed mb-5">
+            <p className="text-neutral-200 text-base sm:text-lg leading-relaxed mb-5">
               Street scenes, city nights, and the occasional coastline — whatever catches my eye.
             </p>
             <p className="font-monospace text-neutral-400 text-[11px] sm:text-xs tracking-[0.18em] uppercase mb-6">
@@ -562,7 +574,7 @@ const Photography: React.FC = () => {
               <span className="block font-monospace text-[10px] uppercase tracking-[0.3em] text-neutral-400 mb-1">
                 Featured
               </span>
-              <span className="block font-jost font-semibold text-white text-lg group-hover:text-amber-300 transition-colors">
+              <span className="block font-semibold text-white text-lg group-hover:text-amber-300 transition-colors">
                 {photoTitle(featured.id)} →
               </span>
             </button>
@@ -642,10 +654,8 @@ const Photography: React.FC = () => {
             isLight ? "border-neutral-200 bg-white/60" : "border-neutral-800 bg-neutral-900/40"
           }`}
         >
-          <p className="font-jost text-xl font-semibold mb-2">There&rsquo;s more on Instagram</p>
-          <p
-            className={`font-raleway text-sm mb-5 ${isLight ? "text-neutral-600" : "text-neutral-400"}`}
-          >
+          <p className="text-xl font-semibold mb-2">There&rsquo;s more on Instagram</p>
+          <p className={`text-sm mb-5 ${isLight ? "text-neutral-600" : "text-neutral-400"}`}>
             New shots usually land there first.
           </p>
           <a
@@ -689,13 +699,15 @@ const Photography: React.FC = () => {
       {isOpen &&
         currentFile &&
         createPortal(
+          // Backdrop click is a mouse shortcut: Escape and the Close button do the same from the keyboard.
+          // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
           <div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${photoTitle(currentStack.id)} — photo ${lbIndex + 1} of ${navList.length}`}
             className="fixed inset-0 z-50 bg-black/95 flex flex-col"
-            onClick={close}
+            onClick={onBackdropClick}
           >
             {/* Top bar */}
             <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 shrink-0">
@@ -715,7 +727,7 @@ const Photography: React.FC = () => {
                     {isEditedFile(currentFile) ? "Edited" : "Original"}
                   </span>
                 )}
-                <h2 className="font-jost text-sm sm:text-base font-semibold text-white truncate">
+                <h2 className="text-sm sm:text-base font-semibold text-white truncate">
                   {photoTitle(currentStack.id)}
                 </h2>
               </div>
@@ -791,9 +803,7 @@ const Photography: React.FC = () => {
               {/* Image + EXIF */}
               <div
                 className="flex items-center justify-center gap-4 flex-1 min-w-0 min-h-0 h-full overflow-hidden"
-                onClick={(e) => {
-                  e.stopPropagation();
-                }}
+                data-lightbox-content
                 onTouchStart={onTouchStart}
                 onTouchEnd={onTouchEnd}
               >
@@ -838,12 +848,13 @@ const Photography: React.FC = () => {
                           ? {}
                           : { srcSet: lightboxSrcSet(currentFile), sizes: LIGHTBOX_SIZES })}
                         alt={photoAlt(currentStack.id)}
-                        // Cover dimensions reserve the box so the blurred thumb
-                        // placeholder shows while the large image streams in.
-                        {...(currentFile === coverFile(currentStack)
-                          ? { width: currentStack.w, height: currentStack.h }
-                          : {})}
-                        style={{ backgroundImage: `url("${photoThumb(currentFile)}")` }}
+                        // Known dimensions size the box up front, so the thumb
+                        // placeholder shows at once while the large image streams in.
+                        {...(currentDims ? { width: currentDims[0], height: currentDims[1] } : {})}
+                        style={{
+                          ...photoBox(currentDims),
+                          backgroundImage: `url("${photoThumb(currentFile)}")`,
+                        }}
                         className="max-h-[calc(100dvh-9rem)] h-auto min-w-0 w-auto max-w-full object-contain rounded
                         shadow-2xl select-none cursor-zoom-in bg-cover bg-center"
                       />
@@ -926,9 +937,7 @@ const Photography: React.FC = () => {
             {!compare && currentStack.files.length > 1 && (
               <div
                 className="shrink-0 flex items-center justify-center gap-2 py-2 border-t border-neutral-800/60"
-                onClick={(e) => {
-                  e.stopPropagation();
-                }}
+                data-lightbox-content
               >
                 {currentStack.files.map((f, vi) => (
                   <button
@@ -958,9 +967,7 @@ const Photography: React.FC = () => {
             {/* Mobile bottom bar: prev/next + EXIF */}
             <div
               className="md:hidden flex items-center justify-between gap-3 px-3 py-3 shrink-0 border-t border-neutral-800 font-monospace"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
+              data-lightbox-content
             >
               <IconButton
                 label="Previous photo"

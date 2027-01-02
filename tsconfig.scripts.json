@@ -8,6 +8,7 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "strict": true,
@@ -19,5 +20,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["scripts", "eslint.config.js"]
+  "include": ["scripts", "src/lib/photo-box.ts", "src/lib/ciphers.ts", "eslint.config.js"]
 }

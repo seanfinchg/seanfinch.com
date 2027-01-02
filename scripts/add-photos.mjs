@@ -9,7 +9,7 @@
  * immutably for a year, so a published filename must never change content.
  *
  * Encoding matches copy-exif.mjs: EXIF orientation applied to pixels, WebP
- * quality 85, metadata kept so `npm run photos:sanitize` can strip the
+ * quality 85, metadata kept so `pnpm run photos:sanitize` can strip the
  * identifying tags and stamp attribution. Run that next, then add a
  * src/data/photo-meta.json entry and an EXIF entry (scripts/extract-exif.mjs,
  * or by hand) for each new stack. `node scripts/photo-meta-audit.mjs` checks.
@@ -68,5 +68,6 @@ for (const src of sources) {
 }
 
 console.log(`\n${added} added, ${refused} refused${dryRun ? " (dry run)" : ""}`);
-if (added > 0) console.log("NEXT: npm run photos:sanitize, then node scripts/photo-meta-audit.mjs");
+if (added > 0)
+  console.log("NEXT: pnpm run photos:sanitize, then node scripts/photo-meta-audit.mjs");
 process.exit(refused > 0 ? 1 : 0);

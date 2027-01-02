@@ -1,32 +1,45 @@
-/* eslint-disable react-refresh/only-export-components -- a context module
-   intentionally exports the provider component plus its context + hook. */
+/* eslint-disable react-refresh/only-export-components -- the provider and its hook live together. */
 import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
-export interface ThemeContextProps {
+interface ThemeContextProps {
   theme: Theme;
   setTheme: React.Dispatch<React.SetStateAction<Theme>>;
 }
 
-export const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
+const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
+
+const STORAGE_KEY = "theme";
+const systemTheme = (): Theme =>
+  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+// The device decides until the switch is flipped; after that the choice is remembered.
+const savedTheme = (): Theme | null => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved === "light" || saved === "dark" ? saved : null;
+};
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() =>
-    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-  );
+  const [theme, setThemeState] = useState<Theme>(() => savedTheme() ?? systemTheme());
+
+  const setTheme: React.Dispatch<React.SetStateAction<Theme>> = (value) => {
+    setThemeState((prev) => {
+      const next = typeof value === "function" ? value(prev) : value;
+      localStorage.setItem(STORAGE_KEY, next);
+      return next;
+    });
+  };
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const changeTheme = (): void => {
-      setTheme(mediaQuery.matches ? "dark" : "light");
+    const followDevice = (): void => {
+      if (!savedTheme()) setThemeState(systemTheme());
     };
-
-    mediaQuery.addEventListener("change", changeTheme);
-
+    mediaQuery.addEventListener("change", followDevice);
     return () => {
-      mediaQuery.removeEventListener("change", changeTheme);
+      mediaQuery.removeEventListener("change", followDevice);
     };
   }, []);
 

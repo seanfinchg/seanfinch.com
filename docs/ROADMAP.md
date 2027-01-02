@@ -17,8 +17,8 @@ stack (React 19 + Vite + Tailwind, deployed on Netlify):
 Install:
 
 ```bash
-npm i @mdx-js/rollup @mdx-js/react remark-gfm rehype-slug rehype-autolink-headings
-npm i -D reading-time gray-matter
+pnpm add @mdx-js/rollup @mdx-js/react remark-gfm rehype-slug rehype-autolink-headings
+pnpm add -D reading-time gray-matter
 ```
 
 - `@mdx-js/rollup` — lets you author posts as `.mdx` (Markdown + React components) and import them like modules. Add it to `plugins` in `vite.config.ts`.
