@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import { getThemeClasses } from "../utils/themeUtils";
-import { projects } from "../data/projects";
+import { diagramViewerUrl, homelab as project } from "../utils/diagrams";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const DiagramViewer: React.FC = () => {
@@ -14,9 +14,6 @@ const DiagramViewer: React.FC = () => {
   const { theme } = useTheme();
   const [loading, setLoading] = useState(true);
 
-  // Find the Homelab project
-  const project = projects.find((p) => p.title.toLowerCase().includes("homelab"));
-
   const diagram = project?.diagrams?.find((d) => d.name === diagramName);
 
   usePageMeta(diagram ? `${diagram.label} · ${project?.title ?? "Homelab"}` : "Homelab");
@@ -25,7 +22,7 @@ const DiagramViewer: React.FC = () => {
     if (!project || !diagram) {
       void navigate("/404");
     }
-  }, [project, diagram, navigate]);
+  }, [diagram, navigate]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional loader reset on theme change
@@ -36,17 +33,7 @@ const DiagramViewer: React.FC = () => {
     return null;
   }
 
-  // Construct the URL to the diagram file hosted on your site
-  const diagramUrl = `${window.location.origin}/diagrams/${diagram.file}`;
-
-  // Encode the URL for diagrams.net viewer
-  const encodedUrl = encodeURIComponent(diagramUrl);
-
-  // diagrams.net viewer URL with your diagram and dark mode support
-  const darkModeParam = theme === "dark" ? "&dark=1" : "";
-  const viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=${encodeURIComponent(
-    diagram.file,
-  )}&url=${encodedUrl}${darkModeParam}`;
+  const viewerUrl = diagramViewerUrl(diagram.file, theme === "dark");
 
   return (
     <div className={`min-h-screen ${getThemeClasses(theme)}`}>
@@ -66,7 +53,6 @@ const DiagramViewer: React.FC = () => {
           </h2>
         </div>
 
-        {/* Diagram iframe container */}
         <div
           className={`relative w-full h-[calc(100vh-250px)] min-h-[600px] rounded-xl border ${
             theme === "light" ? "border-slate-200" : "border-white/10"
@@ -88,7 +74,6 @@ const DiagramViewer: React.FC = () => {
           />
         </div>
 
-        {/* Navigation to other diagrams if available */}
         {project.diagrams && project.diagrams.length > 1 && (
           <div className="mt-6">
             <h3 className="text-xl font-bold font-jost mb-3">Other Diagrams:</h3>

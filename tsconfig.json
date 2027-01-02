@@ -40,9 +40,7 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "lucide-react": ["./src/lib/lucide-react.tsx"],
-      "sonner": ["./src/lib/sonner.ts"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"]

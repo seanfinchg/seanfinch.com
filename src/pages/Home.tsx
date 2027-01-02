@@ -2,14 +2,7 @@ import { type ReactNode } from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useTheme } from "../contexts/themeContext";
 import { useNavigate } from "react-router-dom";
-import {
-  FaGithub,
-  // FaInstagram,
-  // FaReddit,
-  FaLinkedin,
-  // FaSpotify,
-  // FaYoutube,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { experiences } from "../data/experiences";
 import { getCurrentExperience, hasActiveExperience } from "../utils/experienceUtils";
 import { projects } from "../data/projects";
@@ -98,18 +91,7 @@ const Home: React.FC = () => {
           </div>
           <div className="my-2.5 flex justify-center items-center flex-wrap">
             <SocialMediaButton url="/resume.pdf">Resume</SocialMediaButton>
-            {/* <a href="https://www.buymeacoffee.com/seanfinch">
-              <img
-                src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee!&emoji=☕&slug=seanfinch&button_colour=FF5F5F&font_colour=ffffff&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00"
-                width="200"
-                height="auto"
-              />
-            </a> */}
-            {/* <SocialMediaButton url="/music/music_resume.pdf">
-              Music Resume
-            </SocialMediaButton> */}
           </div>
-          {/* About Me card */}
           <div className="w-full flex justify-center px-4 mb-10">
             <div
               onClick={() => {
@@ -124,7 +106,6 @@ const Home: React.FC = () => {
                     : "border-white/10 bg-white/[0.05] hover:border-sky-500/40 hover:shadow-sky-900/30"
                 }`}
             >
-              {/* accent bar */}
               <div className="h-[3px] w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-transparent" />
 
               <div className="flex items-center gap-5 p-6">

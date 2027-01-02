@@ -279,8 +279,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
-      "lucide-react": resolve(__dirname, "./src/lib/lucide-react.tsx"),
-      sonner: resolve(__dirname, "./src/lib/sonner.ts"),
     },
   },
 });

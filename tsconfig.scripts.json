@@ -20,5 +20,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["scripts", "src/lib/photo-box.ts", "eslint.config.js"]
+  "include": ["scripts", "src/lib/photo-box.ts", "src/lib/ciphers.ts", "eslint.config.js"]
 }

@@ -1,16 +1,15 @@
-/* eslint-disable react-refresh/only-export-components -- a context module
-   intentionally exports the provider component plus its context + hook. */
+/* eslint-disable react-refresh/only-export-components -- the provider and its hook live together. */
 import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
-export interface ThemeContextProps {
+interface ThemeContextProps {
   theme: Theme;
   setTheme: React.Dispatch<React.SetStateAction<Theme>>;
 }
 
-export const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
+const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() =>
