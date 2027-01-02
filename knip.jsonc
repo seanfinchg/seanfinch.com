@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // src/main.tsx (via index.html) and vite.config.ts are found by knip's Vite plugin.
+  "entry": [
+    "scripts/*.mjs",
+    // The /music page is retired but kept on purpose: unrouted, not deleted (see CLAUDE.md).
+    // As an entry it keeps react-responsive-carousel, which only it uses, counted as used.
+    "src/pages/Music.tsx",
+  ],
+  // CSS is included so its @import lines (tailwindcss, @fontsource/*) count as used.
+  "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.mjs"],
+  // exiftool is an optional system CLI that scripts/strip-exif.mjs calls, not an npm package.
+  "ignoreBinaries": ["exiftool"],
+}

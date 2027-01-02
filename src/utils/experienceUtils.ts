@@ -1,5 +1,3 @@
-import { experiences, type ExperienceProps } from "../data/experiences";
-
 const MONTH_MAP: Record<string, number> = {
   jan: 0,
   feb: 1,
@@ -13,9 +11,14 @@ const MONTH_MAP: Record<string, number> = {
   oct: 9,
   nov: 10,
   dec: 11,
+  // Semesters, for student roles: roughly when each one starts.
+  spr: 0,
+  sum: 4,
+  fal: 8,
+  win: 0,
 };
 
-/** Parse a "Month YYYY" string (e.g. "June 2026") to a Date on the 1st of that month. */
+/** Parse "Month YYYY" or "Season YYYY" (e.g. "June 2026", "Fall 2025") to the 1st of that month. */
 const parseMonthYear = (s: string): Date => {
   const parts = s.trim().split(/\s+/);
   const monthToken = parts[0]?.toLowerCase().slice(0, 3) ?? "";
@@ -50,47 +53,9 @@ export const isCurrentlyActive = (dateRange: string, now: Date = new Date()): bo
   return now >= parsed.start && now <= parsed.end;
 };
 
-/**
- * The single role to surface as "current". Prefers an active role (latest
- * start wins when ranges overlap); if none are active, falls back to the most
- * recently started role so the banner never goes blank.
- */
-export const getCurrentExperience = (now: Date = new Date()): ExperienceProps | null => {
-  if (experiences.length === 0) return null;
-
-  const withStart = experiences
-    .map((exp) => ({ exp, parsed: parseRange(exp.dateRange, now) }))
-    .filter(
-      (e): e is { exp: ExperienceProps; parsed: { start: Date; end: Date } } => e.parsed !== null,
-    );
-
-  const active = withStart.filter(({ parsed }) => now >= parsed.start && now <= parsed.end);
-  const pool = active.length > 0 ? active : withStart.filter(({ parsed }) => parsed.start <= now);
-  if (pool.length === 0) return null;
-
-  pool.sort((a, b) => b.parsed.start.getTime() - a.parsed.start.getTime());
-  return pool[0]?.exp ?? null;
-};
-
-/** Whether the current role (by date) is an active/ongoing one. */
-export const hasActiveExperience = (now: Date = new Date()): boolean =>
-  experiences.some((exp) => isCurrentlyActive(exp.dateRange, now));
-
-/** The earliest role that hasn't started yet, if any (an offer I've accepted). */
-export const getNextExperience = (now: Date = new Date()): ExperienceProps | null => {
-  const upcoming = experiences
-    .map((exp) => ({ exp, parsed: parseRange(exp.dateRange, now) }))
-    .filter((e) => e.parsed !== null && e.parsed.start > now)
-    .sort((a, b) => (a.parsed?.start.getTime() ?? 0) - (b.parsed?.start.getTime() ?? 0));
-  return upcoming[0]?.exp ?? null;
-};
-
 /** "July 2027 – Present" → "2027-07", for dated lists. */
 export const startMonth = (dateRange: string): string => {
   const start = parseMonthYear(splitRange(dateRange)[0] ?? "");
   if (Number.isNaN(start.getTime())) return "";
   return `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}`;
 };
-
-/** "July 2027 – Present" → "July 2027". */
-export const startLabel = (dateRange: string): string => splitRange(dateRange)[0]?.trim() ?? "";

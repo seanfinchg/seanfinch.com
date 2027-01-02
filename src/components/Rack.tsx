@@ -1,9 +1,9 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import type { ProjectProps, ProjectStatus } from "../data/projects";
+import type { ProjectProps, ProjectStatus, Shelf } from "../data/projects";
 
-export const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
+const Led: React.FC<{ status: ProjectStatus }> = ({ status }) => (
   <span className="led" data-status={status}>
     <span className="sr-only">Status: </span>
     {status}
@@ -41,7 +41,7 @@ const moveBetweenUnits = (e: React.KeyboardEvent<HTMLElement>): void => {
  * LED; opening it slides out the spec sheet with the full write-up and links.
  * It's a plain <details>, so it opens without JavaScript too.
  */
-export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => {
+const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => {
   const ref = useRef<HTMLDetailsElement>(null);
   const { hash } = useLocation();
 
@@ -53,7 +53,13 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   }, [hash, project.slug]);
 
   return (
-    <li className="unit" id={project.slug} data-accent={project.shelf} data-kind={project.kind}>
+    <li
+      className="unit"
+      id={project.slug}
+      data-accent={project.shelf}
+      data-kind={project.kind}
+      style={{ "--i": u - 1 } as React.CSSProperties}
+    >
       <details ref={ref}>
         <summary className="unit-face" onKeyDown={moveBetweenUnits}>
           <span className="unit-u" aria-hidden="true">
@@ -104,13 +110,50 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   );
 };
 
-export const Rack: React.FC<{ projects: ProjectProps[]; label: string }> = ({
-  projects,
-  label,
-}) => (
-  <ol className="rack" aria-label={label}>
-    {projects.map((project, i) => (
-      <RackUnit key={project.slug} project={project} u={i + 1} />
-    ))}
-  </ol>
-);
+/**
+ * Power the rack on when it scrolls into view: the LEDs and cable stripes
+ * start dark and light up one unit after another. Only with JavaScript and
+ * motion allowed; otherwise the rack is simply on.
+ */
+const usePowerOn = (ref: React.RefObject<HTMLOListElement | null>): void => {
+  useEffect(() => {
+    const rack = ref.current;
+    if (!rack || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rack.dataset["power"] = "off";
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        rack.dataset["power"] = "on";
+        io.disconnect();
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(rack);
+    return () => {
+      io.disconnect();
+      delete rack.dataset["power"];
+    };
+  }, [ref]);
+};
+
+/**
+ * A rack of units. highlight picks out one shelf's units, or the client
+ * units (from the patch panel on the home page); the others stay as they are.
+ */
+export const Rack: React.FC<{
+  projects: ProjectProps[];
+  label: string;
+  highlight?: Shelf | "client" | undefined;
+  id?: string;
+}> = ({ projects, label, highlight, id }) => {
+  const ref = useRef<HTMLOListElement>(null);
+  usePowerOn(ref);
+  return (
+    <ol className="rack" aria-label={label} data-patch={highlight} id={id} ref={ref}>
+      {projects.map((project, i) => (
+        <RackUnit key={project.slug} project={project} u={i + 1} />
+      ))}
+    </ol>
+  );
+};

@@ -1,13 +1,7 @@
 import type React from "react";
+import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
-import {
-  aboutBio,
-  aboutStatus,
-  aboutSummary,
-  interests,
-  leadership,
-  skillGroups,
-} from "../data/about";
+import { aboutBio, aboutSummary, interests, skillGroups } from "../data/about";
 
 const About: React.FC = () => {
   usePageMeta(
@@ -39,28 +33,20 @@ const About: React.FC = () => {
           {aboutBio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <dl className="skills">
-            <div>
-              <dt>school</dt>
-              <dd>{aboutStatus.education}</dd>
-            </div>
-            <div>
-              <dt>work</dt>
-              <dd>{aboutStatus.job}</dd>
-            </div>
-            <div>
-              <dt>résumé</dt>
-              <dd>
-                <a href="/resume.pdf">resume.pdf</a>
-              </dd>
-            </div>
-          </dl>
+          <p className="about-links">
+            <a className="button" href="/resume.pdf">
+              résumé (PDF)
+            </a>
+            <Link className="button" to="/experience">
+              experience
+            </Link>
+          </p>
         </div>
       </section>
 
       <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="section-title">
-          Technical skills
+        <h2 id="skills-heading" className="section-title" data-accent="web">
+          <span className="shelf-tape">Technical skills</span>
         </h2>
         <dl className="skills">
           {skillGroups.map(({ label, items }) => (
@@ -76,42 +62,12 @@ const About: React.FC = () => {
         </dl>
       </section>
 
-      <section aria-labelledby="leadership-heading">
-        <h2 id="leadership-heading" className="section-title">
-          Leadership
-        </h2>
-        <ol className="roles">
-          {leadership.map((entry) => (
-            <li key={entry.name} className="role">
-              <p className="role-when">
-                {entry.badge}
-                {entry.active && (
-                  <>
-                    <br />
-                    <span className="led" data-status="live">
-                      now
-                    </span>
-                  </>
-                )}
-              </p>
-              <div>
-                <h3 className="role-title">
-                  <a href={entry.url}>{entry.name}</a>
-                </h3>
-                <p className="mt-1">{entry.description}</p>
-                <dl className="skills">
-                  {entry.roles.map(({ role, period }) => (
-                    <div key={role}>
-                      <dt>{period}</dt>
-                      <dd>{role}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <p className="about-lead">
+        I've led two student organizations,{" "}
+        <Link to="/experience#alpha-phi-omega">Alpha Phi Omega</Link> and the{" "}
+        <Link to="/experience#nu-choral-society">NU Choral Society</Link>; both are on the
+        Experience page.
+      </p>
     </div>
   );
 };

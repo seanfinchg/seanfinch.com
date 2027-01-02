@@ -54,6 +54,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
     rotate: -0.6deg;
   }
 
@@ -83,7 +84,7 @@
   }
 
   .site-nav a:hover {
-    color: var(--text);
+    color: var(--link);
   }
 
   .site-nav a[aria-current="page"] {
@@ -120,6 +121,15 @@
     --accent: var(--accent-client);
   }
 
+  /* Headings without their own tape get a small rust tab. */
+  .section-title:not(:has(.shelf-tape))::before {
+    content: "";
+    align-self: center;
+    width: 10px;
+    height: 10px;
+    background: var(--link);
+  }
+
   /* A shelf's name on a strip of label tape in its colour. */
   .shelf-tape {
     padding: 2px 8px;
@@ -152,6 +162,7 @@
 
   .page-head p {
     max-width: 60ch;
+    text-wrap: pretty;
     margin-top: 12px;
     color: var(--muted);
     font-size: 18px;
@@ -179,8 +190,10 @@
     cursor: pointer;
   }
 
-  .button:hover {
-    border-color: var(--muted);
+  .button:hover,
+  .button:focus-visible {
+    border-color: var(--link);
+    color: var(--link);
   }
 
   .button[aria-pressed="true"] {
@@ -212,7 +225,54 @@
   }
 
   .site-footer a:hover {
+    color: var(--link);
+  }
+
+  /* The key legend: small keycaps and an on/off switch for the keys. */
+  .keys {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+  }
+
+  .keys kbd {
+    display: inline-block;
+    min-width: 18px;
+    margin: 0 2px;
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--panel);
     color: var(--text);
+    font: 11px/1.5 var(--font-monospace);
+    text-align: center;
+  }
+
+  .keys-switch {
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .keys-switch:hover {
+    color: var(--link);
+  }
+
+  .keys-switch[aria-pressed="true"] {
+    border-color: var(--ok);
+  }
+
+  /* Phones and tablets have no keyboard to use them with. */
+  @media (hover: none) {
+    .keys {
+      display: none;
+    }
   }
 
   /* The lights switch: a small rocker with an LED that is lit in dark mode. */
