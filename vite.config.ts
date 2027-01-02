@@ -14,7 +14,12 @@ import {
 } from "fs";
 import sharp from "sharp";
 import { z } from "zod";
-import { photoExifSchema, photoHiddenSchema, photoMetaDbSchema } from "./src/data/schemas";
+import {
+  photoAlignSchema,
+  photoExifSchema,
+  photoHiddenSchema,
+  photoMetaDbSchema,
+} from "./src/data/schemas";
 import { getBuildInfo } from "./scripts/build-info.mjs";
 import { photoDims } from "./scripts/photo-dims.mjs";
 
@@ -234,6 +239,7 @@ export const photos = photoStacks.map(s => s.files[s.cover]);
         tags: {},
         photos: {},
       });
+      readJson(resolve(__dirname, "src/data/photo-align.json"), photoAlignSchema, {});
       await generateDerivatives(resolve(__dirname, "public/photography"));
     },
 
