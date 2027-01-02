@@ -135,17 +135,18 @@ export const leadership: LeadershipEntry[] = [
   {
     name: "Alpha Phi Omega",
     url: "https://www.northeasternapo.com/",
-    badge: "President",
+    badge: "Sergeant at Arms",
     active: true,
     description:
-      "National co-ed service fraternity. I lead the 130+ member Alpha Theta Eta chapter at Northeastern.",
+      "National co-ed service fraternity. I led the 130+ member Alpha Theta Eta chapter at Northeastern as president in fall 2026.",
     roles: [
       {
         role: "Service Committee Member",
         period: "Fall 2025 – Spring 2026",
       },
       { role: "Standards Chair", period: "Spring 2026" },
-      { role: "President", period: "Spring 2026 →", active: true },
+      { role: "President", period: "Fall 2026" },
+      { role: "Sergeant at Arms", period: "Spring 2027 →", active: true },
     ],
   },
   {
