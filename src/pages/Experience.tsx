@@ -2,6 +2,7 @@ import type React from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { experiences } from "../data/experiences";
 import { isCurrentlyActive } from "../utils/experienceUtils";
+import { LuScrollText } from "react-icons/lu";
 
 const Experience: React.FC = () => {
   usePageMeta(
@@ -17,7 +18,10 @@ const Experience: React.FC = () => {
       </header>
 
       <h2 className="section-title" data-accent="security">
-        <span className="shelf-tape">Log</span>
+        <span className="shelf-tape">
+          <LuScrollText aria-hidden="true" focusable="false" />
+          Log
+        </span>
       </h2>
       <ol className="roles">
         {experiences.map((exp) => (
