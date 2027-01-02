@@ -1,0 +1,123 @@
+/* Home: the headline with a spec table beside it, then the rack, the log of
+   roles and a few photos. */
+
+@layer components {
+  .intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: end;
+    padding: 56px 0 24px;
+  }
+
+  .intro h1 {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .intro p {
+    max-width: 52ch;
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .spec {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font: 13px/1.5 var(--font-monospace);
+  }
+
+  .spec div {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    padding: 7px 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spec div:first-child {
+    border-top: 0;
+  }
+
+  .spec dt {
+    color: var(--muted);
+  }
+
+  .spec a {
+    color: inherit;
+  }
+
+  .two-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px dashed var(--line);
+    font: 14px/1.5 var(--font-monospace);
+  }
+
+  .log time {
+    color: var(--muted);
+  }
+
+  .log b {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--muted);
+    font: 13px var(--font-monospace);
+  }
+
+  .more:hover {
+    color: var(--text);
+  }
+
+  .film {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .film img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 32px 0 8px;
+    }
+
+    .intro h1 {
+      font-size: 38px;
+    }
+
+    .two-up {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+}

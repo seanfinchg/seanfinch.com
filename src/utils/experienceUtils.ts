@@ -75,3 +75,22 @@ export const getCurrentExperience = (now: Date = new Date()): ExperienceProps | 
 /** Whether the current role (by date) is an active/ongoing one. */
 export const hasActiveExperience = (now: Date = new Date()): boolean =>
   experiences.some((exp) => isCurrentlyActive(exp.dateRange, now));
+
+/** The earliest role that hasn't started yet, if any (an offer I've accepted). */
+export const getNextExperience = (now: Date = new Date()): ExperienceProps | null => {
+  const upcoming = experiences
+    .map((exp) => ({ exp, parsed: parseRange(exp.dateRange, now) }))
+    .filter((e) => e.parsed !== null && e.parsed.start > now)
+    .sort((a, b) => (a.parsed?.start.getTime() ?? 0) - (b.parsed?.start.getTime() ?? 0));
+  return upcoming[0]?.exp ?? null;
+};
+
+/** "July 2027 – Present" → "2027-07", for dated lists. */
+export const startMonth = (dateRange: string): string => {
+  const start = parseMonthYear(splitRange(dateRange)[0] ?? "");
+  if (Number.isNaN(start.getTime())) return "";
+  return `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}`;
+};
+
+/** "July 2027 – Present" → "July 2027". */
+export const startLabel = (dateRange: string): string => splitRange(dateRange)[0]?.trim() ?? "";

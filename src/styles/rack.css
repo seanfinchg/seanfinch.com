@@ -1,0 +1,121 @@
+/* The rack: a dark rail holding 1U panels, each with a rack screw on either
+   side and a status LED on the right. */
+
+@layer components {
+  .rack {
+    margin: 0;
+    padding: 6px 18px;
+    list-style: none;
+    background: var(--rail);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  .unit {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1.1fr) minmax(0, 2fr) auto;
+    gap: 18px;
+    align-items: center;
+    margin: 6px 0;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+
+  /* Rack screws. */
+  .unit::before,
+  .unit::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--muted);
+    opacity: 0.6;
+  }
+
+  .unit::before {
+    left: -13px;
+  }
+
+  .unit::after {
+    right: -13px;
+  }
+
+  .unit-u {
+    color: var(--muted);
+    font: 11px var(--font-monospace);
+  }
+
+  .unit-name {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .unit-stack {
+    margin-top: 3px;
+    color: var(--muted);
+    font: 12px var(--font-monospace);
+  }
+
+  .unit-summary {
+    font-size: 15px;
+  }
+
+  .unit-status {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font: 12px var(--font-monospace);
+    white-space: nowrap;
+  }
+
+  .unit-status a {
+    color: var(--text);
+  }
+
+  .led::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--off);
+  }
+
+  .led[data-status="live"]::before,
+  .led[data-status="up"]::before {
+    background: var(--ok);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
+  }
+
+  .led[data-status="wip"]::before {
+    background: var(--warn);
+  }
+
+  @media (max-width: 760px) {
+    .rack {
+      padding: 4px 12px;
+    }
+
+    .unit {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .unit-u {
+      display: none;
+    }
+
+    .unit-status {
+      flex-wrap: wrap;
+    }
+  }
+}

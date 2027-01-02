@@ -15,6 +15,16 @@
     outline-offset: 2px;
   }
 
+  /* Links in running text are underlined; nav and headings opt out. */
+  .spec a,
+  .unit-status a,
+  .site-footer a,
+  .prose a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
   ::selection {
     background: var(--tape);
     color: var(--tape-ink);

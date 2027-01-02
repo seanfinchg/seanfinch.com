@@ -7,6 +7,8 @@
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "./styles/tokens.css";
 @import "./styles/site.css";
+@import "./styles/rack.css";
+@import "./styles/home.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
