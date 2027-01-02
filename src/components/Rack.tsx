@@ -53,11 +53,11 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   }, [hash, project.slug]);
 
   return (
-    // The accent is the shelf's cable colour; client work has its own.
     <li
       className="unit"
       id={project.slug}
-      data-accent={accentOf(project)}
+      data-accent={project.shelf}
+      data-kind={project.kind}
       style={{ "--i": u - 1 } as React.CSSProperties}
     >
       <details ref={ref}>
@@ -68,7 +68,9 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
           <span>
             <h3 className="unit-name">
               {project.title}
-              {project.kind === "client" && <span className="unit-tag">client</span>}
+              {project.kind === "client" && (
+                <span className="unit-tag">{project.clientTag ?? "for a client"}</span>
+              )}
             </h3>
             <span className="unit-stack">{project.technologies.slice(0, 3).join(" · ")}</span>
           </span>
@@ -108,10 +110,6 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   );
 };
 
-/** The cable colour of a unit: its shelf's, or the client colour. */
-const accentOf = (project: ProjectProps): Shelf | "client" =>
-  project.kind === "client" ? "client" : project.shelf;
-
 /**
  * Power the rack on when it scrolls into view: the LEDs and cable stripes
  * start dark and light up one unit after another. Only with JavaScript and
@@ -140,8 +138,8 @@ const usePowerOn = (ref: React.RefObject<HTMLOListElement | null>): void => {
 };
 
 /**
- * A rack of units. highlight picks out one shelf's units (from the patch
- * panel on the home page); the others stay as they are.
+ * A rack of units. highlight picks out one shelf's units, or the client
+ * units (from the patch panel on the home page); the others stay as they are.
  */
 export const Rack: React.FC<{
   projects: ProjectProps[];

@@ -99,7 +99,7 @@
     line-height: 1.2;
   }
 
-  /* "client" on a unit's face, printed on that shelf's tape. */
+  /* "for a client" on a unit's face, on teal tape. */
   .unit-tag {
     display: inline-block;
     margin-left: 8px;
@@ -107,8 +107,8 @@
     background: var(--accent-client);
     color: var(--accent-ink);
     font: 600 11px/1.5 var(--font-monospace);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
     vertical-align: 2px;
     rotate: -1deg;
   }
