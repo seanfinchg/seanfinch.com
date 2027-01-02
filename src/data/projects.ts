@@ -57,7 +57,7 @@ export const projects: ProjectProps[] = [
     kind: "client",
     clientTag: "capstone, for a client",
     summary: "A public digital archive of Kashmir's history: map, timeline and sources.",
-    status: "done",
+    status: "live",
     note: "Northeastern Khoury team project (CS 4535, Kastura Systems), built for a client and handed over in December 2026.",
     description: [
       "Drawn from the work of Kashmiri scholars and educators, with teaching resources alongside the sources and a CMS for editors",
@@ -67,7 +67,7 @@ export const projects: ProjectProps[] = [
       "CI and Docker images, deploy secrets per environment, and the handover docs: every account, who holds it after handover, and a start-here guide for the next developer",
     ],
     technologies: ["Next.js", "Payload CMS", "TypeScript", "Postgres", "Docker"],
-    // TODO(sean): add demoLink "https://kashmir.seanfinch.com/" once it's live.
+    demoLink: "https://kashmir.seanfinch.com/",
     dateRange: "Fall 2026",
     featured: true,
   },
