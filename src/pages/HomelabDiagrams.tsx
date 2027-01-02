@@ -71,7 +71,7 @@ const HomelabDiagrams: React.FC = () => {
                     className="bg-white dark:bg-gray-800 text-dark-mode dark:text-light-mode"
                   >
                     {diagram.label}
-                    {diagram.name === "networking" ? " (Coming Soon)" : ""}
+                    {diagram.name === "networking" ? " (coming soon)" : ""}
                   </option>
                 ))}
               </select>
@@ -96,7 +96,7 @@ const HomelabDiagrams: React.FC = () => {
                 >
                   {diagram.label}
                   {diagram.name === "networking" && (
-                    <span className="ml-1.5 text-xs">(Coming Soon)</span>
+                    <span className="ml-1.5 text-xs">(coming soon)</span>
                   )}
                 </button>
               ))}
@@ -115,7 +115,7 @@ const HomelabDiagrams: React.FC = () => {
             <div
               className={`flex items-center justify-center h-full ${theme === "light" ? "bg-slate-50" : "bg-neutral-900"}`}
             >
-              <p className="text-xl font-raleway">Loading diagram...</p>
+              <p className="text-xl font-raleway">Loading diagram…</p>
             </div>
           )}
           <iframe
