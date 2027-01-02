@@ -510,7 +510,7 @@
 
     /* Room for the Live button beside the name. */
     .unit[data-live] .unit-id {
-      padding-right: 76px;
+      padding-right: 90px;
     }
 
     .unit-handle {
