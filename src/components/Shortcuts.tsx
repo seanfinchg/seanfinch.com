@@ -10,7 +10,6 @@ const STORAGE_KEY = "shortcuts";
 const GO: Record<string, string> = {
   h: "/",
   p: "/projects",
-  c: "/client-work",
   e: "/experience",
 };
 
@@ -63,8 +62,8 @@ export const Shortcuts: React.FC = () => {
     <p className="keys">
       {on && (
         <span>
-          <kbd>h</kbd> home <kbd>p</kbd> projects <kbd>c</kbd> clients <kbd>e</kbd> experience{" "}
-          <kbd>t</kbd> lights <kbd>↑</kbd>
+          <kbd>h</kbd> home <kbd>p</kbd> projects <kbd>e</kbd> experience <kbd>t</kbd> lights{" "}
+          <kbd>↑</kbd>
           <kbd>↓</kbd> rack
         </span>
       )}

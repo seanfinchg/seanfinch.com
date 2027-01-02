@@ -30,6 +30,23 @@
     margin-right: 0;
   }
 
+  .intro-prev {
+    margin-top: 8px;
+    color: var(--muted);
+    font: 15px/1.5 var(--font-monospace);
+    text-wrap: balance;
+  }
+
+  .intro-prev b {
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .intro-prev .nb {
+    white-space: nowrap;
+  }
+
   .intro-links {
     display: flex;
     flex-wrap: wrap;

@@ -11,9 +11,14 @@ const MONTH_MAP: Record<string, number> = {
   oct: 9,
   nov: 10,
   dec: 11,
+  // Semesters, for student roles: roughly when each one starts.
+  spr: 0,
+  sum: 4,
+  fal: 8,
+  win: 0,
 };
 
-/** Parse a "Month YYYY" string (e.g. "June 2026") to a Date on the 1st of that month. */
+/** Parse "Month YYYY" or "Season YYYY" (e.g. "June 2026", "Fall 2025") to the 1st of that month. */
 const parseMonthYear = (s: string): Date => {
   const parts = s.trim().split(/\s+/);
   const monthToken = parts[0]?.toLowerCase().slice(0, 3) ?? "";

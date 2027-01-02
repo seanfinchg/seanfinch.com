@@ -48,6 +48,47 @@
     font: 14px var(--font-monospace);
   }
 
+  /* The kind of role, on label tape: one colour per kind. */
+  .type-tag {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 0 6px;
+    background: var(--tape);
+    color: var(--tape-ink);
+    font: 600 11px/1.6 var(--font-monospace);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+    rotate: -0.8deg;
+  }
+
+  .type-tag[data-type="full-time"] {
+    background: var(--accent-client);
+    color: var(--accent-ink);
+  }
+
+  .type-tag[data-type="internship"],
+  .type-tag[data-type="co-op"] {
+    background: var(--accent-web);
+    color: var(--accent-ink);
+  }
+
+  .type-tag[data-type="leadership"] {
+    background: var(--accent-coursework);
+    color: var(--accent-ink);
+  }
+
+  .type-tag[data-type="volunteer"] {
+    background: var(--link);
+    color: var(--accent-ink);
+  }
+
+  /* Competition and student job keep the plain black or cream tape. */
+
+  .skills dd .led {
+    margin-left: 10px;
+  }
+
   .role ul,
   .prose ul {
     margin: 12px 0 0;
@@ -71,16 +112,39 @@
 
   .about {
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 40px;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 48px;
     align-items: start;
-    margin-top: 32px;
+    margin-top: 28px;
+  }
+
+  .about-lead {
+    margin-top: 36px;
+    max-width: 65ch;
+  }
+
+  .about-lead a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .role:target {
+    background: color-mix(in srgb, var(--accent-coursework) 7%, transparent);
+  }
+
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
   }
 
   .about img {
     width: 100%;
     height: auto;
     border: 1px solid var(--line);
+    border-top: 4px solid var(--accent-coursework);
   }
 
   .skills a {
@@ -114,7 +178,7 @@
   }
 
   .role .skills div {
-    grid-template-columns: 180px 1fr;
+    grid-template-columns: 200px 1fr;
   }
 
   .skills dt {
@@ -142,19 +206,40 @@
     letter-spacing: 0.1em;
   }
 
+  @media (max-width: 1040px) {
+    .about {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .role {
+      grid-template-columns: 160px 1fr;
+    }
+  }
+
   @media (max-width: 760px) {
     .role,
     .about,
     .skills div,
     .prose .skills div,
-    .role .skills div,
     .contact {
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
+    .about {
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    /* Leadership dates and roles stay side by side; they're short. */
+    .role .skills div {
+      grid-template-columns: 124px 1fr;
+      gap: 12px;
+    }
+
     .about img {
-      max-width: 240px;
+      max-width: 180px;
     }
 
     .role-title img {

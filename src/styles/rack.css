@@ -78,7 +78,7 @@
   .rack[data-patch="security"] .unit[data-accent="security"],
   .rack[data-patch="web"] .unit[data-accent="web"],
   .rack[data-patch="coursework"] .unit[data-accent="coursework"],
-  .rack[data-patch="client"] .unit[data-accent="client"] {
+  .rack[data-patch="client"] .unit[data-kind="client"] {
     border-color: var(--accent);
     border-left-width: 8px;
     background: color-mix(in srgb, var(--accent) 9%, var(--panel));
