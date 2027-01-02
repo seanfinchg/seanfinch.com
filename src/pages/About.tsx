@@ -2,6 +2,8 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { aboutBio, aboutSummary, interests, skillGroups } from "../data/about";
+import { StackChips } from "../components/Stack";
+import { LuWrench } from "react-icons/lu";
 
 const About: React.FC = () => {
   usePageMeta(
@@ -46,18 +48,25 @@ const About: React.FC = () => {
 
       <section aria-labelledby="skills-heading">
         <h2 id="skills-heading" className="section-title" data-accent="web">
-          <span className="shelf-tape">Technical skills</span>
+          <span className="shelf-tape">
+            <LuWrench aria-hidden="true" focusable="false" />
+            Technical skills
+          </span>
         </h2>
         <dl className="skills">
           {skillGroups.map(({ label, items }) => (
             <div key={label}>
               <dt>{label}</dt>
-              <dd>{items.join(", ")}</dd>
+              <dd>
+                <StackChips items={items} label={label} />
+              </dd>
             </div>
           ))}
           <div>
             <dt>Off the clock</dt>
-            <dd>{interests.join(", ")}</dd>
+            <dd>
+              <StackChips items={interests} label="Off the clock" />
+            </dd>
           </div>
         </dl>
       </section>

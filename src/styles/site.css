@@ -132,10 +132,20 @@
 
   /* A shelf's name on a strip of label tape in its colour. */
   .shelf-tape {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
     padding: 2px 8px;
     background: var(--accent);
     color: var(--accent-ink);
     rotate: -0.5deg;
+  }
+
+  .shelf-count {
+    order: 2;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.04em;
   }
 
   .consult {
