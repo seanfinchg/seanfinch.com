@@ -8,6 +8,7 @@ import { useTheme } from "../contexts/themeContext";
 const links = [
   { to: "/", text: "home" },
   { to: "/projects", text: "projects" },
+  { to: "/client-work", text: "client work" },
   { to: "/experience", text: "experience" },
   { to: "/photography", text: "photography" },
   { to: "/contact", text: "contact" },

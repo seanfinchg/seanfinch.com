@@ -18,7 +18,10 @@
   /* Links in running text are underlined; nav and headings opt out. */
   .spec a,
   .site-footer a,
-  .prose a {
+  .prose a,
+  .page-head a,
+  .consult a {
+    color: var(--link);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -85,7 +88,7 @@
 
   .site-nav a[aria-current="page"] {
     color: var(--text);
-    border-bottom-color: var(--ok);
+    border-bottom-color: var(--link);
   }
 
   /* "Rack", "Log", ... : small mono caps with a rule running to the edge. */
@@ -98,6 +101,36 @@
     font: 600 14px var(--font-monospace);
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  /* Each shelf's colour, set on its section or rack unit. */
+  [data-accent="security"] {
+    --accent: var(--accent-security);
+  }
+
+  [data-accent="web"] {
+    --accent: var(--accent-web);
+  }
+
+  [data-accent="coursework"] {
+    --accent: var(--accent-coursework);
+  }
+
+  [data-accent="client"] {
+    --accent: var(--accent-client);
+  }
+
+  /* A shelf's name on a strip of label tape in its colour. */
+  .shelf-tape {
+    padding: 2px 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    rotate: -0.5deg;
+  }
+
+  .consult {
+    margin-top: 28px;
+    font: 14px var(--font-monospace);
   }
 
   .section-title::after {
@@ -222,7 +255,6 @@
   .lights[aria-checked="true"] .lights-rocker::after {
     translate: 14px 0;
     background: var(--ok);
-    box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -14,6 +14,13 @@ export type ProjectStatus = "live" | "up" | "wip" | "local" | "done";
 /** Which shelf of the rack a project sits on, on the Projects page. */
 export type Shelf = "security" | "web" | "coursework";
 
+/**
+ * Who a project is for. personal: built because I wanted to (class projects
+ * count here too). client: someone came to me, or to my team, for it. Client
+ * work has its own page, /client-work; /projects shows only personal work.
+ */
+export type ProjectKind = "personal" | "client";
+
 export const SHELVES: readonly { id: Shelf; label: string }[] = [
   { id: "security", label: "Security and infrastructure" },
   { id: "web", label: "Web" },
@@ -25,6 +32,7 @@ export interface ProjectProps {
   /** URL fragment on /projects, e.g. /projects#electa. */
   slug: string;
   shelf: Shelf;
+  kind: ProjectKind;
   /** One line for the rack unit; the description has the detail. */
   summary: string;
   status: ProjectStatus;
@@ -35,13 +43,37 @@ export interface ProjectProps {
   dateRange: string;
   featured?: boolean;
   diagrams?: DiagramInfo[];
+  /** Said on the spec sheet, e.g. who the client was and what the team was. */
+  note?: string;
 }
 
 export const projects: ProjectProps[] = [
   {
+    title: "Kashmir Living Archive",
+    slug: "kashmir-living-archive",
+    shelf: "web",
+    kind: "client",
+    summary:
+      "A public digital archive of Kashmir's history for a client: map, timeline and sources.",
+    status: "done",
+    note: "Northeastern Khoury team project (CS 4535, Kastura Systems), built for a client and handed over in December 2026.",
+    description: [
+      "A public digital history archive of Kashmir, drawn from the work of Kashmiri scholars and educators: sources, teaching resources, a map and a timeline, with a CMS for editors",
+      "Security fixes from QA and review: refused logins that don't reveal who is an admin, an audit log of admin and security events, and a login check before uploads",
+      "Emails an admin when their account is locked, and fixes to the upload cleaner that strips identifying metadata from every file before it's stored",
+      "Accessibility: keyboard use and screen-reader text for the map, pages that never scroll sideways at large text or 320px wide",
+      "CI and Docker images, deploy secrets per environment, and the handover docs: every account, who holds it after handover, and a start-here guide for the next developer",
+    ],
+    technologies: ["Next.js", "Payload CMS", "TypeScript", "Postgres", "Docker"],
+    // TODO(sean): add demoLink "https://kashmir.seanfinch.com/" once it's live.
+    dateRange: "Fall 2026",
+    featured: true,
+  },
+  {
     title: "Homelab Infrastructure",
     slug: "homelab",
     shelf: "security",
+    kind: "personal",
     summary:
       "TrueNAS and Kubernetes, 15+ services for 10+ users. Wazuh alerts, OpenVAS scans, Tailscale in front.",
     status: "up",
@@ -78,6 +110,7 @@ export const projects: ProjectProps[] = [
     title: "Job Search Dashboard",
     slug: "job-search",
     shelf: "web",
+    kind: "personal",
     summary:
       "Polls 8 applicant-tracking platforms and tracks 10,000+ open postings from about 1,000 companies.",
     status: "live",
@@ -97,6 +130,7 @@ export const projects: ProjectProps[] = [
     title: "Electa",
     slug: "electa",
     shelf: "web",
+    kind: "personal",
     summary:
       "US politics in one place: how to vote, polls, maps, races and results, with an election-night dashboard.",
     status: "live",
@@ -116,6 +150,7 @@ export const projects: ProjectProps[] = [
     title: "Cipher Tools",
     slug: "cipher-tools",
     shelf: "security",
+    kind: "personal",
     summary: "Caesar, Vigenère, Atbash and ROT13 in the browser. No text is sent anywhere.",
     status: "live",
     description: [
@@ -133,6 +168,7 @@ export const projects: ProjectProps[] = [
     title: "Port Scanner",
     slug: "port-scanner",
     shelf: "security",
+    kind: "personal",
     summary:
       "Concurrent Python port scanner with banner grabbing and JSON output, run against 25+ lab hosts.",
     status: "local",
@@ -147,6 +183,7 @@ export const projects: ProjectProps[] = [
     title: "Attack Surface Mapper",
     slug: "attack-surface-mapper",
     shelf: "security",
+    kind: "personal",
     summary:
       "Finds subdomains, live hosts and open ports across a lab target set, with TLS checks.",
     status: "local",
@@ -162,6 +199,7 @@ export const projects: ProjectProps[] = [
     title: "Whenabouts",
     slug: "whenabouts",
     shelf: "web",
+    kind: "personal",
     summary: "Shows the local time in every zone at each leg of a business trip.",
     status: "wip",
     description:
@@ -175,6 +213,7 @@ export const projects: ProjectProps[] = [
     title: "Storefront Website",
     slug: "storefront",
     shelf: "web",
+    kind: "personal",
     summary:
       "A storefront for baked goods, with a checkout that handles order tracking and delivery.",
     status: "live",
@@ -189,6 +228,7 @@ export const projects: ProjectProps[] = [
     title: "Personal Website",
     slug: "personal-website",
     shelf: "web",
+    kind: "personal",
     summary: "This site: React and TypeScript, light and dark themes, resized WebP photos.",
     status: "live",
     description:
@@ -202,6 +242,7 @@ export const projects: ProjectProps[] = [
     title: "NUFS File System",
     slug: "nufs",
     shelf: "coursework",
+    kind: "personal",
     summary: "An in-memory filesystem on FUSE with 20+ file operations.",
     status: "done",
     description:
@@ -213,6 +254,7 @@ export const projects: ProjectProps[] = [
     title: "ThreeTrios",
     slug: "threetrios",
     shelf: "coursework",
+    kind: "personal",
     summary: "A strategy card game in Java: MVC, a Swing view and JUnit tests.",
     status: "done",
     description:
@@ -224,6 +266,7 @@ export const projects: ProjectProps[] = [
     title: "Mini-Shell",
     slug: "mini-shell",
     shelf: "coursework",
+    kind: "personal",
     summary: "A Linux shell in C with built-ins, pipes and a tokenizer for quoted strings.",
     status: "done",
     description:
@@ -235,6 +278,7 @@ export const projects: ProjectProps[] = [
     title: "BiblioConnect",
     slug: "biblioconnect",
     shelf: "web",
+    kind: "personal",
     summary: "Book recommendations based on what you like, built at PawHacks 2024.",
     status: "wip",
     description:
@@ -256,6 +300,7 @@ export const projects: ProjectProps[] = [
     title: "FTP Client",
     slug: "ftp-client",
     shelf: "coursework",
+    kind: "personal",
     summary: "A basic FTP client that sends files to and fetches files from a server.",
     status: "done",
     description: "A basic FTP client that sends files to and fetches files from a server.",
@@ -266,6 +311,7 @@ export const projects: ProjectProps[] = [
     title: "TCP Client",
     slug: "tcp-client",
     shelf: "coursework",
+    kind: "personal",
     summary: "A basic TCP client that talks to a server to solve a Worldle-like word game.",
     status: "done",
     description: "A basic TCP client that talks to a server to solve a Worldle-like word game.",
@@ -273,3 +319,6 @@ export const projects: ProjectProps[] = [
     dateRange: "January 2024",
   },
 ];
+
+export const personalProjects = projects.filter((p) => p.kind === "personal");
+export const clientProjects = projects.filter((p) => p.kind === "client");

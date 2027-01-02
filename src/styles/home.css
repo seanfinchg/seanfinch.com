@@ -52,7 +52,7 @@
   }
 
   .spec a {
-    color: inherit;
+    color: var(--link);
   }
 
   .two-up {
@@ -94,7 +94,7 @@
   }
 
   .more:hover {
-    color: var(--text);
+    color: var(--link);
   }
 
   .film {

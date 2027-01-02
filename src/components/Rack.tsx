@@ -53,14 +53,22 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   }, [hash, project.slug]);
 
   return (
-    <li className="unit" id={project.slug}>
+    // The accent is the shelf's cable colour; client work has its own.
+    <li
+      className="unit"
+      id={project.slug}
+      data-accent={project.kind === "client" ? "client" : project.shelf}
+    >
       <details ref={ref}>
         <summary className="unit-face" onKeyDown={moveBetweenUnits}>
           <span className="unit-u" aria-hidden="true">
             U{u}
           </span>
           <span>
-            <h3 className="unit-name">{project.title}</h3>
+            <h3 className="unit-name">
+              {project.title}
+              {project.kind === "client" && <span className="unit-tag">client</span>}
+            </h3>
             <span className="unit-stack">{project.technologies.slice(0, 3).join(" · ")}</span>
           </span>
           <span className="unit-summary">{project.summary}</span>
@@ -70,6 +78,7 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
           </span>
         </summary>
         <div className="unit-detail">
+          {project.note && <p className="unit-note">{project.note}</p>}
           {Array.isArray(project.description) ? (
             <ul>
               {project.description.map((line) => (

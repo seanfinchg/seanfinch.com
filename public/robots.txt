@@ -82,6 +82,7 @@ Allow: /$
 Allow: /about
 Allow: /experience
 Allow: /projects
+Allow: /client-work
 Allow: /contact
 Allow: /resume.pdf
 Allow: /sitemap.xml

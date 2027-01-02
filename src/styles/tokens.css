@@ -19,7 +19,19 @@
   --ok: light-dark(#2e7d32, #6bbf59);
   --warn: light-dark(#8a5a00, #e0a33a);
   --off: light-dark(#b9b4a8, #3b4247);
-  --focus: light-dark(#8a5a00, #e0a33a);
+
+  /* Warm rust for links and the focus ring, like a red pencil on the sheet. */
+  --link: light-dark(#a1401a, #f09a6a);
+  --focus: var(--link);
+
+  /* Cable colours, one per shelf: label tape and the stripe down each unit.
+     Ink is what prints on the coloured tape. Checked for AA contrast in both
+     themes (tape text 4.5:1, stripes 3:1 against the panel and rail). */
+  --accent-security: light-dark(#b02a22, #ef8a7f);
+  --accent-web: light-dark(#1d5fa6, #86b6ec);
+  --accent-coursework: light-dark(#6a4c9c, #bca6e6);
+  --accent-client: light-dark(#00756c, #63c7bb);
+  --accent-ink: light-dark(#ffffff, #1c1f22);
 
   --wrap: 1120px;
   --gutter: 32px;
@@ -52,4 +64,5 @@
   --color-tape-ink: var(--tape-ink);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
+  --color-link: var(--link);
 }

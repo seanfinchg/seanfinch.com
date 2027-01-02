@@ -10,6 +10,7 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Experience from "./pages/Experience";
 import Contact from "./pages/Contact";
+import ClientWork from "./pages/ClientWork";
 import NotFound from "./pages/NotFound";
 import { Navigate } from "react-router-dom";
 
@@ -77,6 +78,7 @@ const AppRoutes = (): React.JSX.Element => (
     <Route path="/projects/cipher-tools/vigenere" element={<VigenereCipher />} />
     <Route path="/projects/cipher-tools/atbash" element={<AtbashCipher />} />
     <Route path="/projects/cipher-tools/rot13" element={<Rot13Cipher />} />
+    <Route path="/client-work" element={<ClientWork />} />
     <Route path="/experience" element={<Experience />} />
     <Route path="/photography" element={<Photography />} />
     <Route path="/contact" element={<Contact />} />

@@ -17,11 +17,14 @@
     margin: 6px 0;
     background: var(--panel);
     border: 1px solid var(--line);
+    /* The cable: a stripe in the shelf's colour down the left of the panel. */
+    border-left: 4px solid var(--accent, var(--line));
   }
 
   .unit:has(details[open]),
   .unit:target {
     border-color: var(--muted);
+    border-left-color: var(--accent, var(--muted));
   }
 
   /* Rack screws. */
@@ -39,7 +42,7 @@
   }
 
   .unit::before {
-    left: -13px;
+    left: -16px;
   }
 
   .unit::after {
@@ -78,6 +81,26 @@
     font-size: 17px;
     font-weight: 600;
     line-height: 1.2;
+  }
+
+  /* "client" on a unit's face, printed on that shelf's tape. */
+  .unit-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 5px;
+    background: var(--accent-client);
+    color: var(--accent-ink);
+    font: 600 11px/1.5 var(--font-monospace);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+    rotate: -1deg;
+  }
+
+  .unit-note {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 14px;
   }
 
   .unit-stack {
@@ -120,7 +143,6 @@
   .led[data-status="live"]::before,
   .led[data-status="up"]::before {
     background: var(--ok);
-    box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
   }
 
   .led[data-status="wip"]::before {
@@ -171,6 +193,7 @@
   }
 
   .unit-links a {
+    color: var(--link);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
