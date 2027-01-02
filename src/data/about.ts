@@ -111,7 +111,7 @@ export const interests: string[] = [
 ];
 
 /** Colours an off-duty module can take; the same cable colours as the rack shelves. */
-export type Accent = "security" | "web" | "coursework" | "client";
+type Accent = "security" | "web" | "coursework" | "client";
 
 export interface OffDutyModule {
   id: string;
@@ -152,8 +152,3 @@ export const offDuty: OffDutyModule[] = [
     line: "Mountain biking and backpacking.",
   },
 ];
-
-/** Interests that don't get a module of their own. */
-export const alsoInto: string[] = interests.filter(
-  (i) => !["Street photography", "Choral singing", "Mountain biking", "Backpacking"].includes(i),
-);

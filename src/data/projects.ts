@@ -1,4 +1,4 @@
-export interface DiagramInfo {
+interface DiagramInfo {
   name: string;
   label: string;
   file: string;
@@ -19,7 +19,7 @@ export type Shelf = "security" | "web" | "coursework";
  * count here too). client: someone came to me, or to my team, for it. Client
  * units sit on their normal shelf with a small "for a client" tag.
  */
-export type ProjectKind = "personal" | "client";
+type ProjectKind = "personal" | "client";
 
 export const SHELVES: readonly { id: Shelf; label: string }[] = [
   { id: "security", label: "Security and infrastructure" },

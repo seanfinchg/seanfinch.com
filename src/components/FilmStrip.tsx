@@ -23,12 +23,7 @@ export const FilmStrip: React.FC = () => {
 
   return (
     <div className="film">
-      <ul
-        ref={strip}
-        className="film-strip"
-        tabIndex={0}
-        aria-label="Recent photos, scroll sideways for more"
-      >
+      <ul ref={strip} className="film-strip" aria-label="Recent photos, scroll sideways for more">
         {stacks.map((stack, i) => (
           <li key={stack.id}>
             <Link to={`/photography?photo=${stack.id}`}>

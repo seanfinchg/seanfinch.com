@@ -1,5 +1,5 @@
 /** What kind of role it was; shown as a tag on the Experience page. */
-export type ExperienceType =
+type ExperienceType =
   | "full-time"
   | "internship"
   | "co-op"
@@ -9,7 +9,7 @@ export type ExperienceType =
   | "competition";
 
 /** One office held over time in an organization, e.g. a chapter role. */
-export interface ExperienceRole {
+interface ExperienceRole {
   role: string;
   period: string;
   active?: boolean;
@@ -37,6 +37,8 @@ import audaxLogo from "../assets/audax-group.jpeg";
 import northeasternLogo from "../assets/northeastern-university.jpeg";
 import cenicLogo from "../assets/cenic.jpeg";
 import cyberpatriotLogo from "../assets/cyberpatriot.jpeg";
+import apoLogo from "../assets/alpha-phi-omega.jpeg";
+import nucsLogo from "../assets/nu-choral-society.jpeg";
 
 export const experiences: ExperienceProps[] = [
   {
@@ -63,13 +65,15 @@ export const experiences: ExperienceProps[] = [
       "That semester we brought in 43 new members, the largest pledge class on record",
     ],
     roles: [
+      { role: "Brother", period: "Spring 2025 →" },
       { role: "Service Committee Member", period: "Fall 2025 – Spring 2026" },
       { role: "Standards Chair", period: "Spring 2026" },
       { role: "President", period: "Fall 2026" },
       { role: "Sergeant at Arms", period: "Spring 2027 →", active: true },
     ],
     companyUrl: "https://www.northeasternapo.com/",
-    dateRange: "Fall 2025 – Present",
+    logo: apoLogo,
+    dateRange: "Spring 2025 – Present",
   },
   {
     type: "volunteer",
@@ -81,6 +85,7 @@ export const experiences: ExperienceProps[] = [
       "In fall 2026 the chapter logged 2,392 service hours and added Boston Living Center as a weekday service partner",
     ],
     companyUrl: "https://www.northeasternapo.com/",
+    logo: apoLogo,
     dateRange: "Fall 2025 – Present",
   },
   {
@@ -132,6 +137,7 @@ export const experiences: ExperienceProps[] = [
       { role: "President", period: "Fall 2025 – Spring 2026" },
     ],
     companyUrl: "https://www.nuchorus.org/",
+    logo: nucsLogo,
     dateRange: "Spring 2025 – Spring 2026",
   },
   {
