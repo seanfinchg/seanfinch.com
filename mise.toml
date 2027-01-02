@@ -27,12 +27,16 @@ description = "Serve the production build"
 run = "pnpm run preview"
 
 [tasks.check]
-description = "Everything CI and pre-push run: format, versions, lint, types, build, tests"
+description = "Everything CI and pre-push run: format, versions, lint, unused code, types, build, tests"
 run = "pnpm run check"
 
 [tasks.lint]
-description = "ESLint, no warnings allowed"
+description = "ESLint, then oxlint's accessibility (jsx-a11y) rules; no warnings allowed"
 run = "pnpm run lint"
+
+[tasks."check:unused"]
+description = "knip: unused files, exports and dependencies"
+run = "pnpm run check:unused"
 
 [tasks.typecheck]
 description = "TypeScript type check (app, node config and scripts)"

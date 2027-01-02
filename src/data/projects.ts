@@ -1,4 +1,4 @@
-export interface DiagramInfo {
+interface DiagramInfo {
   name: string;
   label: string;
   file: string;

@@ -6,7 +6,7 @@ homelab diagrams). React, TypeScript, Vite and Tailwind CSS, hosted on Netlify.
 ```bash
 mise install && pnpm install
 pnpm run dev    # local dev server
-pnpm run check  # format, lint, typecheck, build and tests
+pnpm run check  # format, lint (incl. a11y), unused code, typecheck, build and tests
 ```
 
 Branches, releases and the content policy are in [CONTRIBUTING.md](CONTRIBUTING.md).

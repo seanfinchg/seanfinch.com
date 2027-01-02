@@ -1,4 +1,5 @@
 import type React from "react";
+import { Link } from "react-router-dom";
 import { useTheme } from "../contexts/themeContext";
 import type { ExperienceProps } from "../data/experiences";
 import { getCardClasses, getFeaturedCardClasses } from "../utils/themeUtils";
@@ -8,6 +9,8 @@ interface ExperienceCardProps extends ExperienceProps {
   featured?: boolean;
   hideContent?: boolean;
   badgeLabel?: string;
+  /** With hideContent: route the "Details" link opens. The link covers the whole card. */
+  detailsTo?: string;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
@@ -21,6 +24,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   featured = false,
   hideContent = false,
   badgeLabel,
+  detailsTo,
 }) => {
   const { theme } = useTheme();
 
@@ -33,7 +37,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           href={companyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+          className="relative z-10 flex items-center gap-3 hover:opacity-80 transition-opacity"
           aria-label={`${company} website`}
         >
           {logo && (
@@ -51,10 +55,16 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
               Active
             </span>
           )}
-          {hideContent && (
-            <button className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font-monospace text-sm font-bold transition-colors whitespace-nowrap">
+          {hideContent && detailsTo && (
+            <Link
+              to={detailsTo}
+              onClick={() => {
+                window.scrollTo(0, 0);
+              }}
+              className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font-monospace text-sm font-bold transition-colors whitespace-nowrap after:absolute after:inset-0"
+            >
               Details →
-            </button>
+            </Link>
           )}
         </div>
       </div>
