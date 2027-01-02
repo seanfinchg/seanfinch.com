@@ -18,11 +18,7 @@ const Projects: React.FC = () => {
           <h2 id={`shelf-${shelf.id}`} className="section-title">
             {shelf.label}
           </h2>
-          <Rack
-            projects={projects.filter((p) => p.shelf === shelf.id)}
-            label={shelf.label}
-            detail
-          />
+          <Rack projects={projects.filter((p) => p.shelf === shelf.id)} label={shelf.label} />
         </section>
       ))}
     </div>
