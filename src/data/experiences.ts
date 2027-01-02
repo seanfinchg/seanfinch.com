@@ -1,4 +1,26 @@
+/** What kind of role it was; shown as a tag on the Experience page. */
+type ExperienceType =
+  | "full-time"
+  | "internship"
+  | "co-op"
+  | "student job"
+  | "volunteer"
+  | "leadership"
+  | "competition";
+
+/** One office held over time in an organization, e.g. a chapter role. */
+interface ExperienceRole {
+  role: string;
+  period: string;
+  active?: boolean;
+}
+
 export interface ExperienceProps {
+  type: ExperienceType;
+  /** Anchor on /experience, for entries other pages link to. */
+  slug?: string;
+  /** Offices held, for leadership entries, oldest first. */
+  roles?: ExperienceRole[];
   title: string;
   company: string;
   location: string;
@@ -15,9 +37,12 @@ import audaxLogo from "../assets/audax-group.jpeg";
 import northeasternLogo from "../assets/northeastern-university.jpeg";
 import cenicLogo from "../assets/cenic.jpeg";
 import cyberpatriotLogo from "../assets/cyberpatriot.jpeg";
+import apoLogo from "../assets/alpha-phi-omega.jpeg";
+import nucsLogo from "../assets/nu-choral-society.jpeg";
 
 export const experiences: ExperienceProps[] = [
   {
+    type: "full-time",
     title: "Security Engineer (Incoming)",
     company: "Palo Alto Networks",
     location: "Santa Clara, CA",
@@ -30,6 +55,41 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://www.paloaltonetworks.com/",
   },
   {
+    type: "leadership",
+    slug: "alpha-phi-omega",
+    title: "Sergeant at Arms",
+    company: "Alpha Phi Omega",
+    location: "Boston, MA",
+    description: [
+      "National co-ed service fraternity. As president of the Alpha Theta Eta chapter in fall 2026, I led 130 brothers, the largest chapter in the Northeast and sixth largest in the country",
+      "That semester we brought in 43 new members, the largest pledge class on record",
+    ],
+    roles: [
+      { role: "Brother", period: "Spring 2025 →" },
+      { role: "Service Committee Member", period: "Fall 2025 – Spring 2026" },
+      { role: "Standards Chair", period: "Spring 2026" },
+      { role: "President", period: "Fall 2026" },
+      { role: "Sergeant at Arms", period: "Spring 2027 →", active: true },
+    ],
+    companyUrl: "https://www.northeasternapo.com/",
+    logo: apoLogo,
+    dateRange: "Spring 2025 – Present",
+  },
+  {
+    type: "volunteer",
+    slug: "alpha-phi-omega-service",
+    title: "Service volunteer",
+    company: "Alpha Phi Omega",
+    location: "Boston, MA",
+    description: [
+      "In fall 2026 the chapter logged 2,392 service hours and added Boston Living Center as a weekday service partner",
+    ],
+    companyUrl: "https://www.northeasternapo.com/",
+    logo: apoLogo,
+    dateRange: "Fall 2025 – Present",
+  },
+  {
+    type: "internship",
     title: "Security Engineer Intern",
     company: "Palo Alto Networks",
     location: "Santa Clara, CA",
@@ -47,6 +107,7 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://www.paloaltonetworks.com/",
   },
   {
+    type: "internship",
     title: "Systems Engineer Intern (Security Operations)",
     company: "Neuralink",
     location: "Fremont, CA",
@@ -62,6 +123,25 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://neuralink.com/",
   },
   {
+    type: "leadership",
+    slug: "nu-choral-society",
+    title: "President",
+    company: "NU Choral Society",
+    location: "Boston, MA",
+    description: [
+      "80+ member choir across three ensembles",
+      "I started Choir Cup, a competition between the ensembles that is now held every year, and grew events outside rehearsal from about 2 to 20+ a semester",
+    ],
+    roles: [
+      { role: "Vice President", period: "Spring 2025" },
+      { role: "President", period: "Fall 2025 – Spring 2026" },
+    ],
+    companyUrl: "https://www.nuchorus.org/",
+    logo: nucsLogo,
+    dateRange: "Spring 2025 – Spring 2026",
+  },
+  {
+    type: "co-op",
     title: "IT Operations Co-op — Security Operations",
     company: "Audax Group",
     location: "Boston, MA",
@@ -78,6 +158,7 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://www.audaxgroup.com/",
   },
   {
+    type: "student job",
     title: "Mechanical and Industrial Engineering IT Support",
     company: "Northeastern University",
     location: "Boston, MA",
@@ -90,6 +171,7 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://www.northeastern.edu/",
   },
   {
+    type: "internship",
     title: "Cybersecurity Intern",
     company: "CENIC",
     location: "La Mirada, CA",
@@ -103,6 +185,7 @@ export const experiences: ExperienceProps[] = [
     companyUrl: "https://cenic.org/",
   },
   {
+    type: "competition",
     title: "Team Commander",
     company: "AFA CyberPatriot",
     location: "Fullerton, CA",
