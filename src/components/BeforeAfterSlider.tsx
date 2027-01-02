@@ -1,22 +1,28 @@
 import { useRef, useState } from "react";
+import { beforeLayerStyle, type PhotoAlign } from "../lib/photo-align";
 
 interface BeforeAfterSliderProps {
   beforeSrc: string;
   afterSrc: string;
   beforeLabel?: string;
   afterLabel?: string;
+  /** Where the edit sits inside the original, when the edit is cropped or turned. */
+  align?: PhotoAlign | undefined;
 }
 
 /**
  * Draggable before/after comparison. The "after" image defines the box size;
  * the "before" image is layered on top and revealed from the left via clip-path
  * so both versions render at identical dimensions. Drag anywhere on the image.
+ * When the edit is a crop of the original, `align` scales and shifts the original
+ * so the same features sit under each other (see src/lib/photo-align.ts).
  */
 const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   beforeSrc,
   afterSrc,
   beforeLabel = "Original",
   afterLabel = "Edited",
+  align,
 }) => {
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,13 +64,18 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         className="block max-h-[80vh] max-w-full w-auto"
       />
       {/* Before image, revealed from the left edge to `pos`% */}
-      <img
-        src={beforeSrc}
-        alt={beforeLabel}
-        draggable={false}
-        className="absolute inset-0 w-full h-full object-contain"
+      <div
+        className="absolute inset-0 overflow-hidden"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-      />
+      >
+        <img
+          src={beforeSrc}
+          alt={beforeLabel}
+          draggable={false}
+          className="absolute max-w-none"
+          style={beforeLayerStyle(align)}
+        />
+      </div>
 
       {/* Divider + handle */}
       <div
