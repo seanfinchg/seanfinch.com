@@ -65,7 +65,23 @@
 
   .unit-face:hover .unit-handle,
   .unit-face:focus-visible .unit-handle {
-    color: var(--text);
+    color: var(--accent, var(--text));
+  }
+
+  /* Hovering a unit tints its panel with its cable colour. */
+  .unit-face:hover,
+  .unit-face:focus-visible {
+    background: color-mix(in srgb, var(--accent, var(--line)) 9%, var(--panel));
+  }
+
+  /* The patch panel lights up one colour's units; the rest stay as they are. */
+  .rack[data-patch="security"] .unit[data-accent="security"],
+  .rack[data-patch="web"] .unit[data-accent="web"],
+  .rack[data-patch="coursework"] .unit[data-accent="coursework"],
+  .rack[data-patch="client"] .unit[data-accent="client"] {
+    border-color: var(--accent);
+    border-left-width: 8px;
+    background: color-mix(in srgb, var(--accent) 9%, var(--panel));
   }
 
   .unit-face:focus-visible {
@@ -149,6 +165,15 @@
     background: var(--warn);
   }
 
+  /* Powered off until the rack scrolls into view (set by Rack.tsx). */
+  .rack[data-power="off"] .led::before {
+    background: var(--off);
+  }
+
+  .rack[data-power="off"] .unit {
+    border-left-color: var(--line);
+  }
+
   /* The spec sheet, lined up under the name and summary. */
   .unit-detail {
     margin: 0 16px 0 70px;
@@ -223,6 +248,50 @@
 
     .unit-handle {
       transition: rotate 0.2s ease;
+    }
+
+    /* Power-on: each unit's cable and LED light a beat after the one above. */
+    .rack .unit,
+    .rack .led::before {
+      transition:
+        border-color 0.3s ease,
+        border-left-width 0.15s ease,
+        background-color 0.3s ease;
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    .rack:not([data-power="on"]) .unit,
+    .rack:not([data-power="on"]) .led::before,
+    .rack[data-patch] .unit {
+      transition-delay: 0s;
+    }
+
+    /* An LED blinks twice when its unit is hovered or focused. */
+    .unit-face:hover .led::before,
+    .unit-face:focus-visible .led::before {
+      animation: led-blink 0.18s steps(1) 4 alternate;
+    }
+  }
+
+  @keyframes led-blink {
+    50% {
+      background: var(--off);
+    }
+  }
+
+  /* Tablets: drop the U number so the name and summary get the room. */
+  @media (max-width: 1000px) and (min-width: 761px) {
+    .unit-face {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 56px 16px;
+      gap: 16px;
+    }
+
+    .unit-u {
+      display: none;
+    }
+
+    .unit-detail {
+      margin-left: 16px;
     }
   }
 

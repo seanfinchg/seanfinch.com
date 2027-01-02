@@ -16,7 +16,9 @@ const Experience: React.FC = () => {
         <p>Internships, co-ops and earlier roles, newest first.</p>
       </header>
 
-      <h2 className="section-title">Log</h2>
+      <h2 className="section-title" data-accent="security">
+        <span className="shelf-tape">Log</span>
+      </h2>
       <ol className="roles">
         {experiences.map((exp) => (
           <li key={`${exp.company} ${exp.dateRange}`} className="role">
@@ -35,7 +37,7 @@ const Experience: React.FC = () => {
             </p>
             <div>
               <h3 className="role-title">
-                {exp.logo && <img src={exp.logo} alt="" width={28} height={28} />}
+                {exp.logo && <img src={exp.logo} alt="" width={56} height={56} loading="lazy" />}
                 <a href={exp.companyUrl}>{exp.company}</a>
               </h3>
               <p className="role-job">{exp.title}</p>

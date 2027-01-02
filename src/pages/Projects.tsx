@@ -1,7 +1,7 @@
 import type React from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "react-router-dom";
-import { personalProjects, SHELVES } from "../data/projects";
+import { clientProjects, personalProjects, SHELVES } from "../data/projects";
 import { Rack } from "../components/Rack";
 
 const Projects: React.FC = () => {
@@ -12,8 +12,8 @@ const Projects: React.FC = () => {
       <header className="page-head">
         <h1>Projects</h1>
         <p>
-          Things I've built because I wanted to, and for class. Work people came to me for is under{" "}
-          <Link to="/client-work">client work</Link>.
+          Things I've built because I wanted to, and for class. Work people came to me for is on the
+          client shelf at the bottom.
         </p>
       </header>
 
@@ -28,6 +28,16 @@ const Projects: React.FC = () => {
           />
         </section>
       ))}
+
+      <section aria-labelledby="shelf-client" data-accent="client">
+        <h2 id="shelf-client" className="section-title">
+          <span className="shelf-tape">Client work</span>
+        </h2>
+        <Rack projects={clientProjects} label="Client work" />
+        <Link className="more" to="/client-work">
+          client work and consulting →
+        </Link>
+      </section>
     </div>
   );
 };

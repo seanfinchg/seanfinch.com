@@ -19,18 +19,13 @@ export interface LeadershipEntry {
 }
 
 export const aboutSummary =
-  "Computer science student at Northeastern and incoming security engineer at Palo Alto Networks. From Orange County. Off the clock I run a homelab, sing and take street photos.";
-
-export const aboutStatus = {
-  education: "B.S. Computer Science · Music Minor · Anticipated May 2027",
-  job: "Incoming Security Engineer · Palo Alto Networks",
-};
+  "The longer version: work, what I do outside it, and the two student groups I've led.";
 
 export const aboutBio: string[] = [
-  "I'm Sean Finch, from Orange County, California, studying for a B.S. in Computer Science with a Music Minor at Northeastern University. I graduate in May 2027 and return to Palo Alto Networks as a full-time Security Engineer in July 2027.",
-  "During my 2026 internship at Palo Alto Networks, I built Application Control Posture Check, an internal DAST tool that turned a three-hour compliance review into a five-minute automated scan across 16 GRC controls. I also built the risk dashboard's first role-based access control, and the pipeline and API that feed it scan results, so the CISO and the board see current security posture. Before that, I helped stand up Neuralink's first security function, leading a Defender XDR and Sentinel rollout across 500+ endpoints and resetting endpoint, identity, and cloud baselines, which earned executive buy-in for a dedicated security team. Earlier, I led endpoint security and vulnerability management at Audax Group and handled DDoS defense at CENIC for the CalREN network serving 20M+ students and educators across California.",
-  "I learn by digging into how things actually work, and I'll say so when something is broken or risky. Outside of work, I run a homelab on TrueNAS SCALE, Proxmox and Kubernetes that hosts 15+ services for 10+ users, with Wazuh for logging and alerts and OpenVAS scanning it continuously. It's where most of my systems administration knowledge started.",
-  "I also sing, take street photos, mountain bike and backpack. I've led two student organizations, listed below.",
+  "I'm from Orange County, California, and I'm studying for a B.S. in Computer Science with a Music Minor at Northeastern University. I graduate in May 2027 and return to Palo Alto Networks as a full-time Security Engineer in July 2027.",
+  "At work I've built security tooling at Palo Alto Networks, led a Defender XDR and Sentinel rollout at Neuralink, ran endpoint security and vulnerability management at Audax Group, and handled DDoS defense at CENIC for CalREN, the network that serves 20M+ students and educators across California. The details are under Experience.",
+  "I learn by digging into how things actually work, and I'll say so when something is broken or risky. Most of my systems administration knowledge started in my homelab, which is on the Projects page.",
+  "I've led two student organizations, listed below.",
 ];
 
 export const skillGroups: SkillGroup[] = [
@@ -161,3 +156,51 @@ export const leadership: LeadershipEntry[] = [
     ],
   },
 ];
+
+/** Colours an off-duty module can take; the same cable colours as the rack shelves. */
+export type Accent = "security" | "web" | "coursework" | "client";
+
+export interface OffDutyModule {
+  id: string;
+  label: string;
+  accent: Accent;
+  /** One or two short lines, from facts above (bio, interests, leadership). */
+  line: string;
+  link?: { to: string; text: string };
+}
+
+/** The "Off duty" modules on the home page: what I do outside work. */
+export const offDuty: OffDutyModule[] = [
+  {
+    id: "singing",
+    label: "Singing",
+    accent: "coursework",
+    line: "Choral singer since eighth grade, and a pianist since first grade.",
+    link: { to: "/about#leadership-heading", text: "leadership" },
+  },
+  {
+    id: "photography",
+    label: "Street photos",
+    accent: "web",
+    line: "The camera and lens are listed on every shot.",
+    link: { to: "/photography", text: "photography" },
+  },
+  {
+    id: "homelab",
+    label: "Homelab",
+    accent: "security",
+    line: "The server I run at home, with diagrams of how its storage and network are wired.",
+    link: { to: "/projects/homelab", text: "diagrams" },
+  },
+  {
+    id: "outdoors",
+    label: "Outdoors",
+    accent: "client",
+    line: "Mountain biking and backpacking.",
+  },
+];
+
+/** Interests that don't get a module of their own. */
+export const alsoInto: string[] = interests.filter(
+  (i) => !["Street photography", "Choral singing", "Mountain biking", "Backpacking"].includes(i),
+);

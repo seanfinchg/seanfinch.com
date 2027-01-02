@@ -1,13 +1,6 @@
 import type React from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
-import {
-  aboutBio,
-  aboutStatus,
-  aboutSummary,
-  interests,
-  leadership,
-  skillGroups,
-} from "../data/about";
+import { aboutBio, aboutSummary, interests, leadership, skillGroups } from "../data/about";
 
 const About: React.FC = () => {
   usePageMeta(
@@ -41,14 +34,6 @@ const About: React.FC = () => {
           ))}
           <dl className="skills">
             <div>
-              <dt>school</dt>
-              <dd>{aboutStatus.education}</dd>
-            </div>
-            <div>
-              <dt>work</dt>
-              <dd>{aboutStatus.job}</dd>
-            </div>
-            <div>
               <dt>résumé</dt>
               <dd>
                 <a href="/resume.pdf">resume.pdf</a>
@@ -59,8 +44,8 @@ const About: React.FC = () => {
       </section>
 
       <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="section-title">
-          Technical skills
+        <h2 id="skills-heading" className="section-title" data-accent="web">
+          <span className="shelf-tape">Technical skills</span>
         </h2>
         <dl className="skills">
           {skillGroups.map(({ label, items }) => (
@@ -77,8 +62,8 @@ const About: React.FC = () => {
       </section>
 
       <section aria-labelledby="leadership-heading">
-        <h2 id="leadership-heading" className="section-title">
-          Leadership
+        <h2 id="leadership-heading" className="section-title" data-accent="coursework">
+          <span className="shelf-tape">Leadership</span>
         </h2>
         <ol className="roles">
           {leadership.map((entry) => (
