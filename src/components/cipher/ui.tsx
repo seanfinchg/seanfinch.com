@@ -9,11 +9,7 @@ interface BoxProps {
 }
 
 export const Card: React.FC<BoxProps> = ({ children, className = "" }) => (
-  <div
-    className={`rounded-lg border bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700 ${className}`}
-  >
-    {children}
-  </div>
+  <div className={`border border-line bg-panel ${className}`}>{children}</div>
 );
 
 export const CardHeader: React.FC<BoxProps> = ({ children, className = "" }) => (
@@ -21,7 +17,7 @@ export const CardHeader: React.FC<BoxProps> = ({ children, className = "" }) => 
 );
 
 export const CardTitle: React.FC<BoxProps> = ({ children }) => (
-  <h2 className="text-2xl font-semibold leading-none tracking-tight">{children}</h2>
+  <h2 className="text-lg font-semibold leading-none">{children}</h2>
 );
 
 export const CardContent: React.FC<BoxProps> = ({ children, className = "" }) => (
@@ -29,7 +25,7 @@ export const CardContent: React.FC<BoxProps> = ({ children, className = "" }) =>
 );
 
 export const fieldClass =
-  "flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-indigo-400";
+  "flex w-full border border-line bg-bg px-3 py-2 text-sm text-text placeholder:text-muted";
 
 export const labelClass = "text-sm font-medium leading-none";
 
@@ -45,7 +41,7 @@ export const Tabs: React.FC<{ initial: string; children: ReactNode }> = ({ initi
 
 export const TabsList: React.FC<BoxProps> = ({ children, className = "" }) => (
   <div
-    className={`inline-flex h-10 items-center justify-center rounded-md bg-gray-100 p-1 text-gray-600 dark:bg-gray-800 dark:text-gray-400 ${className}`}
+    className={`inline-flex h-10 items-center justify-center border border-line bg-rail p-1 text-muted ${className}`}
   >
     {children}
   </div>
@@ -59,10 +55,8 @@ export const Tab: React.FC<{ value: string; children: ReactNode }> = ({ value, c
       onClick={() => {
         tabs.select(value);
       }}
-      className={`inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 ${
-        active
-          ? "bg-white text-gray-900 shadow-sm dark:bg-gray-900 dark:text-gray-50"
-          : "hover:bg-white/50 dark:hover:bg-gray-900/50"
+      className={`inline-flex items-center justify-center whitespace-nowrap px-3 py-1.5 font-monospace text-sm ${
+        active ? "bg-panel text-text" : "hover:text-text"
       }`}
     >
       {children}
@@ -98,7 +92,7 @@ const CheckIcon: React.FC<{ className: string }> = ({ className }) => (
 );
 
 const buttonClass =
-  "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-transparent hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 h-9 px-3 text-sm";
+  "inline-flex items-center justify-center font-monospace disabled:pointer-events-none disabled:opacity-50 border border-line bg-transparent hover:border-muted h-9 px-3 text-sm";
 
 /** Copies `text`. The icon-only form (brute-force rows) needs a `label` for screen readers. */
 export const CopyButton: React.FC<{ text: string; label?: string }> = ({ text, label }) => {
@@ -170,7 +164,7 @@ export const CaseOptions: React.FC<{
         onChange={(e) => {
           onChange({ ...value, [key]: e.target.checked });
         }}
-        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:focus:ring-indigo-400 cursor-pointer"
+        className="h-4 w-4 cursor-pointer accent-[var(--ok)]"
       />
       <label htmlFor={id} className="cursor-pointer text-sm leading-none">
         {text}
@@ -178,7 +172,7 @@ export const CaseOptions: React.FC<{
     </div>
   );
   return (
-    <div className="space-y-3 border-t pt-4">
+    <div className="space-y-3 border-t border-line pt-4">
       {box("keep-caps", "keepCase", "Keep capitalization")}
       {box("keep-punct", "keepPunctuation", "Keep punctuation and spaces")}
     </div>
@@ -199,7 +193,7 @@ export const Output: React.FC<{ title: string; text: string; show: boolean; empt
     </CardHeader>
     <CardContent>
       {show ? (
-        <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-900">
+        <div className="bg-bg p-4">
           <pre className="whitespace-pre-wrap break-words font-mono text-sm">{text}</pre>
         </div>
       ) : (
@@ -210,7 +204,7 @@ export const Output: React.FC<{ title: string; text: string; show: boolean; empt
 );
 
 export const Placeholder: React.FC<{ children: ReactNode }> = ({ children }) => (
-  <div className="flex min-h-[200px] items-center justify-center rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-700">
+  <div className="flex min-h-[200px] items-center justify-center border border-dashed border-line">
     <p className="text-muted-foreground">{children}</p>
   </div>
 );

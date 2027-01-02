@@ -9,6 +9,7 @@
 @import "./styles/site.css";
 @import "./styles/rack.css";
 @import "./styles/home.css";
+@import "./styles/pages.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -22,31 +23,7 @@
   --color-light-mode: #ffffff;
   --color-ultra-light-mode: #d2d3db;
 
-  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
-  --animate-fade-up: fade-up 0.5s ease-out both;
   --animate-page-in: page-in 0.22s ease-out both;
-  --animate-gradient-shift: gradient-shift 5s ease infinite;
-
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.4;
-    }
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 
   @keyframes page-in {
     from {
@@ -58,41 +35,10 @@
       transform: translateY(0);
     }
   }
-
-  @keyframes gradient-shift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
 }
 
 @utility text-muted-foreground {
   color: var(--muted);
-}
-
-/* A gradient twice its box, sliding back and forth. */
-@utility animate-gradient {
-  background-size: 200% 200%;
-  animation: var(--animate-gradient-shift);
-}
-
-@utility dot-grid-bg {
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* White chevron for a native <select> drawn with appearance-none. */
-@utility select-chevron {
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem center;
-  background-size: 1.2rem;
 }
 
 /* Toasts from src/lib/toast.ts. */
@@ -110,21 +56,6 @@
   }
 }
 
-/* useScrollReveal adds .is-visible once the element enters the viewport. */
-@layer components {
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.45s ease-out,
-      transform 0.45s ease-out;
-  }
-  .scroll-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Respect "reduce motion" (SF-10). Unlayered, so it beats the utilities layer.
    Nothing changes for anyone who hasn't asked for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
@@ -135,11 +66,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  /* Scroll-revealed sections are simply there. */
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
   }
   /* No hover zoom or lift; colour and shadow hover states stay. */
   [class*="hover:scale"]:hover,

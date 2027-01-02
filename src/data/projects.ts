@@ -11,8 +11,20 @@ export interface DiagramInfo {
  */
 export type ProjectStatus = "live" | "up" | "wip" | "local" | "done";
 
+/** Which shelf of the rack a project sits on, on the Projects page. */
+export type Shelf = "security" | "web" | "coursework";
+
+export const SHELVES: readonly { id: Shelf; label: string }[] = [
+  { id: "security", label: "Security and infrastructure" },
+  { id: "web", label: "Web" },
+  { id: "coursework", label: "Coursework" },
+];
+
 export interface ProjectProps {
   title: string;
+  /** URL fragment on /projects, e.g. /projects#electa. */
+  slug: string;
+  shelf: Shelf;
   /** One line for the rack unit; the description has the detail. */
   summary: string;
   status: ProjectStatus;
@@ -28,6 +40,8 @@ export interface ProjectProps {
 export const projects: ProjectProps[] = [
   {
     title: "Homelab Infrastructure",
+    slug: "homelab",
+    shelf: "security",
     summary:
       "TrueNAS and Kubernetes, 15+ services for 10+ users. Wazuh alerts, OpenVAS scans, Tailscale in front.",
     status: "up",
@@ -62,6 +76,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Job Search Dashboard",
+    slug: "job-search",
+    shelf: "web",
     summary:
       "Polls 8 applicant-tracking platforms and tracks 10,000+ open postings from about 1,000 companies.",
     status: "live",
@@ -79,6 +95,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Electa",
+    slug: "electa",
+    shelf: "web",
     summary:
       "US politics in one place: how to vote, polls, maps, races and results, with an election-night dashboard.",
     status: "live",
@@ -96,6 +114,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Cipher Tools",
+    slug: "cipher-tools",
+    shelf: "security",
     summary: "Caesar, Vigenère, Atbash and ROT13 in the browser. No text is sent anywhere.",
     status: "live",
     description: [
@@ -111,6 +131,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Port Scanner",
+    slug: "port-scanner",
+    shelf: "security",
     summary:
       "Concurrent Python port scanner with banner grabbing and JSON output, run against 25+ lab hosts.",
     status: "local",
@@ -123,6 +145,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Attack Surface Mapper",
+    slug: "attack-surface-mapper",
+    shelf: "security",
     summary:
       "Finds subdomains, live hosts and open ports across a lab target set, with TLS checks.",
     status: "local",
@@ -136,6 +160,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Whenabouts",
+    slug: "whenabouts",
+    shelf: "web",
     summary: "Shows the local time in every zone at each leg of a business trip.",
     status: "wip",
     description:
@@ -147,6 +173,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Storefront Website",
+    slug: "storefront",
+    shelf: "web",
     summary:
       "A storefront for baked goods, with a checkout that handles order tracking and delivery.",
     status: "live",
@@ -159,6 +187,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Personal Website",
+    slug: "personal-website",
+    shelf: "web",
     summary: "This site: React and TypeScript, light and dark themes, resized WebP photos.",
     status: "live",
     description:
@@ -170,6 +200,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "NUFS File System",
+    slug: "nufs",
+    shelf: "coursework",
     summary: "An in-memory filesystem on FUSE with 20+ file operations.",
     status: "done",
     description:
@@ -179,6 +211,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "ThreeTrios",
+    slug: "threetrios",
+    shelf: "coursework",
     summary: "A strategy card game in Java: MVC, a Swing view and JUnit tests.",
     status: "done",
     description:
@@ -188,6 +222,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Mini-Shell",
+    slug: "mini-shell",
+    shelf: "coursework",
     summary: "A Linux shell in C with built-ins, pipes and a tokenizer for quoted strings.",
     status: "done",
     description:
@@ -197,6 +233,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "BiblioConnect",
+    slug: "biblioconnect",
+    shelf: "web",
     summary: "Book recommendations based on what you like, built at PawHacks 2024.",
     status: "wip",
     description:
@@ -216,6 +254,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "FTP Client",
+    slug: "ftp-client",
+    shelf: "coursework",
     summary: "A basic FTP client that sends files to and fetches files from a server.",
     status: "done",
     description: "A basic FTP client that sends files to and fetches files from a server.",
@@ -224,6 +264,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "TCP Client",
+    slug: "tcp-client",
+    shelf: "coursework",
     summary: "A basic TCP client that talks to a server to solve a Worldle-like word game.",
     status: "done",
     description: "A basic TCP client that talks to a server to solve a Worldle-like word game.",

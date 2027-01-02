@@ -18,9 +18,41 @@ const ProjectLinks: React.FC<{ project: ProjectProps }> = ({ project }) => (
   </>
 );
 
+// The full write-up under a unit, on the Projects page.
+const SpecSheet: React.FC<{ project: ProjectProps }> = ({ project }) => (
+  <div className="unit-detail">
+    {Array.isArray(project.description) ? (
+      <ul>
+        {project.description.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    ) : (
+      <p>{project.description}</p>
+    )}
+    <dl>
+      <div>
+        <dt>when</dt>
+        <dd>{project.dateRange}</dd>
+      </div>
+      <div>
+        <dt>stack</dt>
+        <dd>{project.technologies.join(" · ")}</dd>
+      </div>
+    </dl>
+  </div>
+);
+
+interface RackUnitProps {
+  project: ProjectProps;
+  u: number;
+  /** Show the full description, dates and stack under the unit. */
+  detail?: boolean;
+}
+
 /** One project as a 1U unit: label, one line, status LED and links. */
-export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ project, u }) => (
-  <li className="unit">
+export const RackUnit: React.FC<RackUnitProps> = ({ project, u, detail = false }) => (
+  <li className="unit" id={detail ? project.slug : undefined}>
     <span className="unit-u" aria-hidden="true">
       U{u}
     </span>
@@ -33,16 +65,20 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
       <Led status={project.status} />
       <ProjectLinks project={project} />
     </div>
+    {detail && <SpecSheet project={project} />}
   </li>
 );
 
-export const Rack: React.FC<{ projects: ProjectProps[]; label: string }> = ({
-  projects,
-  label,
-}) => (
+interface RackProps {
+  projects: ProjectProps[];
+  label: string;
+  detail?: boolean;
+}
+
+export const Rack: React.FC<RackProps> = ({ projects, label, detail = false }) => (
   <ol className="rack" aria-label={label}>
     {projects.map((project, i) => (
-      <RackUnit key={project.title} project={project} u={i + 1} />
+      <RackUnit key={project.slug} project={project} u={i + 1} detail={detail} />
     ))}
   </ol>
 );

@@ -106,6 +106,61 @@
     border-top: 1px solid var(--line);
   }
 
+  .page-head {
+    padding: 48px 0 8px;
+  }
+
+  .page-head h1 {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head p {
+    max-width: 60ch;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--muted);
+    font: 13px var(--font-monospace);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font: 14px var(--font-monospace);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    border-color: var(--muted);
+  }
+
+  .button[aria-pressed="true"] {
+    background: var(--tape);
+    color: var(--tape-ink);
+    border-color: var(--tape);
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   .site-footer {
     display: flex;
     flex-wrap: wrap;
@@ -156,6 +211,14 @@
 
     .site-footer {
       flex-direction: column;
+    }
+
+    .page-head {
+      padding-top: 32px;
+    }
+
+    .page-head h1 {
+      font-size: 36px;
     }
   }
 }

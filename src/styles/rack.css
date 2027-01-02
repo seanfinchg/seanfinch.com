@@ -100,7 +100,51 @@
     background: var(--warn);
   }
 
+  /* Spec sheet: spans the unit under the label and summary. */
+  .unit-detail {
+    grid-column: 2 / -1;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 15px;
+  }
+
+  .unit-detail ul {
+    margin: 0;
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  .unit-detail li + li {
+    margin-top: 4px;
+  }
+
+  .unit-detail li::marker {
+    color: var(--muted);
+  }
+
+  .unit-detail dl {
+    margin: 12px 0 0;
+    font: 12px/1.6 var(--font-monospace);
+  }
+
+  .unit-detail dl div {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+  }
+
+  .unit-detail dt {
+    color: var(--muted);
+  }
+
+  .unit:target {
+    border-color: var(--focus);
+  }
+
   @media (max-width: 760px) {
+    .unit-detail {
+      grid-column: 1;
+    }
+
     .rack {
       padding: 4px 12px;
     }
