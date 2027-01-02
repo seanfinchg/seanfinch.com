@@ -1,8 +1,7 @@
 @import "tailwindcss";
 /* Latin subset, weight 400 only: every character the site uses is in the Latin
    range (arrows and emoji fall back to system fonts either way), and bold text
-   has always been synthesized from 400. Was all subsets: Cyrillic, Greek, Vietnamese. */
-@import "@fontsource/roboto-slab/latin-400.css";
+   has always been synthesized from 400. */
 @import "@fontsource/raleway/latin-400.css";
 @import "@fontsource/jost/latin-400.css";
 
@@ -10,14 +9,12 @@
 
 @theme {
   --font-raleway: "Raleway", monospace;
-  --font-roboto-slab: "Roboto Slab", monospace;
   --font-jost: "Jost", monospace;
 
   --color-dark-mode: #242424;
   --color-ultra-dark-mode: #1a1a1a;
   --color-light-mode: #ffffff;
   --color-ultra-light-mode: #d2d3db;
-  --color-linkedin: #0077b5;
 
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
   --animate-fade-up: fade-up 0.5s ease-out both;
@@ -90,6 +87,21 @@
   background-repeat: no-repeat;
   background-position: right 0.7rem center;
   background-size: 1.2rem;
+}
+
+/* Toasts from src/lib/toast.ts. */
+@keyframes toast-in {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
 }
 
 /* useScrollReveal adds .is-visible once the element enters the viewport. */
