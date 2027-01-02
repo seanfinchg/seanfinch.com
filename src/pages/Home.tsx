@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useTheme } from "../contexts/themeContext";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { experiences } from "../data/experiences";
 import { getCurrentExperience, hasActiveExperience } from "../utils/experienceUtils";
@@ -32,7 +32,6 @@ const socialMediaLinks: SocialMediaLink[] = [
 
 const Home: React.FC = () => {
   const { theme } = useTheme();
-  const navigate = useNavigate();
 
   const currentRole = getCurrentExperience();
   const isActive = hasActiveExperience();
@@ -93,12 +92,12 @@ const Home: React.FC = () => {
             <SocialMediaButton url="/resume.pdf">Resume</SocialMediaButton>
           </div>
           <div className="w-full flex justify-center px-4 mb-10">
-            <div
+            <Link
+              to="/about"
               onClick={() => {
-                void navigate("/about");
                 window.scrollTo(0, 0);
               }}
-              className={`group w-full max-w-xl overflow-hidden rounded-2xl border cursor-pointer
+              className={`group block w-full max-w-xl overflow-hidden rounded-2xl border cursor-pointer
                 transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl
                 ${
                   theme === "light"
@@ -146,7 +145,7 @@ const Home: React.FC = () => {
                   View →
                 </span>
               </div>
-            </div>
+            </Link>
           </div>
 
           <div className="w-full flex flex-col items-center px-4">
@@ -157,15 +156,14 @@ const Home: React.FC = () => {
             {experiences
               .filter((e) => e.featured)
               .map((exp, i) => (
-                <div
-                  key={i}
-                  className="w-full flex justify-center cursor-pointer"
-                  onClick={() => {
-                    void navigate("/experience");
-                    window.scrollTo(0, 0);
-                  }}
-                >
-                  <ExperienceCard {...exp} featured hideContent badgeLabel="FEATURED ROLE" />
+                <div key={i} className="w-full flex justify-center">
+                  <ExperienceCard
+                    {...exp}
+                    featured
+                    hideContent
+                    badgeLabel="FEATURED ROLE"
+                    detailsTo="/experience"
+                  />
                 </div>
               ))}
             <div className="relative mb-6 mt-4">
@@ -175,15 +173,14 @@ const Home: React.FC = () => {
             {projects
               .filter((p) => p.featured)
               .map((proj, i) => (
-                <div
-                  key={i}
-                  className="w-full flex justify-center cursor-pointer"
-                  onClick={() => {
-                    void navigate("/projects");
-                    window.scrollTo(0, 0);
-                  }}
-                >
-                  <ProjectCard {...proj} featured hideContent badgeLabel="FEATURED PROJECT" />
+                <div key={i} className="w-full flex justify-center">
+                  <ProjectCard
+                    {...proj}
+                    featured
+                    hideContent
+                    badgeLabel="FEATURED PROJECT"
+                    detailsTo="/projects"
+                  />
                 </div>
               ))}
           </div>

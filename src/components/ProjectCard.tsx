@@ -9,6 +9,8 @@ interface ProjectCardProps extends ProjectProps {
   featured?: boolean;
   hideContent?: boolean;
   badgeLabel?: string;
+  /** With hideContent: route the "Details" link opens. The link covers the whole card. */
+  detailsTo?: string;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -22,6 +24,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   hideContent = false,
   badgeLabel,
   diagrams,
+  detailsTo,
 }) => {
   const { theme } = useTheme();
 
@@ -36,10 +39,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     <div className="w-full mb-4 font-raleway">
       <div className="flex items-start justify-between mb-2 gap-4">
         <h2 className="text-3xl font-bold font-jost">{title}</h2>
-        {hideContent && (
-          <button className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font-monospace text-sm font-bold transition-colors whitespace-nowrap">
+        {hideContent && detailsTo && (
+          <Link
+            to={detailsTo}
+            onClick={() => {
+              window.scrollTo(0, 0);
+            }}
+            className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font-monospace text-sm font-bold transition-colors whitespace-nowrap after:absolute after:inset-0"
+          >
             Details →
-          </button>
+          </Link>
         )}
       </div>
       {!hideContent && Array.isArray(description) && (
