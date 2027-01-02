@@ -111,7 +111,7 @@ const Experience: React.FC = () => {
 
   usePageMeta(
     "Experience",
-    "Cybersecurity internships and co-ops — Palo Alto Networks, Neuralink, Audax Group, CENIC, and more.",
+    "Security internships and co-ops at Palo Alto Networks, Neuralink, Audax Group, CENIC and others.",
   );
 
   const sorted = [...experiences].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
@@ -131,7 +131,7 @@ const Experience: React.FC = () => {
           Experience
         </h1>
         <p className="relative font-raleway text-muted-foreground text-sm max-w-xs mx-auto">
-          Internships, co-ops, and the roles that shaped my skills.
+          Internships, co-ops and earlier roles.
         </p>
       </div>
 

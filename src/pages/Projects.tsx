@@ -154,7 +154,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
 const Projects: React.FC = () => {
   const { theme } = useTheme();
 
-  usePageMeta("Projects", "Cybersecurity, homelab, and software projects built by Sean Finch.");
+  usePageMeta("Projects", "Security, homelab and software projects by Sean Finch.");
 
   const sorted = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
@@ -173,7 +173,7 @@ const Projects: React.FC = () => {
           Projects
         </h1>
         <p className="relative font-raleway text-muted-foreground text-sm max-w-xs mx-auto">
-          Side projects, tools, and things I've built.
+          Things I've built, for class and on my own.
         </p>
       </div>
 

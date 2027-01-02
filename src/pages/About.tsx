@@ -21,7 +21,7 @@ const About: React.FC = () => {
 
   usePageMeta(
     "About",
-    "About Sean Finch: incoming Security Engineer at Palo Alto Networks, previously Neuralink. Computer Science student, homelabber, vocalist, and street photographer at Northeastern University.",
+    "About Sean Finch: incoming Security Engineer at Palo Alto Networks, previously at Neuralink. Computer Science student at Northeastern who also runs a homelab, sings and takes street photos.",
   );
 
   const chip = `inline-flex items-center rounded-full border px-3 py-1 text-xs font-monospace transition-colors ${
@@ -93,7 +93,7 @@ const About: React.FC = () => {
         <section aria-labelledby="skills-heading" className={`border-t pt-10 mb-16 ${rule}`}>
           <p className={`${kicker} mb-2`}>Toolbox</p>
           <h2 id="skills-heading" className="font-jost font-extrabold tracking-tight text-3xl mb-8">
-            Technical Skills
+            Technical skills
           </h2>
           <div className="space-y-6">
             {skillGroups.map(({ label, items }) => (
