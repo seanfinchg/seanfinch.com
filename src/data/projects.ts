@@ -17,7 +17,7 @@ export type Shelf = "security" | "web" | "coursework";
 /**
  * Who a project is for. personal: built because I wanted to (class projects
  * count here too). client: someone came to me, or to my team, for it. Client
- * work has its own page, /client-work; /projects shows only personal work.
+ * units sit on their normal shelf with a small "for a client" tag.
  */
 export type ProjectKind = "personal" | "client";
 
@@ -43,6 +43,8 @@ export interface ProjectProps {
   dateRange: string;
   featured?: boolean;
   diagrams?: DiagramInfo[];
+  /** The tag on a client unit's face; "for a client" when not set. */
+  clientTag?: string;
   /** Said on the spec sheet, e.g. who the client was and what the team was. */
   note?: string;
 }
@@ -53,8 +55,8 @@ export const projects: ProjectProps[] = [
     slug: "kashmir-living-archive",
     shelf: "web",
     kind: "client",
-    summary:
-      "A public digital archive of Kashmir's history for a client: map, timeline and sources.",
+    clientTag: "capstone, for a client",
+    summary: "A public digital archive of Kashmir's history: map, timeline and sources.",
     status: "done",
     note: "Northeastern Khoury team project (CS 4535, Kastura Systems), built for a client and handed over in December 2026.",
     description: [
@@ -319,6 +321,3 @@ export const projects: ProjectProps[] = [
     dateRange: "January 2024",
   },
 ];
-
-export const personalProjects = projects.filter((p) => p.kind === "personal");
-export const clientProjects = projects.filter((p) => p.kind === "client");

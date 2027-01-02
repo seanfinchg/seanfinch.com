@@ -2,7 +2,7 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { experiences } from "../data/experiences";
-import { personalProjects, projects } from "../data/projects";
+import { projects } from "../data/projects";
 import { photoAlt, photoStacks, photoThumb } from "../data/photos";
 import {
   getCurrentExperience,
@@ -84,7 +84,7 @@ const Home: React.FC = () => {
         </h2>
         <Rack projects={featured} label="Selected projects" />
         <Link className="more" to="/projects">
-          all {personalProjects.length} projects →
+          all {projects.length} projects →
         </Link>
       </section>
 

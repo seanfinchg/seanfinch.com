@@ -53,12 +53,7 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
   }, [hash, project.slug]);
 
   return (
-    // The accent is the shelf's cable colour; client work has its own.
-    <li
-      className="unit"
-      id={project.slug}
-      data-accent={project.kind === "client" ? "client" : project.shelf}
-    >
+    <li className="unit" id={project.slug} data-accent={project.shelf} data-kind={project.kind}>
       <details ref={ref}>
         <summary className="unit-face" onKeyDown={moveBetweenUnits}>
           <span className="unit-u" aria-hidden="true">
@@ -67,7 +62,9 @@ export const RackUnit: React.FC<{ project: ProjectProps; u: number }> = ({ proje
           <span>
             <h3 className="unit-name">
               {project.title}
-              {project.kind === "client" && <span className="unit-tag">client</span>}
+              {project.kind === "client" && (
+                <span className="unit-tag">{project.clientTag ?? "for a client"}</span>
+              )}
             </h3>
             <span className="unit-stack">{project.technologies.slice(0, 3).join(" · ")}</span>
           </span>
