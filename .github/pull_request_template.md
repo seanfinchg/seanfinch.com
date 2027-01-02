@@ -6,7 +6,7 @@
 
 ## How I tested it
 
-- [ ] `npm run check` passes
+- [ ] `pnpm run check` passes
 - [ ] Checked the Deploy Preview at phone width
 
 ## Breaking changes

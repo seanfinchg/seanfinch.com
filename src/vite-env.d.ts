@@ -20,6 +20,8 @@ declare module "virtual:photo-manifest" {
     /** Cover file pixel dimensions. */
     w: number;
     h: number;
+    /** `[width, height]` of every file, in `files` order. */
+    dims: [number, number][];
   }
   export const photoStacks: PhotoStack[];
   export const PHOTOS_PER_PAGE: number;

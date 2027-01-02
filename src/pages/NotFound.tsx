@@ -1,49 +1,19 @@
 import type React from "react";
-import { useNavigate } from "react-router-dom";
-import { useTheme } from "../contexts/themeContext";
-import { FaArrowLeft } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 
-interface ButtonProps {
-  children: React.ReactNode;
-}
-
-const HomeButton: React.FC<ButtonProps> = ({ children }) => {
-  const navigate = useNavigate();
-  const { theme } = useTheme();
-
-  const buttonClass = `flex justify-center items-center mx-2 my-1 px-4 py-2 text-base font-jost font-medium border border-transparent rounded-lg hover:border-indigo-600 cursor-pointer transition-colors duration-200 ${
-    theme === "light"
-      ? "bg-ultra-light-mode text-ultra-dark-mode"
-      : "bg-ultra-dark-mode text-light-mode"
-  }`;
-
-  const goToHomePage = (): void => {
-    void navigate("/");
-  };
-
-  return (
-    <button className={buttonClass} onClick={goToHomePage}>
-      <div className="flex items-center">{children}</div>
-    </button>
-  );
-};
-
 const NotFound: React.FC = () => {
-  const { theme } = useTheme();
-
   usePageMeta("Page not found");
 
   return (
-    <div
-      className={`flex justify-center w-full flex-col items-center text-center ${theme === "light" ? "bg-light-mode text-ultra-dark-mode" : "bg-dark-mode text-light-mode"}`}
-    >
-      <h1 className="mt-20 mb-12 text-7xl font-jost font-extrabold">Error 404 - Page Not Found</h1>
-      <p className="mb-4 mx-4 font-jost font-bold">The page you are looking for does not exist</p>
-      <HomeButton>
-        <FaArrowLeft className="mr-2" />
-        Go back to safety
-      </HomeButton>
+    <div className="wrap">
+      <header className="page-head">
+        <h1>Page not found</h1>
+        <p>There's nothing at this address.</p>
+      </header>
+      <Link className="back" to="/">
+        ← Back to the home page
+      </Link>
     </div>
   );
 };
