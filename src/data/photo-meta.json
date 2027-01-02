@@ -78,6 +78,11 @@
       "alt": "Two dogs bounding through deep fresh snow in a park.",
       "tags": ["nature", "winter"]
     },
+    "DSC_8165": {
+      "title": "Whiteout",
+      "alt": "A snowy intersection during a blizzard, with traffic lights, a lone pedestrian and buildings fading into the falling snow.",
+      "tags": ["street", "winter"]
+    },
     "DSC_8381": {
       "title": "Walking Home",
       "alt": "A person walking away down a snow-covered brick street lined with lamp-lit rowhouses at dusk.",
@@ -86,6 +91,11 @@
     "DSC_8400": {
       "title": "Corner Market",
       "alt": "The warmly lit storefront of DeLuca's Market at night, with snow piled on the sidewalk and a bicycle out front.",
+      "tags": ["street", "night", "winter"]
+    },
+    "DSC_8411": {
+      "title": "After the Storm",
+      "alt": "A person in a hooded jacket walking down a snow-covered city street at night toward lit storefronts.",
       "tags": ["street", "night", "winter"]
     },
     "DSC_8865": {
@@ -106,6 +116,11 @@
     "DSC_9005": {
       "title": "Back Bay Afternoon",
       "alt": "The Prudential Tower rising behind ornate brick rowhouses and parked cars under a clear blue sky.",
+      "tags": ["street"]
+    },
+    "DSC_9016": {
+      "title": "Glass and Stone",
+      "alt": "A narrow street at dusk between a stone office block and a tall glass tower reflecting the blue sky.",
       "tags": ["street"]
     },
     "DSC_9249": {

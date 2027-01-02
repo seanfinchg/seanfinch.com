@@ -29,12 +29,15 @@ import {
 import exifDb from "../data/photo-exif.json";
 import type { ExifEntry } from "../data/schemas";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
+import alignDb from "../data/photo-align.json";
+import type { PhotoAlign } from "../lib/photo-align";
 import { photoBox } from "../lib/photo-box";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const isEditedFile = (f: string): boolean => /[_-]edit(ed)?$/i.test(f.replace(/\.webp$/i, ""));
 
 const exifByFile: Record<string, ExifEntry> = exifDb;
+const alignByFile: Record<string, PhotoAlign> = alignDb;
 
 /** The default-display file for a stack (edited version), never undefined. */
 const coverFile = (stack: PhotoStack): string => stack.files[stack.cover] ?? stack.files[0] ?? "";
@@ -811,6 +814,7 @@ const Photography: React.FC = () => {
                   <BeforeAfterSlider
                     beforeSrc={photoLarge(editPair.before)}
                     afterSrc={photoLarge(editPair.after)}
+                    align={alignByFile[editPair.after]}
                   />
                 ) : (
                   <TransformWrapper

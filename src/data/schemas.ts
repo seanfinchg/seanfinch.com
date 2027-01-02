@@ -38,3 +38,15 @@ export const photoMetaDbSchema = z.strictObject({
   photos: z.record(z.string(), photoMetaSchema),
 });
 export type PhotoMetaDb = z.infer<typeof photoMetaDbSchema>;
+
+/** photo-align.json: where each cropped edit sits inside its original, keyed by edited filename. */
+export const photoAlignSchema = z.record(
+  z.string(),
+  z.strictObject({
+    x: z.number(),
+    y: z.number(),
+    w: z.number().positive(),
+    h: z.number().positive(),
+    rotate: z.number().optional(),
+  }),
+);
