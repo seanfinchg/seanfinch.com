@@ -23,6 +23,12 @@
     font-size: 18px;
   }
 
+  .intro .role {
+    margin-top: 8px;
+    font-family: var(--font-monospace);
+    font-size: 16px;
+  }
+
   .spec {
     margin: 0;
     background: var(--panel);
