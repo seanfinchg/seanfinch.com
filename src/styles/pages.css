@@ -185,6 +185,10 @@
     color: var(--muted);
   }
 
+  .skills dd .chips {
+    margin-top: 0;
+  }
+
   .contact {
     display: grid;
     grid-template-columns: 1fr 1fr;

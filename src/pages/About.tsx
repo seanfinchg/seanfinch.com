@@ -2,6 +2,7 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { aboutBio, aboutSummary, interests, skillGroups } from "../data/about";
+import { StackChips } from "../components/Stack";
 
 const About: React.FC = () => {
   usePageMeta(
@@ -52,12 +53,16 @@ const About: React.FC = () => {
           {skillGroups.map(({ label, items }) => (
             <div key={label}>
               <dt>{label}</dt>
-              <dd>{items.join(", ")}</dd>
+              <dd>
+                <StackChips items={items} label={label} />
+              </dd>
             </div>
           ))}
           <div>
             <dt>Off the clock</dt>
-            <dd>{interests.join(", ")}</dd>
+            <dd>
+              <StackChips items={interests} label="Off the clock" />
+            </dd>
           </div>
         </dl>
       </section>
