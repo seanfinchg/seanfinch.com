@@ -1,3 +1,6 @@
+import apoLogo from "../assets/alpha-phi-omega.jpeg";
+import nucsLogo from "../assets/nu-choral-society.jpeg";
+
 export interface SkillGroup {
   label: string;
   items: string[];
@@ -15,6 +18,7 @@ export interface LeadershipEntry {
   badge: string;
   description: string;
   active?: boolean;
+  logo?: string;
   roles: LeadershipRole[];
 }
 
@@ -135,11 +139,13 @@ export const leadership: LeadershipEntry[] = [
   {
     name: "Alpha Phi Omega",
     url: "https://www.northeasternapo.com/",
+    logo: apoLogo,
     badge: "Sergeant at Arms",
     active: true,
     description:
       "National co-ed service fraternity. As president of the Alpha Theta Eta chapter in fall 2026, I led 130 brothers, the largest chapter in the Northeast and sixth largest in the country. That semester we logged 2,392 service hours, brought in 43 new members (the largest pledge class on record) and added Boston Living Center as a weekday service partner.",
     roles: [
+      { role: "Brother", period: "Spring 2025 →" },
       {
         role: "Service Committee Member",
         period: "Fall 2025 – Spring 2026",
@@ -152,6 +158,7 @@ export const leadership: LeadershipEntry[] = [
   {
     name: "NU Choral Society",
     url: "https://www.nuchorus.org/",
+    logo: nucsLogo,
     badge: "Past President",
     description:
       "80+ member choir across three ensembles. I started Choir Cup, a competition between the ensembles that is now held every year, and grew events outside rehearsal from about 2 to 20+ a semester.",

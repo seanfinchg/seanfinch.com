@@ -96,6 +96,7 @@ const About: React.FC = () => {
               </p>
               <div>
                 <h3 className="role-title">
+                  {entry.logo && <img src={entry.logo} alt="" width={28} height={28} />}
                   <a href={entry.url}>{entry.name}</a>
                 </h3>
                 <p className="mt-1">{entry.description}</p>
