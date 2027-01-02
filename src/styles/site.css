@@ -17,7 +17,6 @@
 
   /* Links in running text are underlined; nav and headings opt out. */
   .spec a,
-  .unit-status a,
   .site-footer a,
   .prose a {
     text-decoration: underline;
@@ -66,6 +65,7 @@
   }
 
   .site-nav {
+    margin-left: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 4px 22px;
@@ -106,6 +106,61 @@
     border-top: 1px solid var(--line);
   }
 
+  .page-head {
+    padding: 48px 0 8px;
+  }
+
+  .page-head h1 {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head p {
+    max-width: 60ch;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--muted);
+    font: 13px var(--font-monospace);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font: 14px var(--font-monospace);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    border-color: var(--muted);
+  }
+
+  .button[aria-pressed="true"] {
+    background: var(--tape);
+    color: var(--tape-ink);
+    border-color: var(--tape);
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   .site-footer {
     display: flex;
     flex-wrap: wrap;
@@ -127,21 +182,53 @@
     color: var(--text);
   }
 
-  .theme-button {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 50;
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    background: var(--panel);
+  /* The lights switch: a small rocker with an LED that is lit in dark mode. */
+  .lights {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 2px 0;
+    border: 0;
+    background: none;
     color: var(--muted);
-    font: 12px var(--font-monospace);
+    font: 14px var(--font-monospace);
     cursor: pointer;
   }
 
-  .theme-button:hover {
+  .lights:hover {
     color: var(--text);
+  }
+
+  .lights-rocker {
+    position: relative;
+    width: 30px;
+    height: 16px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--rail);
+  }
+
+  .lights-rocker::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--off);
+  }
+
+  .lights[aria-checked="true"] .lights-rocker::after {
+    translate: 14px 0;
+    background: var(--ok);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lights-rocker::after {
+      transition: translate 0.15s ease;
+    }
   }
 
   @media (max-width: 760px) {
@@ -151,11 +238,20 @@
     }
 
     .site-nav {
+      margin-left: 0;
       gap: 4px 14px;
     }
 
     .site-footer {
       flex-direction: column;
+    }
+
+    .page-head {
+      padding-top: 32px;
+    }
+
+    .page-head h1 {
+      font-size: 36px;
     }
   }
 }

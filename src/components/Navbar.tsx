@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { photos, PHOTOS_PER_PAGE, photoThumb } from "../data/photos";
 import { canPrefetch } from "../utils/idle";
+import { useTheme } from "../contexts/themeContext";
 
 const links = [
   { to: "/", text: "home" },
@@ -12,6 +13,26 @@ const links = [
   { to: "/contact", text: "contact" },
   { to: "/about", text: "about" },
 ];
+
+// The lights switch: a rocker in the header that flips between the graphite
+// and paper themes.
+const LightsSwitch: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={theme === "dark"}
+      className="lights"
+      onClick={() => {
+        setTheme(theme === "dark" ? "light" : "dark");
+      }}
+    >
+      <span className="lights-rocker" aria-hidden="true" />
+      dark
+    </button>
+  );
+};
 
 const Navbar: React.FC = () => {
   const photosWarmed = useRef(false);
@@ -45,6 +66,7 @@ const Navbar: React.FC = () => {
             </NavLink>
           ))}
         </nav>
+        <LightsSwitch />
       </header>
     </div>
   );

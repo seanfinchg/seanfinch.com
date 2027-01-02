@@ -31,7 +31,8 @@ const Home: React.FC = () => {
     <div className="wrap">
       <section className="intro">
         <div>
-          <h1>Incoming security engineer at Palo Alto Networks.</h1>
+          <h1>Sean Finch</h1>
+          <p className="role">Incoming security engineer at Palo Alto Networks</p>
           <p>
             Computer science at Northeastern, class of 2027, with a music minor. Before this I
             interned at Palo Alto Networks and Neuralink. Off the clock I run a homelab, sing and
