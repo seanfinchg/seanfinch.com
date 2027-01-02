@@ -361,6 +361,13 @@ const Photography: React.FC = () => {
     }, true);
   };
 
+  // Clicking the dark backdrop closes the viewer; clicks inside the photo, the version
+  // filmstrip and the mobile bar (marked data-lightbox-content) don't.
+  const onBackdropClick = (e: React.MouseEvent): void => {
+    if (e.target instanceof Element && e.target.closest("[data-lightbox-content]")) return;
+    close();
+  };
+
   const close = (): void => {
     if (document.fullscreenElement) void document.exitFullscreen();
     if (pushedRef.current) {
@@ -692,13 +699,15 @@ const Photography: React.FC = () => {
       {isOpen &&
         currentFile &&
         createPortal(
+          // Backdrop click is a mouse shortcut: Escape and the Close button do the same from the keyboard.
+          // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
           <div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${photoTitle(currentStack.id)} — photo ${lbIndex + 1} of ${navList.length}`}
             className="fixed inset-0 z-50 bg-black/95 flex flex-col"
-            onClick={close}
+            onClick={onBackdropClick}
           >
             {/* Top bar */}
             <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 shrink-0">
@@ -794,9 +803,7 @@ const Photography: React.FC = () => {
               {/* Image + EXIF */}
               <div
                 className="flex items-center justify-center gap-4 flex-1 min-w-0 min-h-0 h-full overflow-hidden"
-                onClick={(e) => {
-                  e.stopPropagation();
-                }}
+                data-lightbox-content
                 onTouchStart={onTouchStart}
                 onTouchEnd={onTouchEnd}
               >
@@ -930,9 +937,7 @@ const Photography: React.FC = () => {
             {!compare && currentStack.files.length > 1 && (
               <div
                 className="shrink-0 flex items-center justify-center gap-2 py-2 border-t border-neutral-800/60"
-                onClick={(e) => {
-                  e.stopPropagation();
-                }}
+                data-lightbox-content
               >
                 {currentStack.files.map((f, vi) => (
                   <button
@@ -962,9 +967,7 @@ const Photography: React.FC = () => {
             {/* Mobile bottom bar: prev/next + EXIF */}
             <div
               className="md:hidden flex items-center justify-between gap-3 px-3 py-3 shrink-0 border-t border-neutral-800 font-monospace"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
+              data-lightbox-content
             >
               <IconButton
                 label="Previous photo"
