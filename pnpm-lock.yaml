@@ -15,8 +15,8 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/raleway':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       exifr:
         specifier: 7.1.3
         version: 7.1.3
@@ -217,8 +217,8 @@ packages:
   '@fontsource/jost@5.3.1':
     resolution: {integrity: sha512-6UPWMmnf1toSJKwYy/h1bVrUo+ORtkOwlJWwfxQHGpdPc1306UKajSAEAEVU0OKVila82QMdj2Am5ckzkhW+Bw==}
 
-  '@fontsource/raleway@5.3.1':
-    resolution: {integrity: sha512-DD+vark8UwlwxrG0J5Ish9v+6JqCfE8WxqM1iVIWrsnV72Bes7TTDc4v/kavZU+KL4xEJnNmA4rVpfCisWSYbw==}
+  '@fontsource/raleway@6.0.1':
+    resolution: {integrity: sha512-MBWY7irkQSYoeTfQUMRkbOE5f9Z20w/99kIYJPrZNJ/1k5V7o1UUCxMHGyiGQ5LusNlXudzfnYu3IrTVM51O6g==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1731,7 +1731,7 @@ snapshots:
 
   '@fontsource/jost@5.3.1': {}
 
-  '@fontsource/raleway@5.3.1': {}
+  '@fontsource/raleway@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
