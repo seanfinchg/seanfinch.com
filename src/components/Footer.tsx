@@ -36,13 +36,15 @@ const Footer: React.FC = () => (
     bg-white/60 dark:bg-neutral-900/70 backdrop-blur-md py-4 px-6"
   >
     <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-      <span
+      <a
+        href="https://seanfinch.com"
+        target="_blank"
+        rel="noopener noreferrer"
         className="font-monospace text-xs text-muted-foreground hover:text-sky-500 dark:hover:text-sky-400
-          transition-colors cursor-pointer"
-        onClick={() => window.open("https://seanfinch.com", "_blank")}
+          transition-colors"
       >
         ❯ seanfinch.com
-      </span>
+      </a>
       <p className="font-monospace text-xs text-muted-foreground">
         © {new Date().getFullYear()} Sean Finch · Orange County, CA
       </p>

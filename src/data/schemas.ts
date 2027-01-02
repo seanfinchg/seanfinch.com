@@ -8,7 +8,7 @@ import { z } from "zod";
 export const photoHiddenSchema = z.array(z.string());
 
 /** One photo's EXIF in photo-exif.json; every field may be missing. */
-export const exifEntrySchema = z.object({
+const exifEntrySchema = z.object({
   Make: z.string().optional(),
   Model: z.string().optional(),
   LensModel: z.string().optional(),
@@ -24,7 +24,7 @@ export type ExifEntry = z.infer<typeof exifEntrySchema>;
 export const photoExifSchema = z.record(z.string(), exifEntrySchema);
 
 /** One stack's hand-written entry in photo-meta.json. Every field is optional. */
-export const photoMetaSchema = z.strictObject({
+const photoMetaSchema = z.strictObject({
   title: z.string().optional(),
   alt: z.string().optional(),
   tags: z.array(z.string()).optional(),
