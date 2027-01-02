@@ -33,9 +33,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       : "text-sky-400 border-sky-800/50 bg-sky-900/20 hover:bg-sky-800/40");
 
   const cardContent = (
-    <div className="w-full mb-4 font-raleway">
+    <div className="w-full mb-4">
       <div className="flex items-start justify-between mb-2 gap-4">
-        <h2 className="text-3xl font-bold font-jost">{title}</h2>
+        <h2 className="text-3xl font-bold">{title}</h2>
         {hideContent && (
           <button className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font-monospace text-sm font-bold transition-colors whitespace-nowrap">
             Details →
@@ -100,7 +100,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const regularClasses = `w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-lg border-2 ${getCardClasses(theme)} ${hoverClasses}`;
 
-  const featuredClasses = `relative w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-2xl border-4 ${getFeaturedProjectCardClasses(theme)} font-raleway ${hoverClasses} cursor-pointer`;
+  const featuredClasses = `relative w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-2xl border-4 ${getFeaturedProjectCardClasses(theme)} ${hoverClasses} cursor-pointer`;
 
   const wrapperClasses = featured ? featuredClasses : regularClasses;
 

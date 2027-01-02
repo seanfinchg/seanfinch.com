@@ -52,7 +52,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
         }`}
       >
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h2 className="text-lg font-bold font-jost leading-tight">{proj.title}</h2>
+          <h2 className="text-lg font-bold leading-tight">{proj.title}</h2>
           {proj.featured && (
             <span className="text-[10px] font-monospace px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 shrink-0">
               FEATURED
@@ -61,7 +61,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
         </div>
 
         {Array.isArray(proj.description) ? (
-          <ul className="space-y-1.5 text-base leading-relaxed font-raleway mb-3">
+          <ul className="space-y-1.5 text-base leading-relaxed mb-3">
             {proj.description.map((item, j) => (
               <li key={j} className="flex gap-2">
                 <span className="text-emerald-600 dark:text-emerald-400 shrink-0 font-monospace mt-0.5 text-sm">
@@ -72,9 +72,7 @@ const ProjectItem: React.FC<{ proj: ProjectProps; index: number }> = ({ proj, in
             ))}
           </ul>
         ) : (
-          <p className="text-base leading-relaxed font-raleway text-muted-foreground mb-3">
-            {proj.description}
-          </p>
+          <p className="text-base leading-relaxed text-muted-foreground mb-3">{proj.description}</p>
         )}
 
         <div className="flex flex-wrap gap-1.5 mb-3">
@@ -169,10 +167,10 @@ const Projects: React.FC = () => {
         <p className="relative font-monospace text-xs tracking-[0.4em] uppercase text-muted-foreground mb-3">
           Work
         </p>
-        <h1 className="relative text-5xl md:text-6xl font-jost font-extrabold bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 bg-clip-text text-transparent animate-gradient mb-3">
+        <h1 className="relative text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 bg-clip-text text-transparent animate-gradient mb-3">
           Projects
         </h1>
-        <p className="relative font-raleway text-muted-foreground text-sm max-w-xs mx-auto">
+        <p className="relative text-muted-foreground text-sm max-w-xs mx-auto">
           Things I've built, for class and on my own.
         </p>
       </div>

@@ -60,7 +60,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
           )}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
-              <h2 className="text-lg font-bold font-jost leading-tight">{exp.company}</h2>
+              <h2 className="text-lg font-bold leading-tight">{exp.company}</h2>
               {exp.featured && (
                 <span className="text-[10px] font-monospace px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25">
                   FEATURED
@@ -78,7 +78,7 @@ const ExperienceItem: React.FC<{ exp: ExperienceProps; index: number }> = ({ exp
             </p>
           </div>
         </div>
-        <ul className="space-y-1.5 text-base leading-relaxed font-raleway mb-3">
+        <ul className="space-y-1.5 text-base leading-relaxed mb-3">
           {exp.description.map((item, j) => (
             <li key={j} className="flex gap-2">
               <span className="text-sky-500 dark:text-sky-400 shrink-0 font-monospace mt-0.5 text-sm">
@@ -127,10 +127,10 @@ const Experience: React.FC = () => {
         <p className="relative font-monospace text-xs tracking-[0.4em] uppercase text-muted-foreground mb-3">
           Career
         </p>
-        <h1 className="relative text-5xl md:text-6xl font-jost font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient mb-3">
+        <h1 className="relative text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient mb-3">
           Experience
         </h1>
-        <p className="relative font-raleway text-muted-foreground text-sm max-w-xs mx-auto">
+        <p className="relative text-muted-foreground text-sm max-w-xs mx-auto">
           Internships, co-ops and earlier roles.
         </p>
       </div>

@@ -27,7 +27,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   const isActive = isCurrentlyActive(dateRange);
 
   const cardContent = (
-    <div className="w-full mb-4 font-raleway">
+    <div className="w-full mb-4">
       <div className="flex items-center justify-between mb-1 gap-4">
         <a
           href={companyUrl}
@@ -39,11 +39,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           {logo && (
             <img src={logo} alt={`${company} logo`} className="w-16 h-16 object-contain rounded" />
           )}
-          <h3 className="text-2xl font-semibold font-jost">{company}</h3>
+          <h3 className="text-2xl font-semibold">{company}</h3>
         </a>
       </div>
       <div className="flex items-start justify-between mb-1 gap-4">
-        <h2 className="text-2xl font-bold font-jost">{title}</h2>
+        <h2 className="text-2xl font-bold">{title}</h2>
         <div className="flex items-center gap-2 shrink-0">
           {isActive && (
             <span className="flex items-center gap-1.5 text-xs font-monospace text-green-600 dark:text-green-400 whitespace-nowrap">
@@ -75,7 +75,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
 
   const regularClasses = `w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-lg border-2 ${getCardClasses(theme)} ${hoverClasses}`;
 
-  const featuredClasses = `relative w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-2xl border-4 ${getFeaturedCardClasses(theme)} font-raleway ${hoverClasses} cursor-pointer`;
+  const featuredClasses = `relative w-full md:w-1/2 mb-8 p-4 rounded-lg shadow-2xl border-4 ${getFeaturedCardClasses(theme)} ${hoverClasses} cursor-pointer`;
 
   const wrapperClasses = featured ? featuredClasses : regularClasses;
 

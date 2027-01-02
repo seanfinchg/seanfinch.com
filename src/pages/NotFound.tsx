@@ -12,7 +12,7 @@ const HomeButton: React.FC<ButtonProps> = ({ children }) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
 
-  const buttonClass = `flex justify-center items-center mx-2 my-1 px-4 py-2 text-base font-jost font-medium border border-transparent rounded-lg hover:border-indigo-600 cursor-pointer transition-colors duration-200 ${
+  const buttonClass = `flex justify-center items-center mx-2 my-1 px-4 py-2 text-base font-medium border border-transparent rounded-lg hover:border-indigo-600 cursor-pointer transition-colors duration-200 ${
     theme === "light"
       ? "bg-ultra-light-mode text-ultra-dark-mode"
       : "bg-ultra-dark-mode text-light-mode"
@@ -38,8 +38,8 @@ const NotFound: React.FC = () => {
     <div
       className={`flex justify-center w-full flex-col items-center text-center ${theme === "light" ? "bg-light-mode text-ultra-dark-mode" : "bg-dark-mode text-light-mode"}`}
     >
-      <h1 className="mt-20 mb-12 text-7xl font-jost font-extrabold">Page not found</h1>
-      <p className="mb-4 mx-4 font-jost font-bold">There's nothing at this address.</p>
+      <h1 className="mt-20 mb-12 text-7xl font-extrabold">Page not found</h1>
+      <p className="mb-4 mx-4 font-bold">There's nothing at this address.</p>
       <HomeButton>
         <FaArrowLeft className="mr-2" />
         Back to the home page

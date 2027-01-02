@@ -32,10 +32,8 @@ const Contact: React.FC = () => {
           <p className="font-monospace text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4">
             Get in touch
           </p>
-          <h1 className="text-5xl font-extrabold mb-4 font-jost">Contact</h1>
-          <p className="mb-12 text-muted-foreground font-raleway max-w-xs">
-            Email or LinkedIn, I check both.
-          </p>
+          <h1 className="text-5xl font-extrabold mb-4">Contact</h1>
+          <p className="mb-12 text-muted-foreground max-w-xs">Email or LinkedIn, I check both.</p>
 
           <div className="w-full flex flex-col sm:flex-row gap-4">
             <button

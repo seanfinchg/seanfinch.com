@@ -1,15 +1,19 @@
 @import "tailwindcss";
-/* Latin subset, weight 400 only: every character the site uses is in the Latin
-   range (arrows and emoji fall back to system fonts either way), and bold text
-   has always been synthesized from 400. */
-@import "@fontsource/raleway/latin-400.css";
-@import "@fontsource/jost/latin-400.css";
+/* IBM Plex, self-hosted (OFL). Latin subset only: every character the site
+   uses is in that range. Two weights each: 400 for text, 600 for headings. */
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "./styles/tokens.css";
+@import "./styles/site.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-raleway: "Raleway", monospace;
-  --font-jost: "Jost", monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-monospace: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-mono: var(--font-monospace);
 
   --color-dark-mode: #242424;
   --color-ultra-dark-mode: #1a1a1a;
@@ -67,7 +71,7 @@
 }
 
 @utility text-muted-foreground {
-  @apply text-gray-600 dark:text-gray-400;
+  color: var(--muted);
 }
 
 /* A gradient twice its box, sliding back and forth. */

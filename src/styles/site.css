@@ -1,0 +1,151 @@
+/* Page frame: body, links, the header with the name tape, section headings
+   and the footer. Plain classes; Tailwind utilities can still override them. */
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--tape);
+    color: var(--tape-ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .mono {
+    font-family: var(--font-monospace);
+  }
+
+  .tape {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--tape);
+    color: var(--tape-ink);
+    font: 600 14px var(--font-monospace);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    rotate: -0.6deg;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    font: 14px var(--font-monospace);
+  }
+
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--text);
+    border-bottom-color: var(--ok);
+  }
+
+  /* "Rack", "Log", ... : small mono caps with a rule running to the edge. */
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 40px 0 14px;
+    color: var(--muted);
+    font: 600 14px var(--font-monospace);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-top: 56px;
+    padding-top: 22px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 12px var(--font-monospace);
+  }
+
+  .site-footer a {
+    color: inherit;
+  }
+
+  .site-footer a:hover {
+    color: var(--text);
+  }
+
+  .theme-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    font: 12px var(--font-monospace);
+    cursor: pointer;
+  }
+
+  .theme-button:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 760px) {
+    .site-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-nav {
+      gap: 4px 14px;
+    }
+
+    .site-footer {
+      flex-direction: column;
+    }
+  }
+}

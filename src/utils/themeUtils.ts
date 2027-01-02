@@ -1,12 +1,5 @@
 import type { Theme } from "../contexts/themeContext";
 
-// Page background, set once in Layout. Page wrappers only set text colour, so it shows through.
-export const getThemeBgClasses = (theme: Theme): string => {
-  return theme === "light"
-    ? "bg-gradient-to-br from-white via-sky-50/60 to-violet-50/30"
-    : "bg-gradient-to-br from-[#0d1117] via-[#0f1829] to-[#0d1117]";
-};
-
 export const getThemeClasses = (theme: Theme): string => {
   return theme === "light" ? "text-ultra-dark-mode" : "text-light-mode";
 };

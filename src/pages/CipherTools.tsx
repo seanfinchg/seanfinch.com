@@ -48,8 +48,8 @@ const CipherTools: React.FC = () => {
           </Link>
         </div>
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-jost">Cipher Tools</h1>
-          <p className="text-lg font-raleway max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Cipher Tools</h1>
+          <p className="text-lg max-w-2xl mx-auto">
             Encode, decode and crack four classical ciphers. Everything runs in your browser.
           </p>
         </div>
@@ -64,8 +64,8 @@ const CipherTools: React.FC = () => {
                   : "border-gray-700 bg-gray-800 hover:border-indigo-400"
               }`}
             >
-              <h2 className="text-2xl font-bold font-jost mb-3">{tool.name}</h2>
-              <p className="mb-4 font-raleway text-sm">{tool.description}</p>
+              <h2 className="text-2xl font-bold mb-3">{tool.name}</h2>
+              <p className="mb-4 text-sm">{tool.description}</p>
               <Link
                 to={tool.path}
                 className={`inline-block px-6 py-2 font-medium rounded-lg transition-colors ${
@@ -85,8 +85,8 @@ const CipherTools: React.FC = () => {
             theme === "light" ? "bg-blue-50 border-blue-200" : "bg-blue-900/20 border-blue-700"
           }`}
         >
-          <h3 className="text-xl font-bold mb-3 font-jost">Not for real secrets</h3>
-          <p className="font-raleway">
+          <h3 className="text-xl font-bold mb-3">Not for real secrets</h3>
+          <p>
             These ciphers were used for secret messages for centuries, and all of them can be broken
             by hand today. They are here because they are fun to play with. For anything that
             matters, use modern encryption such as AES.

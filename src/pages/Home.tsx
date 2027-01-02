@@ -50,7 +50,7 @@ const Home: React.FC = () => {
             className="absolute inset-0 dot-grid-bg text-gray-200 dark:text-gray-700 opacity-50 pointer-events-none"
             aria-hidden="true"
           />
-          <h1 className="relative mb-4 text-6xl md:text-7xl font-jost font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient">
+          <h1 className="relative mb-4 text-6xl md:text-7xl font-extrabold bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent animate-gradient">
             Sean Finch
           </h1>
           {currentRole && (
@@ -68,16 +68,16 @@ const Home: React.FC = () => {
               {currentRole.title}
             </div>
           )}
-          <p className="relative mb-2 mx-4 text-base font-raleway font-bold">
+          <p className="relative mb-2 mx-4 text-base font-bold">
             Incoming Security Engineer at Palo Alto Networks · July 2027
           </p>
-          <p className="relative mb-1 mx-4 font-raleway font-bold text-muted-foreground">
+          <p className="relative mb-1 mx-4 font-bold text-muted-foreground">
             B.S. Computer Science, Music minor
           </p>
-          <p className="relative mb-1 mx-4 font-raleway font-bold text-muted-foreground">
+          <p className="relative mb-1 mx-4 font-bold text-muted-foreground">
             Northeastern University, class of 2027
           </p>
-          <p className="relative mb-6 mx-4 font-raleway font-bold text-muted-foreground">
+          <p className="relative mb-6 mx-4 font-bold text-muted-foreground">
             Student · Homelabber · Musician · Photographer
           </p>
         </div>
@@ -125,7 +125,7 @@ const Home: React.FC = () => {
                   <p className="font-monospace text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
                     About
                   </p>
-                  <p className="font-jost font-extrabold text-lg leading-tight mb-2">Sean Finch</p>
+                  <p className="font-extrabold text-lg leading-tight mb-2">Sean Finch</p>
                   <div className="flex flex-wrap gap-1.5 mb-2.5">
                     {["Cybersecurity", "Music", "Homelab", "Photography"].map((tag) => (
                       <span
@@ -151,7 +151,7 @@ const Home: React.FC = () => {
 
           <div className="w-full flex flex-col items-center px-4">
             <div className="relative mb-6">
-              <h2 className="text-3xl font-bold font-jost">Featured experience</h2>
+              <h2 className="text-3xl font-bold">Featured experience</h2>
               <div className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-sky-400 to-transparent" />
             </div>
             {experiences
@@ -169,7 +169,7 @@ const Home: React.FC = () => {
                 </div>
               ))}
             <div className="relative mb-6 mt-4">
-              <h2 className="text-3xl font-bold font-jost">Featured projects</h2>
+              <h2 className="text-3xl font-bold">Featured projects</h2>
               <div className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-green-500 to-transparent" />
             </div>
             {projects

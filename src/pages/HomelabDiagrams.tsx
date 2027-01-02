@@ -51,7 +51,7 @@ const HomelabDiagrams: React.FC = () => {
               >
                 ←
               </button>
-              <h1 className="text-3xl md:text-2xl font-bold font-jost">{homelabProject.title}</h1>
+              <h1 className="text-3xl md:text-2xl font-bold">{homelabProject.title}</h1>
             </div>
             {/* Dropdown on phones, buttons from md up */}
             <div className="md:hidden">
@@ -115,7 +115,7 @@ const HomelabDiagrams: React.FC = () => {
             <div
               className={`flex items-center justify-center h-full ${theme === "light" ? "bg-slate-50" : "bg-neutral-900"}`}
             >
-              <p className="text-xl font-raleway">Loading diagram…</p>
+              <p className="text-xl">Loading diagram…</p>
             </div>
           )}
           <iframe

@@ -39,12 +39,10 @@ const About: React.FC = () => {
         {/* Hero */}
         <header className="mb-12">
           <p className={`${kicker} tracking-[0.4em] mb-4`}>About</p>
-          <h1 className="font-jost font-extrabold tracking-tight text-4xl sm:text-6xl leading-none mb-4">
+          <h1 className="font-extrabold tracking-tight text-4xl sm:text-6xl leading-none mb-4">
             Sean Finch
           </h1>
-          <p className={`font-raleway text-base sm:text-lg max-w-2xl mb-6 ${muted}`}>
-            {aboutSummary}
-          </p>
+          <p className={`text-base sm:text-lg max-w-2xl mb-6 ${muted}`}>{aboutSummary}</p>
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className={chip}>{aboutStatus.education}</span>
             <span
@@ -77,7 +75,7 @@ const About: React.FC = () => {
             alt="Portrait of Sean Finch"
             className="w-3/4 sm:w-1/2 md:w-80 md:shrink-0 self-start object-cover rounded-xl shadow-lg"
           />
-          <div className="font-raleway text-base leading-relaxed max-w-2xl">
+          <div className="text-base leading-relaxed max-w-2xl">
             <h2 id="bio-heading" className="sr-only">
               Bio
             </h2>
@@ -92,7 +90,7 @@ const About: React.FC = () => {
         {/* Skills */}
         <section aria-labelledby="skills-heading" className={`border-t pt-10 mb-16 ${rule}`}>
           <p className={`${kicker} mb-2`}>Toolbox</p>
-          <h2 id="skills-heading" className="font-jost font-extrabold tracking-tight text-3xl mb-8">
+          <h2 id="skills-heading" className="font-extrabold tracking-tight text-3xl mb-8">
             Technical skills
           </h2>
           <div className="space-y-6">
@@ -130,10 +128,7 @@ const About: React.FC = () => {
         {/* Leadership */}
         <section aria-labelledby="leadership-heading" className={`border-t pt-10 ${rule}`}>
           <p className={`${kicker} mb-2`}>Service &amp; music</p>
-          <h2
-            id="leadership-heading"
-            className="font-jost font-extrabold tracking-tight text-3xl mb-8"
-          >
+          <h2 id="leadership-heading" className="font-extrabold tracking-tight text-3xl mb-8">
             Leadership
           </h2>
           <ol
@@ -154,7 +149,7 @@ const About: React.FC = () => {
                     href={entry.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 font-jost font-extrabold tracking-tight text-xl rounded-md hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="group inline-flex items-center gap-1.5 font-extrabold tracking-tight text-xl rounded-md hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     {entry.name}
                     <FaExternalLinkAlt
@@ -168,7 +163,7 @@ const About: React.FC = () => {
                     {entry.badge}
                   </span>
                 </div>
-                <p className={`font-raleway text-sm mb-3 ${muted}`}>{entry.description}</p>
+                <p className={`text-sm mb-3 ${muted}`}>{entry.description}</p>
                 <ul className="space-y-1.5">
                   {entry.roles.map(({ role, period, active }) => (
                     <li key={role} className="flex items-center gap-2 text-sm font-monospace">

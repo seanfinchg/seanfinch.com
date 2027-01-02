@@ -47,8 +47,8 @@ const DiagramViewer: React.FC = () => {
           >
             ← Back to Homelab
           </button>
-          <h1 className="text-4xl font-bold font-jost mb-2">{project.title}</h1>
-          <h2 className="text-2xl font-semibold font-raleway text-gray-600 dark:text-gray-400">
+          <h1 className="text-4xl font-bold mb-2">{project.title}</h1>
+          <h2 className="text-2xl font-semibold text-gray-600 dark:text-gray-400">
             {diagram.label}
           </h2>
         </div>
@@ -76,7 +76,7 @@ const DiagramViewer: React.FC = () => {
 
         {project.diagrams && project.diagrams.length > 1 && (
           <div className="mt-6">
-            <h3 className="text-xl font-bold font-jost mb-3">Other Diagrams:</h3>
+            <h3 className="text-xl font-bold mb-3">Other Diagrams:</h3>
             <div className="flex flex-wrap gap-3">
               {project.diagrams
                 .filter((d) => d.name !== diagramName)
