@@ -8,4 +8,4 @@ onlyBuiltDependencies:
   - lefthook
 # Security floor carried over from npm's "overrides".
 overrides:
-  minimatch: 11.0.13
+  minimatch: 11.0.25
