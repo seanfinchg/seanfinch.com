@@ -17,7 +17,7 @@ const Music: React.FC = () => {
     <div className={`flex justify-center ${getThemeClasses(theme)}`}>
       <div className="w-full mx-4 md:mx-0">
         <div className="flex flex-col items-center text-center mt-16">
-          <h1 className="text-4xl font-bold mb-8 font-jost">Music</h1>
+          <h1 className="text-4xl font-bold mb-8">Music</h1>
           <div className="flex justify-center flex-wrap">
             <SocialMediaButton url="/music/music_resume.pdf" className="mb-4 md:mb-0">
               Music Resume
@@ -36,7 +36,7 @@ const Music: React.FC = () => {
               className="w-3/4 md:w-72 h-auto object-contain mb-8 md:mb-0 rounded-xl self-center md:self-start"
             />
             <div
-              className={`w-full md:w-1/2 mb-8 p-4 border rounded-xl m-4 font-raleway shadow-lg backdrop-blur-sm
+              className={`w-full md:w-1/2 mb-8 p-4 border rounded-xl m-4 shadow-lg backdrop-blur-sm
                 ${
                   theme === "light"
                     ? "border-slate-200 bg-white/50"

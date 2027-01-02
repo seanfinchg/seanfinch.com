@@ -1,0 +1,257 @@
+/* Page frame: body, links, the header with the name tape, section headings
+   and the footer. Plain classes; Tailwind utilities can still override them. */
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Links in running text are underlined; nav and headings opt out. */
+  .spec a,
+  .site-footer a,
+  .prose a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--tape);
+    color: var(--tape-ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .mono {
+    font-family: var(--font-monospace);
+  }
+
+  .tape {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--tape);
+    color: var(--tape-ink);
+    font: 600 14px var(--font-monospace);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    rotate: -0.6deg;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    font: 14px var(--font-monospace);
+  }
+
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--text);
+    border-bottom-color: var(--ok);
+  }
+
+  /* "Rack", "Log", ... : small mono caps with a rule running to the edge. */
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 40px 0 14px;
+    color: var(--muted);
+    font: 600 14px var(--font-monospace);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-head {
+    padding: 48px 0 8px;
+  }
+
+  .page-head h1 {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head p {
+    max-width: 60ch;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--muted);
+    font: 13px var(--font-monospace);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font: 14px var(--font-monospace);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    border-color: var(--muted);
+  }
+
+  .button[aria-pressed="true"] {
+    background: var(--tape);
+    color: var(--tape-ink);
+    border-color: var(--tape);
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-top: 56px;
+    padding-top: 22px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 12px var(--font-monospace);
+  }
+
+  .site-footer a {
+    color: inherit;
+  }
+
+  .site-footer a:hover {
+    color: var(--text);
+  }
+
+  /* The lights switch: a small rocker with an LED that is lit in dark mode. */
+  .lights {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 14px var(--font-monospace);
+    cursor: pointer;
+  }
+
+  .lights:hover {
+    color: var(--text);
+  }
+
+  .lights-rocker {
+    position: relative;
+    width: 30px;
+    height: 16px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--rail);
+  }
+
+  .lights-rocker::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--off);
+  }
+
+  .lights[aria-checked="true"] .lights-rocker::after {
+    translate: 14px 0;
+    background: var(--ok);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lights-rocker::after {
+      transition: translate 0.15s ease;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .site-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-nav {
+      margin-left: 0;
+      gap: 4px 14px;
+    }
+
+    .site-footer {
+      flex-direction: column;
+    }
+
+    .page-head {
+      padding-top: 32px;
+    }
+
+    .page-head h1 {
+      font-size: 36px;
+    }
+  }
+}

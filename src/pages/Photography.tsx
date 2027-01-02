@@ -163,7 +163,7 @@ const PhotoTile: React.FC<{ stack: PhotoStack; onOpen: () => void }> = ({ stack,
           group-focus-visible:translate-y-0 transition-all duration-200"
         aria-hidden="true"
       >
-        <span className="font-jost font-semibold text-white text-sm leading-tight">
+        <span className="font-semibold text-white text-sm leading-tight">
           {photoTitle(stack.id)}
         </span>
         {tags.length > 0 && (
@@ -530,10 +530,10 @@ const Photography: React.FC = () => {
             <p className="font-monospace text-amber-400/90 text-xs tracking-[0.4em] uppercase mb-4">
               Portfolio
             </p>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-jost font-extrabold text-white mb-4 tracking-tight">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight">
               Photography
             </h1>
-            <p className="font-raleway text-neutral-200 text-base sm:text-lg leading-relaxed mb-5">
+            <p className="text-neutral-200 text-base sm:text-lg leading-relaxed mb-5">
               Street scenes, city nights, and the occasional coastline — whatever catches my eye.
             </p>
             <p className="font-monospace text-neutral-400 text-[11px] sm:text-xs tracking-[0.18em] uppercase mb-6">
@@ -574,7 +574,7 @@ const Photography: React.FC = () => {
               <span className="block font-monospace text-[10px] uppercase tracking-[0.3em] text-neutral-400 mb-1">
                 Featured
               </span>
-              <span className="block font-jost font-semibold text-white text-lg group-hover:text-amber-300 transition-colors">
+              <span className="block font-semibold text-white text-lg group-hover:text-amber-300 transition-colors">
                 {photoTitle(featured.id)} →
               </span>
             </button>
@@ -654,10 +654,8 @@ const Photography: React.FC = () => {
             isLight ? "border-neutral-200 bg-white/60" : "border-neutral-800 bg-neutral-900/40"
           }`}
         >
-          <p className="font-jost text-xl font-semibold mb-2">There&rsquo;s more on Instagram</p>
-          <p
-            className={`font-raleway text-sm mb-5 ${isLight ? "text-neutral-600" : "text-neutral-400"}`}
-          >
+          <p className="text-xl font-semibold mb-2">There&rsquo;s more on Instagram</p>
+          <p className={`text-sm mb-5 ${isLight ? "text-neutral-600" : "text-neutral-400"}`}>
             New shots usually land there first.
           </p>
           <a
@@ -729,7 +727,7 @@ const Photography: React.FC = () => {
                     {isEditedFile(currentFile) ? "Edited" : "Original"}
                   </span>
                 )}
-                <h2 className="font-jost text-sm sm:text-base font-semibold text-white truncate">
+                <h2 className="text-sm sm:text-base font-semibold text-white truncate">
                   {photoTitle(currentStack.id)}
                 </h2>
               </div>

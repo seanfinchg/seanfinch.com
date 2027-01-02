@@ -1,0 +1,55 @@
+/* Colours for the whole site. Each token is a light and a dark value; the
+   browser picks one from color-scheme, which follows the device unless the
+   theme switch has put .light or .dark on <html>. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f4f1ea, #1c1f22);
+  --panel: light-dark(#fbfaf7, #25292d);
+  --rail: light-dark(#e6e2d8, #15181a);
+  --line: light-dark(#d3cdbf, #3a4046);
+  --text: light-dark(#1c1f22, #e6e3da);
+  --muted: light-dark(#5b6166, #9aa1a6);
+
+  /* Label tape: black Dymo tape on paper, cream tape on graphite. */
+  --tape: light-dark(#23201a, #ece6d3);
+  --tape-ink: light-dark(#ece6d3, #23201a);
+
+  /* Status colours. Green is only for things that are running. */
+  --ok: light-dark(#2e7d32, #6bbf59);
+  --warn: light-dark(#8a5a00, #e0a33a);
+  --off: light-dark(#b9b4a8, #3b4247);
+  --focus: light-dark(#8a5a00, #e0a33a);
+
+  --wrap: 1120px;
+  --gutter: 32px;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* The same tokens as Tailwind colours (bg-panel, border-line, text-muted, ...)
+   for pages that still use utility classes. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-rail: var(--rail);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-tape: var(--tape);
+  --color-tape-ink: var(--tape-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+}

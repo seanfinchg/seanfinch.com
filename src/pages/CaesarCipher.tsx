@@ -48,9 +48,7 @@ const CaesarCipher: React.FC = () => {
                 <label htmlFor="shift" className={labelClass}>
                   Shift
                 </label>
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  {shift}
-                </span>
+                <span className="text-sm font-monospace text-muted">{shift}</span>
               </div>
               <input
                 id="shift"
@@ -62,7 +60,7 @@ const CaesarCipher: React.FC = () => {
                 onChange={(e) => {
                   setShift(parseInt(e.target.value));
                 }}
-                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-indigo-600"
+                className="w-full cursor-pointer accent-[var(--ok)]"
               />
               <input
                 type="number"
@@ -116,7 +114,7 @@ const CaesarCipher: React.FC = () => {
                       {caesarBruteForce(text, options).map(({ shift: n, result }) => (
                         <div
                           key={n}
-                          className="flex items-start gap-3 rounded-lg border bg-gray-50 p-3 dark:bg-gray-900"
+                          className="flex items-start gap-3 border border-line bg-bg p-3"
                         >
                           <div className="flex min-w-[60px] flex-col items-center">
                             <span className="text-xs font-medium text-muted-foreground">Shift</span>
